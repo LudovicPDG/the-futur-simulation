@@ -1,3 +1,7 @@
+🌐 **Idioma:** [English](../EN/presentation.md) · [Français](../FR/presentation.md) · **Español** · [Deutsch](../DE/praesentation.md)
+
+---
+
 # The Future Simulation — Presentación del proyecto
 
 **The Future Simulation** es una **aplicación de simulación dinámica del futuro**. Su objetivo es ayudar a las personas y a las organizaciones de la vida pública (Estados, empresas, asociaciones, partidos políticos) a **tomar mejores decisiones**.
