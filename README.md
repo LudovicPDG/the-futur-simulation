@@ -1,42 +1,14 @@
-# sv
+# The Future Simulation — Project Overview
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+**The Future Simulation** is a **dynamic simulation application for the future**. It aims to help people and organizations in public life (states, companies, associations, political parties) **make better decisions**.
 
-## Creating a project
+Most classic simulations are specific to a single domain and are fixed: an expert builds a model in one domain, and the user can only consult it. Here, it is the opposite:
 
-If you're seeing this, you've probably already done this step. Congrats!
+- **The simulation is general-purpose.** The user can create any type of fact and any link between those facts.
+- **Everything can be modified** by the user: characters, actions, events, values, relations.
+- **Nothing is presented as truth**: every piece of data in the world is a hypothesis, with a degree of veracity, and can be challenged with evidence.
+- An **AI, the Genie** (called "the oracle" in the early notes), helps build the world: it creates elements, estimates their parameters and evaluates evidence.
 
-```sh
-# create a new project
-npx sv create my-app
-```
+**The ultimate goal** is to maximize the **overall satisfaction of humanity over the long term**.
 
-To recreate this project with the same configuration:
-
-```sh
-# recreate this project
-npx sv@0.16.6 create --template minimal --types ts --install npm the-futur-simulation
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+[See how it works](./spec/FR/fonctionning.md)
