@@ -150,10 +150,17 @@ Para ello se añade una **prueba**: un argumento que propone otro valor. Una pru
 - cómo **verificarla** y cómo **refutarla**;
 - sus propias puntuaciones: veracidad, incertidumbre, pertinencia y originalidad.
 
-El valor retenido nunca es sobrescrito por una prueba: resulta del **peso de todas las pruebas**.
-
 Para los valores sobre los que no se puede hacer una operación matemática, como los valores de texto o las tablas, se retiene el valor de la prueba que tiene la mejor puntuación, calculada a partir de su veracidad y su pertinencia. [Esta operación se detalla aquí](./operacion.md#texto-y-tabla).
 
-Para los valores numéricos, los booleanos y las funciones, simplemente se hace la media ponderada de todos los valores propuestos. El peso de cada prueba se calcula a partir de su veracidad, su originalidad y su pertinencia. Una prueba con alguna de estas puntuaciones demasiado baja se ignora, para impedir que alguien ahogue un hecho bajo múltiples pruebas pequeñas sin valor, o lo falsee introduciendo datos aberrantes. [Esta operación se detalla aquí](./operacion.md#valor-numérico-booleano-y-función).
+Para los valores numéricos y las funciones, simplemente se hace la media ponderada de todos los valores propuestos. El peso de cada prueba se calcula a partir de su veracidad, su originalidad y su pertinencia. Una prueba con alguna de estas puntuaciones demasiado baja se ignora, para impedir que alguien ahogue un hecho bajo múltiples pruebas pequeñas sin valor, o lo falsee con datos aberrantes. [Esta operación se detalla aquí](./operacion.md#valor-numérico-y-función).
+
+Para los booleanos no se hace media: cada prueba vota «verdadero» o «falso» con su peso (calculado como arriba), y gana el bando que pesa más. [Esta operación se detalla aquí](./operacion.md#booleano).
+
+### Las subpruebas
+
+Una prueba puede ser refutada a su vez por una **subprueba**. Una subprueba funciona como una prueba, con dos diferencias:
+
+- solo puede modificar los valores propios de la prueba refutada (su nombre, su descripción, sus fuentes, sus puntuaciones, etc.), pero no el valor que propone;
+- la prueba original se copia entre sus subpruebas para que también se cuente en el resultado. Esta copia no se puede modificar.
 
 ## Impacto y puntuación global

@@ -150,10 +150,17 @@ Dazu fügt man einen **Beweis** hinzu: ein Argument, das einen anderen Wert vors
 - wie man ihn **überprüft** und wie man ihn **widerlegt**;
 - seine eigenen Bewertungen: Wahrheitsgrad, Unsicherheit, Relevanz und Originalität.
 
-Der übernommene Wert wird nie durch einen Beweis überschrieben: Er ergibt sich aus dem **Gewicht aller Beweise**.
-
 Bei Werten, auf denen keine mathematische Operation möglich ist, wie Textwerten oder Tabellen, wird der Wert des Beweises mit der besten Bewertung übernommen, die aus seinem Wahrheitsgrad und seiner Relevanz berechnet wird. [Diese Operation ist hier im Detail beschrieben](./berechnung.md#text-und-tabelle).
 
-Bei numerischen Werten, Booleschen Werten und Funktionen wird einfach der gewichtete Mittelwert aller vorgeschlagenen Werte gebildet. Das Gewicht jedes Beweises wird aus seinem Wahrheitsgrad, seiner Originalität und seiner Relevanz berechnet. Ein Beweis, bei dem eine dieser Bewertungen zu niedrig ist, wird ignoriert, um zu verhindern, dass jemand einen Fakt unter zahlreichen kleinen wertlosen Beweisen begräbt oder ihn durch Ausreißerdaten verfälscht. [Diese Operation ist hier im Detail beschrieben](./berechnung.md#numerischer-wert-boolescher-wert-und-funktion).
+Bei numerischen Werten und Funktionen wird einfach der gewichtete Mittelwert aller vorgeschlagenen Werte gebildet. Das Gewicht jedes Beweises wird aus seinem Wahrheitsgrad, seiner Originalität und seiner Relevanz berechnet. Ein Beweis, bei dem eine dieser Bewertungen zu niedrig ist, wird ignoriert, um zu verhindern, dass jemand einen Fakt unter zahlreichen kleinen wertlosen Beweisen begräbt oder ihn durch Ausreißerdaten verfälscht. [Diese Operation ist hier im Detail beschrieben](./berechnung.md#numerischer-wert-und-funktion).
+
+Bei Booleschen Werten wird kein Mittelwert gebildet: Jeder Beweis stimmt mit seinem Gewicht (wie oben berechnet) für „wahr“ oder „falsch“, und die Seite mit dem größeren Gesamtgewicht gewinnt. [Diese Operation ist hier im Detail beschrieben](./berechnung.md#boolescher-wert).
+
+### Unterbeweise
+
+Ein Beweis kann seinerseits durch einen **Unterbeweis** angefochten werden. Ein Unterbeweis funktioniert wie ein Beweis, mit zwei Unterschieden:
+
+- Er kann nur die eigenen Werte des angefochtenen Beweises ändern (Name, Beschreibung, Quellen, Bewertungen usw.), nicht aber den Wert, den er vorschlägt.
+- Der ursprüngliche Beweis wird unter seinen Unterbeweisen kopiert, damit er ebenfalls im Ergebnis berücksichtigt wird. Diese Kopie kann nicht geändert werden.
 
 ## Auswirkung und Gesamtwert

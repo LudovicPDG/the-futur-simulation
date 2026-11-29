@@ -148,10 +148,17 @@ Pour cela, on ajoute une **preuve** : un argument qui propose une autre valeur. 
 - comment la **vérifier** et comment la **réfuter** ;
 - ses propres scores : véracité, incertitude, pertinence et originalité.
 
-La valeur retenue n'est jamais écrasée par une preuve : elle résulte du **poids de toutes les preuves**.
-
 Pour les valeurs sur lesquelles on ne peut pas faire d'opération mathématique, comme les valeurs textuelles ou les tableaux, on retient la valeur de la preuve qui a le meilleur score, calculé à partir de sa véracité et de sa pertinence. [Cette opération est détaillée ici](./operation.md#texte-et-tableau).
 
-Pour les valeurs numériques, les booléens et les fonctions, on fait simplement la moyenne pondérée de toutes les valeurs proposées. Le poids de chaque preuve est calculé à partir de sa véracité, de son originalité et de sa pertinence. Une preuve dont un de ces scores est trop faible est ignorée, pour empêcher quelqu'un de noyer un fait sous de multiples petites preuves sans valeur, ou de le fausser en mettant des données abérente. [Cette opération est détaillée ici](./operation.md#valeur-numérique-booléen-et-fonction).
+Pour les valeurs numériques et les fonctions, on fait simplement la moyenne pondérée de toutes les valeurs proposées. Le poids de chaque preuve est calculé à partir de sa véracité, de son originalité et de sa pertinence. Une preuve dont un de ces scores est trop faible est ignorée, pour empêcher quelqu'un de noyer un fait sous de multiples petites preuves sans valeur, ou de le fausser avec des données aberrantes. [Cette opération est détaillée ici](./operation.md#valeur-numérique-et-fonction).
+
+Pour les booléens, on ne fait pas de moyenne : chaque preuve vote « vrai » ou « faux » avec son poids (calculé comme ci-dessus), et le camp qui pèse le plus l'emporte. [Cette opération est détaillée ici](./operation.md#booléen).
+
+### Les sous-preuves
+
+Une preuve peut elle-même être contestée par une **sous-preuve**. Une sous-preuve fonctionne comme une preuve, avec deux différences :
+
+- elle ne peut modifier que les valeurs propres de la preuve contestée (son nom, sa description, ses sources, ses scores, etc.), mais pas la valeur qu'elle propose ;
+- la preuve d'origine est recopiée parmi ses sous-preuves, afin qu'elle soit elle aussi comptée dans le résultat. Cette copie n'est pas modifiable.
 
 ## Impact et score global

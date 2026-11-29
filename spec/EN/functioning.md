@@ -150,10 +150,17 @@ To do so, a **proof** is added: an argument that proposes another value. A proof
 - how to **verify** it and how to **refute** it;
 - its own scores: veracity, uncertainty, relevance and originality.
 
-The retained value is never overwritten by a proof: it results from the **weight of all the proofs**.
-
 For values on which no mathematical operation can be performed, such as text values or arrays, the value of the proof with the best score, computed from its veracity and relevance, is retained. [This operation is detailed here](./operation.md#text-and-array).
 
-For numeric values, booleans and functions, a weighted average of all the proposed values is simply taken. The weight of each proof is computed from its veracity, originality and relevance. A proof for which one of these scores is too low is ignored, to prevent someone from drowning a fact under many small worthless proofs, or from distorting it by entering outlier data. [This operation is detailed here](./operation.md#numeric-value-boolean-and-function).
+For numeric values and functions, a weighted average of all the proposed values is simply taken. The weight of each proof is computed from its veracity, originality and relevance. A proof for which one of these scores is too low is ignored, to prevent someone from drowning a fact under many small worthless proofs, or from distorting it with outlier data. [This operation is detailed here](./operation.md#numeric-value-and-function).
+
+For booleans, no average is taken: each proof votes "true" or "false" with its weight (computed as above), and the side with the greater total weight wins. [This operation is detailed here](./operation.md#boolean).
+
+### Sub-proofs
+
+A proof can itself be challenged by a **sub-proof**. A sub-proof works like a proof, with two differences:
+
+- it can only modify the own values of the challenged proof (its name, description, sources, scores, etc.), but not the value it proposes;
+- the original proof is copied among its sub-proofs so that it is also counted in the result. This copy cannot be modified.
 
 ## Impact and Global Score
