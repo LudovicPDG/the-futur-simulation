@@ -7,11 +7,12 @@ The simulation is made of **facts** and **links**:
 
 The simulation is therefore represented as a graph: facts are the vertices, links are the edges between them.
 
-Three mechanisms make the whole thing work:
+Four mechanisms make the whole thing work:
 
 1. [The Genie](#the-genie) creates and estimates elements.
-2. [Facts](#facts) have predefined types, which inherit from one another.
-3. [Links](#links) propagate influence from one fact to another.
+2. [The time machine](#the-time-machine) changes the simulated era.
+3. [Facts](#facts) have predefined types, which inherit from one another.
+4. [Links](#links) propagate influence from one fact to another.
 
 Finally, [everything can be challenged](#the-proof-system) through proofs.
 
@@ -30,6 +31,12 @@ It is used to build the world without the user having to fill everything in by h
 - it evaluates proofs: their credibility and their impact.
 
 AI is expensive: the Genie only steps in when an element is created or modified. After that, the simulation computes the consequences on its own.
+
+---
+
+## The Time Machine
+
+In this simulation, you can change the era being modeled using an element called the time machine. To do so, simply drag the time machine's scrollbar, on the right of the screen, or manually change the date above this element. Doing so changes certain variables of the simulation, because most numerical values in it are functions that take a variable t as their argument, describing how the element evolves over time. The time machine therefore changes the argument t of the various functions.
 
 ---
 

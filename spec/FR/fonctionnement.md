@@ -7,11 +7,12 @@ La simulation est composée de **faits** et de **liens** :
 
 La simulation est donc représentée sous la forme d'un graphe : les faits sont les sommets, les liens sont les arcs entre eux.
 
-Trois mécanismes font fonctionner l'ensemble :
+Quatre mécanismes font fonctionner l'ensemble :
 
 1. [Le Génie](#le-génie) crée et estime les éléments.
-2. [Les faits](#les-faits) sont de types prédéfinis, qui héritent les uns des autres.
-3. [Les liens](#les-liens) propagent l'influence d'un fait à l'autre.
+2. [La machine à voyager dans le temps](#la-machine-à-voyager-dans-le-temps) modifie l'époque simulée.
+3. [Les faits](#les-faits) sont de types prédéfinis, qui héritent les uns des autres.
+4. [Les liens](#les-liens) propagent l'influence d'un fait à l'autre.
 
 Enfin, [tout peut être contesté](#le-système-de-preuves) grâce aux preuves.
 
@@ -30,6 +31,10 @@ Il sert à construire le monde sans que l'utilisateur ait à tout remplir à la 
 - il évalue les preuves : leur crédibilité et leur impact.
 
 L'IA coûte cher : le Génie n'intervient que lorsqu'un élément est créé ou modifié. Ensuite, la simulation calcule seule les conséquences.
+
+## La machine à voyager dans le temps
+
+Dans cette simulation, on peut modifier l'époque modélisée grâce à un élément appelé la machine à voyager dans le temps. Pour cela, il suffit de faire glisser la barre de défilement de la machine à voyager dans le temps, à droite de l'écran, ou de changer manuellement la date au-dessus de cet élément. Cela modifie certaines variables de la simulation, car la plupart des valeurs numériques y sont des fonctions prenant comme argument une variable t, qui décrit l'évolution de l'élément en fonction du temps. La machine à voyager dans le temps modifie donc l'argument t des différentes fonctions.
 
 ---
 

@@ -7,11 +7,12 @@ Die Simulation besteht aus **Fakten** und **Verknüpfungen**:
 
 Die Simulation wird somit als Graph dargestellt: Die Fakten sind die Knoten, die Verknüpfungen sind die Kanten zwischen ihnen.
 
-Drei Mechanismen halten das Ganze am Laufen:
+Vier Mechanismen halten das Ganze am Laufen:
 
 1. [Der Dschinn](#der-dschinn) erstellt und schätzt die Elemente.
-2. [Die Fakten](#die-fakten) haben vordefinierte Typen, die voneinander erben.
-3. [Die Verknüpfungen](#die-verknüpfungen) übertragen den Einfluss von einem Fakt auf den anderen.
+2. [Die Zeitmaschine](#die-zeitmaschine) ändert die simulierte Epoche.
+3. [Die Fakten](#die-fakten) haben vordefinierte Typen, die voneinander erben.
+4. [Die Verknüpfungen](#die-verknüpfungen) übertragen den Einfluss von einem Fakt auf den anderen.
 
 Schließlich kann [alles angefochten werden](#das-beweissystem), dank der Beweise.
 
@@ -30,6 +31,12 @@ Er dient dazu, die Welt aufzubauen, ohne dass der Nutzer alles von Hand ausfüll
 - er bewertet die Beweise: ihre Glaubwürdigkeit und ihre Auswirkung.
 
 KI ist teuer: Der Dschinn greift nur ein, wenn ein Element erstellt oder geändert wird. Danach berechnet die Simulation die Folgen allein.
+
+---
+
+## Die Zeitmaschine
+
+In dieser Simulation lässt sich die modellierte Epoche mithilfe eines Elements namens Zeitmaschine ändern. Dazu genügt es, die Bildlaufleiste der Zeitmaschine am rechten Bildschirmrand zu verschieben oder das Datum oberhalb dieses Elements manuell zu ändern. Dadurch ändern sich bestimmte Variablen der Simulation, denn die meisten numerischen Werte sind hier Funktionen, die als Argument eine Variable t erhalten, die die Entwicklung des Elements in der Zeit beschreibt. Die Zeitmaschine ändert also das Argument t der verschiedenen Funktionen.
 
 ---
 

@@ -7,11 +7,12 @@ La simulación se compone de **hechos** y **vínculos**:
 
 Por tanto, la simulación se representa como un grafo: los hechos son los vértices y los vínculos son las aristas entre ellos.
 
-Tres mecanismos hacen funcionar el conjunto:
+Cuatro mecanismos hacen funcionar el conjunto:
 
 1. [El Genio](#el-genio) crea y estima los elementos.
-2. [Los hechos](#los-hechos) tienen tipos predefinidos, que heredan unos de otros.
-3. [Los vínculos](#los-vínculos) propagan la influencia de un hecho a otro.
+2. [La máquina del tiempo](#la-máquina-del-tiempo) cambia la época simulada.
+3. [Los hechos](#los-hechos) tienen tipos predefinidos, que heredan unos de otros.
+4. [Los vínculos](#los-vínculos) propagan la influencia de un hecho a otro.
 
 Por último, [todo puede ser refutado](#el-sistema-de-pruebas) gracias a las pruebas.
 
@@ -30,6 +31,12 @@ Sirve para construir el mundo sin que el usuario tenga que rellenarlo todo a man
 - evalúa las pruebas: su credibilidad y su impacto.
 
 La IA es cara: el Genio solo interviene cuando se crea o se modifica un elemento. Después, la simulación calcula las consecuencias por sí sola.
+
+---
+
+## La máquina del tiempo
+
+En esta simulación se puede cambiar la época modelada gracias a un elemento llamado la máquina del tiempo. Para ello basta con deslizar la barra de desplazamiento de la máquina del tiempo, a la derecha de la pantalla, o cambiar manualmente la fecha situada encima de este elemento. Esto modifica ciertas variables de la simulación, ya que la mayoría de los valores numéricos son funciones que toman como argumento una variable t, que describe la evolución del elemento a lo largo del tiempo. La máquina del tiempo modifica, por tanto, el argumento t de las distintas funciones.
 
 ---
 
