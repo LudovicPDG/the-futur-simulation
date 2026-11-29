@@ -35,11 +35,7 @@ $$
 
 **Condition d'exclusion :** Les preuves ayant une véracité, une originalité ou une pertinence inférieure à 10 ne sont pas prises en compte dans le calcul.
 
-**Fonction (évolution).** Une fonction est une valeur dans le temps : la même moyenne pondérée est appliquée aux fonctions $X_i(t)$, avec les mêmes poids et la même condition d'exclusion. Les poids sont évalués au moment courant $t$ de la simulation, puis appliqués à toute la courbe. L'incertitude haute et l'incertitude basse suivent la même moyenne, mais chaque côté est décidé séparément, uniquement par les preuves qui l'ont modifié (si aucune ne l'a fait, l'existant est conservé). Le résultat n'est jamais négatif :
-
-$$
-U_{\text{new}}(t)=\frac{\sum_i U_i(t)\,(V_iO_iR_i)}{\sum_i(V_iO_iR_i)}\quad(\geq 0)
-$$
+**Fonction (évolution).** Dans cette simulation, une fonction est une valeur dans le temps. On effectue donc exactement les mêmes opérations, en calculant simplement la valeur de la fonction à un instant $t$.
 
 ## Booléen
 

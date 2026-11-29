@@ -35,11 +35,7 @@ $$
 
 **Exclusion condition:** Proofs with a veracity, originality or relevance below 10 are not taken into account in the calculation.
 
-**Function (evolution).** A function is a value in time: the same weighted average is applied to the functions $X_i(t)$, with the same weights and the same exclusion condition. The weights are evaluated at the current moment $t$ of the simulation and then applied to the whole curve. The uncertainty above and the uncertainty below follow the same average, but each side is decided separately, only by the proofs that modified it (if none did, the existing one is kept). The result is never negative:
-
-$$
-U_{\text{new}}(t)=\frac{\sum_i U_i(t)\,(V_iO_iR_i)}{\sum_i(V_iO_iR_i)}\quad(\geq 0)
-$$
+**Function (evolution).** In this simulation, a function is a value in time. The exact same operations are therefore performed, simply by computing the value of the function at a moment $t$.
 
 ## Boolean
 

@@ -35,11 +35,7 @@ $$
 
 **Ausschlussbedingung:** Beweise mit einem Wahrheitsgrad, einer Originalität oder einer Relevanz unter 10 werden bei der Berechnung nicht berücksichtigt.
 
-**Funktion (Entwicklung).** Eine Funktion ist ein Wert in der Zeit: Auf die Funktionen $X_i(t)$ wird derselbe gewichtete Mittelwert angewendet, mit denselben Gewichten und derselben Ausschlussbedingung. Die Gewichte werden zum aktuellen Zeitpunkt $t$ der Simulation ausgewertet und dann auf die gesamte Kurve angewendet. Die obere und die untere Unsicherheit folgen demselben Mittelwert, aber jede Seite wird getrennt entschieden, nur von den Beweisen, die sie verändert haben (hat keiner sie verändert, bleibt die bestehende erhalten). Das Ergebnis ist nie negativ:
-
-$$
-U_{\text{new}}(t)=\frac{\sum_i U_i(t)\,(V_iO_iR_i)}{\sum_i(V_iO_iR_i)}\quad(\geq 0)
-$$
+**Funktion (Entwicklung).** In dieser Simulation ist eine Funktion ein Wert in der Zeit. Es werden daher genau dieselben Operationen durchgeführt, wobei einfach der Wert der Funktion zu einem Zeitpunkt $t$ berechnet wird.
 
 ## Boolescher Wert
 

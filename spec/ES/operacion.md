@@ -35,11 +35,7 @@ $$
 
 **Condición de exclusión:** Las pruebas con una veracidad, una originalidad o una pertinencia inferior a 10 no se tienen en cuenta en el cálculo.
 
-**Función (evolución).** Una función es un valor en el tiempo: se aplica la misma media ponderada a las funciones $X_i(t)$, con los mismos pesos y la misma condición de exclusión. Los pesos se evalúan en el momento actual $t$ de la simulación y luego se aplican a toda la curva. La incertidumbre superior y la inferior siguen la misma media, pero cada lado se decide por separado, únicamente por las pruebas que lo modificaron (si ninguna lo hizo, se conserva la existente). El resultado nunca es negativo:
-
-$$
-U_{\text{new}}(t)=\frac{\sum_i U_i(t)\,(V_iO_iR_i)}{\sum_i(V_iO_iR_i)}\quad(\geq 0)
-$$
+**Función (evolución).** En esta simulación, una función es un valor en el tiempo. Por tanto, se realizan exactamente las mismas operaciones, simplemente calculando el valor de la función en un instante $t$.
 
 ## Booleano
 
