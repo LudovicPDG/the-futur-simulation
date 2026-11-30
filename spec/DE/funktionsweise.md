@@ -168,3 +168,9 @@ Ein Beweis kann seinerseits durch einen **Unterbeweis** angefochten werden. Ein 
 - Der ursprüngliche Beweis wird unter seinen Unterbeweisen kopiert, damit er ebenfalls im Ergebnis berücksichtigt wird. Diese Kopie kann nicht geändert werden.
 
 ## Auswirkung und Gesamtwert
+
+---
+
+← [Zurück: Präsentation](./praesentation.md) · [Weiter: Beweissystem](./berechnung.md) →
+
+📖 **Navigation:** [Präsentation](./praesentation.md) · **Funktionsweise** · [Beweissystem](./berechnung.md) · [Programmierung](./programmierung.md) · [Struktur](./structure.md)

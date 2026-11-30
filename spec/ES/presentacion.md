@@ -16,3 +16,9 @@ La mayoría de las simulaciones clásicas son específicas de un solo ámbito y 
 **El objetivo final** es maximizar la **satisfacción global de la humanidad a largo plazo**.
 
 [Ver el funcionamiento](./funcionamiento.md)
+
+---
+
+[Siguiente: Funcionamiento](./funcionamiento.md) →
+
+📖 **Navegación:** **Presentación** · [Funcionamiento](./funcionamiento.md) · [Sistema de pruebas](./operacion.md) · [Programación](./programacion.md) · [Estructura](./structure.md)

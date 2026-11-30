@@ -16,3 +16,9 @@ Most classic simulations are specific to a single domain and are fixed: an exper
 **The ultimate goal** is to maximize the **overall satisfaction of humanity over the long term**.
 
 [See how it works](./functioning.md)
+
+---
+
+[Next: How it works](./functioning.md) →
+
+📖 **Navigation:** **Presentation** · [How it works](./functioning.md) · [Proof system](./operation.md) · [Programming](./programing.md) · [Structure](./structure.md)

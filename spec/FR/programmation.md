@@ -16,3 +16,9 @@ Fonctionnement :
 3. L'IA lit ce que l'utilisateur a changé dans la spec, puis effectue les changements correspondants dans le code.
 
 Pour que cela fonctionne, l'utilisateur doit utiliser un système de versionnage comme Git. Par exemple, avec Git, il fait un `commit` et un `push` à chaque fois qu'il est satisfait du travail de l'IA. Cela permet à lui et à l'IA de comparer facilement ce qui a changé et de revenir en arrière si besoin.
+
+---
+
+← [Précédent : Système de preuve](./operation.md) · [Suivant : Structure](./structure.md) →
+
+📖 **Navigation :** [Présentation](./presentation.md) · [Fonctionnement](./fonctionnement.md) · [Système de preuve](./operation.md) · **Programmation** · [Structure](./structure.md)

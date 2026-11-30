@@ -16,3 +16,9 @@ Die meisten klassischen Simulationen sind auf einen Bereich beschränkt und star
 **Das oberste Ziel** ist es, die **globale Zufriedenheit der Menschheit langfristig zu maximieren**.
 
 [Funktionsweise ansehen](./funktionsweise.md)
+
+---
+
+[Weiter: Funktionsweise](./funktionsweise.md) →
+
+📖 **Navigation:** **Präsentation** · [Funktionsweise](./funktionsweise.md) · [Beweissystem](./berechnung.md) · [Programmierung](./programmierung.md) · [Struktur](./structure.md)

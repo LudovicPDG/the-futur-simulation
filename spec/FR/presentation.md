@@ -16,3 +16,9 @@ La plupart des simulations classiques sont relatif a un domaine et sont figées 
 **L'objectif ultime** est de maximiser la **satisfaction globale de l'humanité sur le long terme**. 
 
 [Voir le fonctionnement](./fonctionning.md)
+
+---
+
+[Suivant : Fonctionnement](./fonctionnement.md) →
+
+📖 **Navigation :** **Présentation** · [Fonctionnement](./fonctionnement.md) · [Système de preuve](./operation.md) · [Programmation](./programmation.md) · [Structure](./structure.md)

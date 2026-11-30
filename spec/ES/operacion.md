@@ -52,3 +52,9 @@ $$
 - Si $B>0$, el nuevo valor es `true`.
 - Si $B<0$, el nuevo valor es `false`.
 - Si $B=0$ (empate, o ninguna prueba contada), se conserva el valor anterior.
+
+---
+
+← [Anterior: Funcionamiento](./funcionamiento.md) · [Siguiente: Programación](./programacion.md) →
+
+📖 **Navegación:** [Presentación](./presentacion.md) · [Funcionamiento](./funcionamiento.md) · **Sistema de pruebas** · [Programación](./programacion.md) · [Estructura](./structure.md)

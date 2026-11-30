@@ -168,3 +168,9 @@ Una prueba puede ser refutada a su vez por una **subprueba**. Una subprueba func
 - la prueba original se copia entre sus subpruebas para que también se cuente en el resultado. Esta copia no se puede modificar.
 
 ## Impacto y puntuación global
+
+---
+
+← [Anterior: Presentación](./presentacion.md) · [Siguiente: Sistema de pruebas](./operacion.md) →
+
+📖 **Navegación:** [Presentación](./presentacion.md) · **Funcionamiento** · [Sistema de pruebas](./operacion.md) · [Programación](./programacion.md) · [Estructura](./structure.md)

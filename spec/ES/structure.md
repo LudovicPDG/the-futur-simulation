@@ -141,3 +141,9 @@ static/
 
 - `node_modules/`: dependencias de npm
 - `.svelte-kit/`: archivos generados por SvelteKit
+
+---
+
+← [Anterior: Programación](./programacion.md)
+
+📖 **Navegación:** [Presentación](./presentacion.md) · [Funcionamiento](./funcionamiento.md) · [Sistema de pruebas](./operacion.md) · [Programación](./programacion.md) · **Estructura**

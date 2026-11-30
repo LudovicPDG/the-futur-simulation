@@ -52,3 +52,9 @@ $$
 - If $B>0$, the new value is `true`.
 - If $B<0$, the new value is `false`.
 - If $B=0$ (tie, or no counted proof), the previous value is kept.
+
+---
+
+← [Previous: How it works](./functioning.md) · [Next: Programming](./programing.md) →
+
+📖 **Navigation:** [Presentation](./presentation.md) · [How it works](./functioning.md) · **Proof system** · [Programming](./programing.md) · [Structure](./structure.md)

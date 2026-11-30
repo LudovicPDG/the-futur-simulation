@@ -16,3 +16,9 @@ How it works:
 3. The AI reads what the user changed in the spec, then makes the corresponding changes in the code.
 
 For this to work, the user must use a versioning system such as Git. For example, with Git, they make a `commit` and a `push` each time they are satisfied with the AI's work. This lets both the user and the AI easily compare what has changed and roll back if needed.
+
+---
+
+← [Previous: Proof system](./operation.md) · [Next: Structure](./structure.md) →
+
+📖 **Navigation:** [Presentation](./presentation.md) · [How it works](./functioning.md) · [Proof system](./operation.md) · **Programming** · [Structure](./structure.md)

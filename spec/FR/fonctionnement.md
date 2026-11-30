@@ -166,3 +166,9 @@ Une preuve peut elle-même être contestée par une **sous-preuve**. Une sous-pr
 - la preuve d'origine est recopiée parmi ses sous-preuves, afin qu'elle soit elle aussi comptée dans le résultat. Cette copie n'est pas modifiable.
 
 ## Impact et score global
+
+---
+
+← [Précédent : Présentation](./presentation.md) · [Suivant : Système de preuve](./operation.md) →
+
+📖 **Navigation :** [Présentation](./presentation.md) · **Fonctionnement** · [Système de preuve](./operation.md) · [Programmation](./programmation.md) · [Structure](./structure.md)

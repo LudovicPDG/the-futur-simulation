@@ -16,3 +16,9 @@ Ablauf:
 3. Die KI liest, was der Benutzer in der Spec geändert hat, und nimmt dann die entsprechenden Änderungen im Code vor.
 
 Damit dies funktioniert, muss der Benutzer ein Versionierungssystem wie Git verwenden. Mit Git macht er zum Beispiel jedes Mal einen `commit` und einen `push`, wenn er mit der Arbeit der KI zufrieden ist. So können der Benutzer und die KI leicht vergleichen, was sich geändert hat, und bei Bedarf zu einem früheren Stand zurückkehren.
+
+---
+
+← [Zurück: Beweissystem](./berechnung.md) · [Weiter: Struktur](./structure.md) →
+
+📖 **Navigation:** [Präsentation](./praesentation.md) · [Funktionsweise](./funktionsweise.md) · [Beweissystem](./berechnung.md) · **Programmierung** · [Struktur](./structure.md)

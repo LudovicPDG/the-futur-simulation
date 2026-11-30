@@ -168,3 +168,9 @@ A proof can itself be challenged by a **sub-proof**. A sub-proof works like a pr
 - the original proof is copied among its sub-proofs so that it is also counted in the result. This copy cannot be modified.
 
 ## Impact and Global Score
+
+---
+
+← [Previous: Presentation](./presentation.md) · [Next: Proof system](./operation.md) →
+
+📖 **Navigation:** [Presentation](./presentation.md) · **How it works** · [Proof system](./operation.md) · [Programming](./programing.md) · [Structure](./structure.md)
