@@ -1,3 +1,7 @@
+🌐 **Sprache:** [English](../EN/programing.md) · [Français](../FR/programmation.md) · [Español](../ES/programacion.md) · **Deutsch**
+
+---
+
 Dieses Projekt folgt einer Methode namens „Spec Driven Development" (spezifikationsgetriebene Entwicklung), die sehr strikt angewendet wird: Nahezu die gesamte Software muss in der Spec beschrieben sein.
 
 Das hat zwei Vorteile:

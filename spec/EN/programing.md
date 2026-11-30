@@ -1,3 +1,7 @@
+🌐 **Language:** **English** · [Français](../FR/programmation.md) · [Español](../ES/programacion.md) · [Deutsch](../DE/programmierung.md)
+
+---
+
 This project follows a method called "spec driven development", applied very strictly: almost the entire software must be described in the spec.
 
 This has two advantages:

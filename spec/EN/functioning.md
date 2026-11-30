@@ -1,3 +1,7 @@
+🌐 **Language:** **English** · [Français](../FR/fonctionnement.md) · [Español](../ES/funcionamiento.md) · [Deutsch](../DE/funktionsweise.md)
+
+---
+
 # How It Works
 
 The simulation is made of **facts** and **links**:

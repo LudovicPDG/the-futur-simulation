@@ -1,3 +1,7 @@
+🌐 **Langue :** [English](../EN/functioning.md) · **Français** · [Español](../ES/funcionamiento.md) · [Deutsch](../DE/funktionsweise.md)
+
+---
+
 # Fonctionnement
 
 La simulation est composée de **faits** et de **liens** :

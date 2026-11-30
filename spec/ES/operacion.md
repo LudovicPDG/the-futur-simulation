@@ -1,3 +1,7 @@
+🌐 **Idioma:** [English](../EN/operation.md) · [Français](../FR/operation.md) · **Español** · [Deutsch](../DE/berechnung.md)
+
+---
+
 # Sistema de pruebas
 
 ## Texto y tabla

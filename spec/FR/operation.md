@@ -1,3 +1,7 @@
+🌐 **Langue :** [English](../EN/operation.md) · **Français** · [Español](../ES/operacion.md) · [Deutsch](../DE/berechnung.md)
+
+---
+
 # Système de preuve
 
 ## Texte et tableau

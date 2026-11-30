@@ -1,3 +1,7 @@
+🌐 **Sprache:** [English](../EN/functioning.md) · [Français](../FR/fonctionnement.md) · [Español](../ES/funcionamiento.md) · **Deutsch**
+
+---
+
 # Funktionsweise
 
 Die Simulation besteht aus **Fakten** und **Verknüpfungen**:

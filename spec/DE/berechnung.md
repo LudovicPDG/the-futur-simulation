@@ -1,3 +1,7 @@
+🌐 **Sprache:** [English](../EN/operation.md) · [Français](../FR/operation.md) · [Español](../ES/operacion.md) · **Deutsch**
+
+---
+
 # Beweissystem
 
 ## Text und Tabelle

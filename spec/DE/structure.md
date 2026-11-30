@@ -1,3 +1,7 @@
+🌐 **Sprache:** [English](../EN/structure.md) · [Français](../FR/structure.md) · [Español](../ES/structure.md) · **Deutsch**
+
+---
+
 # Projektstruktur
 
 SvelteKit-Projekt (TypeScript) zur Weltsimulation, entwickelt nach dem „Spec Driven Development": Die Spezifikation (Ordner `spec/`) beschreibt fast die gesamte Software, und der Code ergibt sich daraus (siehe [programmierung.md](programmierung.md)).

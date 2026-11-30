@@ -1,3 +1,7 @@
+🌐 **Language:** **English** · [Français](../FR/operation.md) · [Español](../ES/operacion.md) · [Deutsch](../DE/berechnung.md)
+
+---
+
 # Proof System
 
 ## Text and array
