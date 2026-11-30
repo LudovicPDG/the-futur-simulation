@@ -1,1 +1,1 @@
-[follow this rule](./programing.md)
+[follow this rule](./spec/EN/programing.md)
