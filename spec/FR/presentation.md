@@ -21,4 +21,10 @@ La plupart des simulations classiques sont relatif a un domaine et sont figées 
 
 [Suivant : Fonctionnement](./fonctionnement.md) →
 
-📖 **Navigation :** **Présentation** · [Fonctionnement](./fonctionnement.md) · [Système de preuve](./operation.md) · [Programmation](./programmation.md) · [Structure](./structure.md)
+| 📖 **Sommaire** |
+| :--- |
+| ▶ **Présentation** |
+| [Fonctionnement](./fonctionnement.md) |
+| [Système de preuve](./operation.md) |
+| [Programmation](./programmation.md) |
+| [Structure](./structure.md) |

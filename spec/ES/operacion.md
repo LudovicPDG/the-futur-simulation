@@ -57,4 +57,10 @@ $$
 
 ← [Anterior: Funcionamiento](./funcionamiento.md) · [Siguiente: Programación](./programacion.md) →
 
-📖 **Navegación:** [Presentación](./presentacion.md) · [Funcionamiento](./funcionamiento.md) · **Sistema de pruebas** · [Programación](./programacion.md) · [Estructura](./structure.md)
+| 📖 **Índice** |
+| :--- |
+| [Presentación](./presentacion.md) |
+| [Funcionamiento](./funcionamiento.md) |
+| ▶ **Sistema de pruebas** |
+| [Programación](./programacion.md) |
+| [Estructura](./structure.md) |

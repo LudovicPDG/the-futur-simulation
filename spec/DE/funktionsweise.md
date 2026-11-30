@@ -173,4 +173,10 @@ Ein Beweis kann seinerseits durch einen **Unterbeweis** angefochten werden. Ein 
 
 ← [Zurück: Präsentation](./praesentation.md) · [Weiter: Beweissystem](./berechnung.md) →
 
-📖 **Navigation:** [Präsentation](./praesentation.md) · **Funktionsweise** · [Beweissystem](./berechnung.md) · [Programmierung](./programmierung.md) · [Struktur](./structure.md)
+| 📖 **Inhalt** |
+| :--- |
+| [Präsentation](./praesentation.md) |
+| ▶ **Funktionsweise** |
+| [Beweissystem](./berechnung.md) |
+| [Programmierung](./programmierung.md) |
+| [Struktur](./structure.md) |

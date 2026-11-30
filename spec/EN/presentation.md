@@ -21,4 +21,10 @@ Most classic simulations are specific to a single domain and are fixed: an exper
 
 [Next: How it works](./functioning.md) →
 
-📖 **Navigation:** **Presentation** · [How it works](./functioning.md) · [Proof system](./operation.md) · [Programming](./programing.md) · [Structure](./structure.md)
+| 📖 **Contents** |
+| :--- |
+| ▶ **Presentation** |
+| [How it works](./functioning.md) |
+| [Proof system](./operation.md) |
+| [Programming](./programing.md) |
+| [Structure](./structure.md) |

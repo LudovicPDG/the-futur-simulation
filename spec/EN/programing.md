@@ -21,4 +21,10 @@ For this to work, the user must use a versioning system such as Git. For example
 
 ← [Previous: Proof system](./operation.md) · [Next: Structure](./structure.md) →
 
-📖 **Navigation:** [Presentation](./presentation.md) · [How it works](./functioning.md) · [Proof system](./operation.md) · **Programming** · [Structure](./structure.md)
+| 📖 **Contents** |
+| :--- |
+| [Presentation](./presentation.md) |
+| [How it works](./functioning.md) |
+| [Proof system](./operation.md) |
+| ▶ **Programming** |
+| [Structure](./structure.md) |

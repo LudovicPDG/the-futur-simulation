@@ -21,4 +21,10 @@ Para que esto funcione, el usuario debe utilizar un sistema de control de versio
 
 ← [Anterior: Sistema de pruebas](./operacion.md) · [Siguiente: Estructura](./structure.md) →
 
-📖 **Navegación:** [Presentación](./presentacion.md) · [Funcionamiento](./funcionamiento.md) · [Sistema de pruebas](./operacion.md) · **Programación** · [Estructura](./structure.md)
+| 📖 **Índice** |
+| :--- |
+| [Presentación](./presentacion.md) |
+| [Funcionamiento](./funcionamiento.md) |
+| [Sistema de pruebas](./operacion.md) |
+| ▶ **Programación** |
+| [Estructura](./structure.md) |

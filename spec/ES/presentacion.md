@@ -21,4 +21,10 @@ La mayoría de las simulaciones clásicas son específicas de un solo ámbito y 
 
 [Siguiente: Funcionamiento](./funcionamiento.md) →
 
-📖 **Navegación:** **Presentación** · [Funcionamiento](./funcionamiento.md) · [Sistema de pruebas](./operacion.md) · [Programación](./programacion.md) · [Estructura](./structure.md)
+| 📖 **Índice** |
+| :--- |
+| ▶ **Presentación** |
+| [Funcionamiento](./funcionamiento.md) |
+| [Sistema de pruebas](./operacion.md) |
+| [Programación](./programacion.md) |
+| [Estructura](./structure.md) |

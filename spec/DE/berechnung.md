@@ -57,4 +57,10 @@ $$
 
 ← [Zurück: Funktionsweise](./funktionsweise.md) · [Weiter: Programmierung](./programmierung.md) →
 
-📖 **Navigation:** [Präsentation](./praesentation.md) · [Funktionsweise](./funktionsweise.md) · **Beweissystem** · [Programmierung](./programmierung.md) · [Struktur](./structure.md)
+| 📖 **Inhalt** |
+| :--- |
+| [Präsentation](./praesentation.md) |
+| [Funktionsweise](./funktionsweise.md) |
+| ▶ **Beweissystem** |
+| [Programmierung](./programmierung.md) |
+| [Struktur](./structure.md) |

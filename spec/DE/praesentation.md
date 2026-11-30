@@ -21,4 +21,10 @@ Die meisten klassischen Simulationen sind auf einen Bereich beschränkt und star
 
 [Weiter: Funktionsweise](./funktionsweise.md) →
 
-📖 **Navigation:** **Präsentation** · [Funktionsweise](./funktionsweise.md) · [Beweissystem](./berechnung.md) · [Programmierung](./programmierung.md) · [Struktur](./structure.md)
+| 📖 **Inhalt** |
+| :--- |
+| ▶ **Präsentation** |
+| [Funktionsweise](./funktionsweise.md) |
+| [Beweissystem](./berechnung.md) |
+| [Programmierung](./programmierung.md) |
+| [Struktur](./structure.md) |

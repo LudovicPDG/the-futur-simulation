@@ -21,4 +21,10 @@ Pour que cela fonctionne, l'utilisateur doit utiliser un système de versionnage
 
 ← [Précédent : Système de preuve](./operation.md) · [Suivant : Structure](./structure.md) →
 
-📖 **Navigation :** [Présentation](./presentation.md) · [Fonctionnement](./fonctionnement.md) · [Système de preuve](./operation.md) · **Programmation** · [Structure](./structure.md)
+| 📖 **Sommaire** |
+| :--- |
+| [Présentation](./presentation.md) |
+| [Fonctionnement](./fonctionnement.md) |
+| [Système de preuve](./operation.md) |
+| ▶ **Programmation** |
+| [Structure](./structure.md) |

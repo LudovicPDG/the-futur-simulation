@@ -57,4 +57,10 @@ $$
 
 ← [Previous: How it works](./functioning.md) · [Next: Programming](./programing.md) →
 
-📖 **Navigation:** [Presentation](./presentation.md) · [How it works](./functioning.md) · **Proof system** · [Programming](./programing.md) · [Structure](./structure.md)
+| 📖 **Contents** |
+| :--- |
+| [Presentation](./presentation.md) |
+| [How it works](./functioning.md) |
+| ▶ **Proof system** |
+| [Programming](./programing.md) |
+| [Structure](./structure.md) |

@@ -146,4 +146,10 @@ static/
 
 ← [Previous: Programming](./programing.md)
 
-📖 **Navigation:** [Presentation](./presentation.md) · [How it works](./functioning.md) · [Proof system](./operation.md) · [Programming](./programing.md) · **Structure**
+| 📖 **Contents** |
+| :--- |
+| [Presentation](./presentation.md) |
+| [How it works](./functioning.md) |
+| [Proof system](./operation.md) |
+| [Programming](./programing.md) |
+| ▶ **Structure** |

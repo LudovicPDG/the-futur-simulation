@@ -146,4 +146,10 @@ static/
 
 ← [Zurück: Programmierung](./programmierung.md)
 
-📖 **Navigation:** [Präsentation](./praesentation.md) · [Funktionsweise](./funktionsweise.md) · [Beweissystem](./berechnung.md) · [Programmierung](./programmierung.md) · **Struktur**
+| 📖 **Inhalt** |
+| :--- |
+| [Präsentation](./praesentation.md) |
+| [Funktionsweise](./funktionsweise.md) |
+| [Beweissystem](./berechnung.md) |
+| [Programmierung](./programmierung.md) |
+| ▶ **Struktur** |

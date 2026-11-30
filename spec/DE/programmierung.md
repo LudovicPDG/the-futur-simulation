@@ -21,4 +21,10 @@ Damit dies funktioniert, muss der Benutzer ein Versionierungssystem wie Git verw
 
 ← [Zurück: Beweissystem](./berechnung.md) · [Weiter: Struktur](./structure.md) →
 
-📖 **Navigation:** [Präsentation](./praesentation.md) · [Funktionsweise](./funktionsweise.md) · [Beweissystem](./berechnung.md) · **Programmierung** · [Struktur](./structure.md)
+| 📖 **Inhalt** |
+| :--- |
+| [Präsentation](./praesentation.md) |
+| [Funktionsweise](./funktionsweise.md) |
+| [Beweissystem](./berechnung.md) |
+| ▶ **Programmierung** |
+| [Struktur](./structure.md) |

@@ -171,4 +171,10 @@ Une preuve peut elle-même être contestée par une **sous-preuve**. Une sous-pr
 
 ← [Précédent : Présentation](./presentation.md) · [Suivant : Système de preuve](./operation.md) →
 
-📖 **Navigation :** [Présentation](./presentation.md) · **Fonctionnement** · [Système de preuve](./operation.md) · [Programmation](./programmation.md) · [Structure](./structure.md)
+| 📖 **Sommaire** |
+| :--- |
+| [Présentation](./presentation.md) |
+| ▶ **Fonctionnement** |
+| [Système de preuve](./operation.md) |
+| [Programmation](./programmation.md) |
+| [Structure](./structure.md) |

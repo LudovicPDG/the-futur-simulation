@@ -173,4 +173,10 @@ A proof can itself be challenged by a **sub-proof**. A sub-proof works like a pr
 
 ← [Previous: Presentation](./presentation.md) · [Next: Proof system](./operation.md) →
 
-📖 **Navigation:** [Presentation](./presentation.md) · **How it works** · [Proof system](./operation.md) · [Programming](./programing.md) · [Structure](./structure.md)
+| 📖 **Contents** |
+| :--- |
+| [Presentation](./presentation.md) |
+| ▶ **How it works** |
+| [Proof system](./operation.md) |
+| [Programming](./programing.md) |
+| [Structure](./structure.md) |

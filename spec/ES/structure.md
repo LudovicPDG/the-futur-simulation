@@ -146,4 +146,10 @@ static/
 
 ← [Anterior: Programación](./programacion.md)
 
-📖 **Navegación:** [Presentación](./presentacion.md) · [Funcionamiento](./funcionamiento.md) · [Sistema de pruebas](./operacion.md) · [Programación](./programacion.md) · **Estructura**
+| 📖 **Índice** |
+| :--- |
+| [Presentación](./presentacion.md) |
+| [Funcionamiento](./funcionamiento.md) |
+| [Sistema de pruebas](./operacion.md) |
+| [Programación](./programacion.md) |
+| ▶ **Estructura** |
