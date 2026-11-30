@@ -1,0 +1,14 @@
+Ce projet suit une méthode de développement dite « spec driven development », appliquée de manière très stricte : la quasi-totalité du logiciel doit être décrite dans la spec.
+
+Cela présente deux avantages :
+
+- le projet reste compréhensible par des personnes sans compétence technique en développement logiciel ;
+- le projet peut être modifié avec l'aide d'une IA, simplement en modifiant la spec.
+
+Fonctionnement :
+
+1. L'utilisateur modifie la spec.
+2. L'utilisateur demande à son IA d'appliquer ces modifications.
+3. L'IA lit ce que l'utilisateur a changé dans la spec, puis effectue les changements correspondants dans le code.
+
+Pour que cela fonctionne, l'utilisateur doit utiliser un système de versionnage comme Git. Par exemple, avec Git, il fait un `commit` et un `push` à chaque fois qu'il est satisfait du travail de l'IA. Cela permet à lui et à l'IA de comparer facilement ce qui a changé et de revenir en arrière si besoin.

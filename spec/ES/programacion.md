@@ -1,0 +1,14 @@
+Este proyecto sigue un método llamado «spec driven development» (desarrollo guiado por la especificación), aplicado de forma muy estricta: casi la totalidad del software debe estar descrita en la spec.
+
+Esto presenta dos ventajas:
+
+- el proyecto sigue siendo comprensible para personas sin conocimientos técnicos de desarrollo de software;
+- el proyecto puede modificarse con la ayuda de una IA, simplemente modificando la spec.
+
+Funcionamiento:
+
+1. El usuario modifica la spec.
+2. El usuario pide a su IA que aplique esas modificaciones.
+3. La IA lee lo que el usuario ha cambiado en la spec y luego realiza los cambios correspondientes en el código.
+
+Para que esto funcione, el usuario debe utilizar un sistema de control de versiones como Git. Por ejemplo, con Git, hace un `commit` y un `push` cada vez que está satisfecho con el trabajo de la IA. Esto les permite, tanto al usuario como a la IA, comparar fácilmente lo que ha cambiado y volver atrás si es necesario.

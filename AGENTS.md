@@ -1,0 +1,1 @@
+[follow this rule](./programing.md)
