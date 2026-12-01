@@ -21,7 +21,7 @@ $$
 
 ## Numeric value and function
 
-In the proof system, when a numeric value is challenged, the weighted average of all the proposed values is computed, where the weight is veracity × originality × relevance × certainty. The certainty is the average of $100-Ih_i$ and $100-Ib_i$, i.e. of the uncertainty above and below, flipped so that a high uncertainty lowers the weight. Proofs whose veracity, originality, relevance or certainty is below 10 are not counted, to avoid spam and certain outlier data.
+In the proof system, when a numeric value is challenged, the weighted average of all the proposed values is computed, where the weight is veracity × originality × relevance × certainty. The certainty is the average of $100-Ih_i$ and $100-Ib_i$, i.e. of the high uncertainty and the low uncertainty, flipped so that a high uncertainty lowers the weight. Proofs whose veracity, originality, relevance or certainty is below 10 are not counted, to avoid spam and certain outlier data.
 
 $$
 X_{\text{new}}=
@@ -36,12 +36,12 @@ $$
 - $V_i$: veracity of proof $i$.
 - $O_i$: originality of proof $i$.
 - $R_i$: relevance of proof $i$.
-- $Ih_i$: uncertainty above of proof $i$.
-- $Ib_i$: uncertainty below of proof $i$.
+- $Ih_i$: high uncertainty of proof $i$.
+- $Ib_i$: low uncertainty of proof $i$.
 - $w_i$: weight of proof $i$.
 - $\sum_i$: sum over all the proofs considered.
 
-**Exclusion condition:** Proofs with a veracity, originality or relevance below 10 are not taken into account in the calculation. The same goes for certainty: a proof whose uncertainty above or below exceeds 90 (i.e. $100-Ih_i<10$ or $100-Ib_i<10$) is ignored.
+**Exclusion condition:** Proofs with a veracity, originality or relevance below 10 are not taken into account in the calculation. The same goes for certainty: a proof whose high or low uncertainty exceeds 90 (i.e. $100-Ih_i<10$ or $100-Ib_i<10$) is ignored.
 
 **Function (evolution).** In this simulation, a function is a value in time. The exact same operations are therefore performed, simply by computing the value of the function at a moment $t$.
 

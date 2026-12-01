@@ -21,7 +21,7 @@ $$
 
 ## Valeur numérique et fonction
 
-Dans le système de preuve, quand une valeur numérique est contestée, on calcule la moyenne pondérée de toutes les valeurs proposées, où le poids est véracité × originalité × pertinence × certitude. La certitude est la moyenne de $100-Ih_i$ et de $100-Ib_i$, c'est-à-dire de l'incertitude au-dessus et en dessous retournées pour qu'une forte incertitude réduise le poids. Les preuves dont la véracité, l'originalité, la pertinence ou la certitude est inférieure à 10 ne sont pas comptées, pour éviter le spam et certaines données aberrantes.
+Dans le système de preuve, quand une valeur numérique est contestée, on calcule la moyenne pondérée de toutes les valeurs proposées, où le poids est véracité × originalité × pertinence × certitude. La certitude est la moyenne de $100-Ih_i$ et de $100-Ib_i$, c'est-à-dire de l'incertitude haute et de l'incertitude basse retournées pour qu'une forte incertitude réduise le poids. Les preuves dont la véracité, l'originalité, la pertinence ou la certitude est inférieure à 10 ne sont pas comptées, pour éviter le spam et certaines données aberrantes.
 
 $$
 X_{\text{new}}=
@@ -36,12 +36,12 @@ $$
 - $V_i$ : véracité de la preuve $i$.
 - $O_i$ : originalité de la preuve $i$.
 - $R_i$ : pertinence de la preuve $i$.
-- $Ih_i$ : incertitude au-dessus de la preuve $i$.
-- $Ib_i$ : incertitude en dessous de la preuve $i$.
+- $Ih_i$ : incertitude haute de la preuve $i$.
+- $Ib_i$ : incertitude basse de la preuve $i$.
 - $w_i$ : poids de la preuve $i$.
 - $\sum_i$ : somme sur toutes les preuves considérées.
 
-**Condition d'exclusion :** Les preuves ayant une véracité, une originalité ou une pertinence inférieure à 10 ne sont pas prises en compte dans le calcul. Il en va de même pour la certitude : une preuve dont l'incertitude au-dessus ou en dessous dépasse 90 (soit $100-Ih_i<10$ ou $100-Ib_i<10$) est ignorée.
+**Condition d'exclusion :** Les preuves ayant une véracité, une originalité ou une pertinence inférieure à 10 ne sont pas prises en compte dans le calcul. Il en va de même pour la certitude : une preuve dont l'incertitude haute ou basse dépasse 90 (soit $100-Ih_i<10$ ou $100-Ib_i<10$) est ignorée.
 
 **Fonction (évolution).** Dans cette simulation, une fonction est une valeur dans le temps. On effectue donc exactement les mêmes opérations, en calculant simplement la valeur de la fonction à un instant $t$.
 

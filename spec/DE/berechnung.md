@@ -21,7 +21,7 @@ $$
 
 ## Numerischer Wert und Funktion
 
-Wird im Beweissystem ein numerischer Wert angefochten, wird der gewichtete Mittelwert aller vorgeschlagenen Werte berechnet, wobei das Gewicht Wahrheitsgrad × Originalität × Relevanz × Sicherheit ist. Die Sicherheit ist der Mittelwert aus $100-Ih_i$ und $100-Ib_i$, also der oberen und unteren Unsicherheit, umgekehrt, sodass eine hohe Unsicherheit das Gewicht verringert. Beweise, deren Wahrheitsgrad, Originalität, Relevanz oder Sicherheit unter 10 liegt, werden nicht berücksichtigt, um Spam und bestimmte Ausreißerdaten zu vermeiden.
+Wird im Beweissystem ein numerischer Wert angefochten, wird der gewichtete Mittelwert aller vorgeschlagenen Werte berechnet, wobei das Gewicht Wahrheitsgrad × Originalität × Relevanz × Sicherheit ist. Die Sicherheit ist der Mittelwert aus $100-Ih_i$ und $100-Ib_i$, also der hohen und der niedrigen Unsicherheit, umgekehrt, sodass eine hohe Unsicherheit das Gewicht verringert. Beweise, deren Wahrheitsgrad, Originalität, Relevanz oder Sicherheit unter 10 liegt, werden nicht berücksichtigt, um Spam und bestimmte Ausreißerdaten zu vermeiden.
 
 $$
 X_{\text{new}}=
@@ -36,12 +36,12 @@ $$
 - $V_i$: Wahrheitsgrad des Beweises $i$.
 - $O_i$: Originalität des Beweises $i$.
 - $R_i$: Relevanz des Beweises $i$.
-- $Ih_i$: obere Unsicherheit des Beweises $i$.
-- $Ib_i$: untere Unsicherheit des Beweises $i$.
+- $Ih_i$: hohe Unsicherheit des Beweises $i$.
+- $Ib_i$: niedrige Unsicherheit des Beweises $i$.
 - $w_i$: Gewicht des Beweises $i$.
 - $\sum_i$: Summe über alle berücksichtigten Beweise.
 
-**Ausschlussbedingung:** Beweise mit einem Wahrheitsgrad, einer Originalität oder einer Relevanz unter 10 werden bei der Berechnung nicht berücksichtigt. Dasselbe gilt für die Sicherheit: Ein Beweis, dessen obere oder untere Unsicherheit 90 übersteigt (also $100-Ih_i<10$ oder $100-Ib_i<10$), wird ignoriert.
+**Ausschlussbedingung:** Beweise mit einem Wahrheitsgrad, einer Originalität oder einer Relevanz unter 10 werden bei der Berechnung nicht berücksichtigt. Dasselbe gilt für die Sicherheit: Ein Beweis, dessen hohe oder niedrige Unsicherheit 90 übersteigt (also $100-Ih_i<10$ oder $100-Ib_i<10$), wird ignoriert.
 
 **Funktion (Entwicklung).** In dieser Simulation ist eine Funktion ein Wert in der Zeit. Es werden daher genau dieselben Operationen durchgeführt, wobei einfach der Wert der Funktion zu einem Zeitpunkt $t$ berechnet wird.
 
