@@ -15,6 +15,10 @@ Ablauf:
 2. Der Benutzer bittet seine KI, diese Änderungen umzusetzen.
 3. Die KI liest, was der Benutzer in der Spec geändert hat, und nimmt dann die entsprechenden Änderungen im Code vor.
 
+Ist die Spec in mehrere Sprachen übersetzt, genügt es, wenn der Benutzer die Spec nur in der Sprache seiner Wahl ändert: Die KI überträgt diese Änderungen anschließend übersetzt in alle anderen Sprachen.
+
+Bittet der Benutzer seine KI, das Projekt direkt zu ändern, ohne den Weg über die Spec, muss die KI zusätzlich zur Änderung des Projekts die Spec in allen Sprachen aktualisieren, damit sie den Stand des Projekts weiterhin korrekt wiedergibt.
+
 Damit dies funktioniert, muss der Benutzer ein Versionierungssystem wie Git verwenden. Mit Git macht er zum Beispiel jedes Mal einen `commit` und einen `push`, wenn er mit der Arbeit der KI zufrieden ist. So können der Benutzer und die KI leicht vergleichen, was sich geändert hat, und bei Bedarf zu einem früheren Stand zurückkehren.
 
 ---
