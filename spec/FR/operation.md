@@ -57,6 +57,10 @@ $$
 - Si $B<0$, la nouvelle valeur est `false`.
 - Si $B=0$ (égalité, ou aucune preuve comptée), l'ancienne valeur est conservée.
 
+## Lien
+
+
+
 ---
 
 ← [Précédent : Fonctionnement](./fonctionnement.md) · [Suivant : Programmation](./programmation.md) →

@@ -57,6 +57,9 @@ $$
 - Ist $B<0$, ist der neue Wert `false`.
 - Ist $B=0$ (Gleichstand oder kein berücksichtigter Beweis), bleibt der bisherige Wert erhalten.
 
+## Verknüpfung
+
+
 ---
 
 ← [Zurück: Funktionsweise](./funktionsweise.md) · [Weiter: Programmierung](./programmierung.md) →

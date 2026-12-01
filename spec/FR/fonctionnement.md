@@ -114,11 +114,13 @@ Un objet, une matière ou une machine. Elle hérite de Fait et ajoute son **nomb
 
 Un lien relie deux faits, de n'importe quel type, et décrit comment une caractéristique de l'un influence une caractéristique de l'autre. Par exemple, « plus il y a de chômage, plus la satisfaction d'un groupe baisse ».
 
-Un lien peut agir dans un sens, dans l'autre, ou dans les deux. Il a lui aussi une existence, une originalité et un impact, comme un fait, et il peut être contesté par des preuves.
-
 Les faits reliés forment un graphe : modifier un fait modifie ceux qui lui sont liés, et ainsi de suite, de proche en proche.
 
-> Cette partie est en cours de rédaction : le fonctionnement détaillé des liens sera ajouté plus tard.
+Un lien a lui aussi une existence, une originalité et un impact, comme un fait. Il est composé d'**éléments**, chacun décrivant comment une caractéristique d'un fait A influence une caractéristique d'un fait B. Un élément peut agir dans un sens, dans l'autre, ou dans les deux. Comme les valeurs d'un fait, tous les éléments d'un lien peuvent être contestés par des preuves.
+
+Chaque élément d'un lien possède une **véracité**, une **incertitude** (haute et basse) et une **originalité**, comme la plupart des valeurs d'un fait. Il possède en plus une valeur propre, la **force**, qui décrit l'intensité de l'influence exercée par le lien.
+
+Pour savoir comment un lien modifie un fait, [cliquez ici](./operation.md#lien).
 
 ---
 
@@ -171,10 +173,10 @@ Une preuve peut elle-même être contestée par une **sous-preuve**. Une sous-pr
 
 ← [Précédent : Présentation](./presentation.md) · [Suivant : Système de preuve](./operation.md) →
 
-| 📖 **Sommaire** |
-| :--- |
-| [Présentation](./presentation.md) |
-| ▶ **Fonctionnement** |
+| 📖 **Sommaire**                     |
+| :---------------------------------- |
+| [Présentation](./presentation.md)   |
+| ▶ **Fonctionnement**                |
 | [Système de preuve](./operation.md) |
 | [Programmation](./programmation.md) |
-| [Structure](./structure.md) |
+| [Structure](./structure.md)         |

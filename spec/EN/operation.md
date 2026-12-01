@@ -57,6 +57,9 @@ $$
 - If $B<0$, the new value is `false`.
 - If $B=0$ (tie, or no counted proof), the previous value is kept.
 
+## Link
+
+
 ---
 
 ← [Previous: How it works](./functioning.md) · [Next: Programming](./programing.md) →

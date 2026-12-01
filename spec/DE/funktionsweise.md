@@ -116,11 +116,13 @@ Ein Gegenstand, ein Material oder eine Maschine. Sie erbt von Fakt und fügt ihr
 
 Eine Verknüpfung verbindet zwei Fakten beliebigen Typs und beschreibt, wie ein Merkmal des einen ein Merkmal des anderen beeinflusst. Zum Beispiel: „Je höher die Arbeitslosigkeit, desto stärker sinkt die Zufriedenheit einer Gruppe.“
 
-Eine Verknüpfung kann in eine Richtung, in die andere oder in beide wirken. Auch sie hat wie ein Fakt eine Existenz, eine Originalität und eine Auswirkung, und sie kann durch Beweise angefochten werden.
-
 Verknüpfte Fakten bilden einen Graphen: Wird ein Fakt verändert, verändern sich die mit ihm verbundenen, und so weiter, Schritt für Schritt.
 
-> Dieser Abschnitt ist in Arbeit: Die detaillierte Funktionsweise der Verknüpfungen wird später ergänzt.
+Eine Verknüpfung hat wie ein Fakt eine Existenz, eine Originalität und eine Auswirkung. Sie besteht aus **Elementen**, die jeweils beschreiben, wie ein Merkmal eines Fakts A ein Merkmal eines Fakts B beeinflusst. Ein Element kann in eine Richtung, in die andere oder in beide wirken. Wie die Werte eines Fakts können alle Elemente einer Verknüpfung durch Beweise angefochten werden.
+
+Jedes Element einer Verknüpfung besitzt einen **Wahrheitsgrad**, eine **Unsicherheit** (obere und untere) und eine **Originalität**, wie die meisten Werte eines Fakts. Außerdem besitzt es einen eigenen Wert, die **Stärke**, die die Intensität des Einflusses der Verknüpfung beschreibt.
+
+Um zu erfahren, wie eine Verknüpfung einen Fakt verändert, [klicken Sie hier](./berechnung.md#verknüpfung).
 
 ---
 

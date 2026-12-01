@@ -116,11 +116,13 @@ Un objeto, una materia o una máquina. Hereda de Hecho y añade su **número de 
 
 Un vínculo conecta dos hechos, de cualquier tipo, y describe cómo una característica de uno influye en una característica del otro. Por ejemplo, «cuanto más desempleo, más baja la satisfacción de un grupo».
 
-Un vínculo puede actuar en un sentido, en el otro o en ambos. También tiene una existencia, una originalidad y un impacto, como un hecho, y puede ser refutado mediante pruebas.
-
 Los hechos vinculados forman un grafo: modificar un hecho modifica los que están ligados a él, y así sucesivamente, paso a paso.
 
-> Esta parte está en redacción: el funcionamiento detallado de los vínculos se añadirá más adelante.
+Un vínculo también tiene una existencia, una originalidad y un impacto, como un hecho. Está compuesto por **elementos**, cada uno de los cuales describe cómo una característica de un hecho A influye en una característica de un hecho B. Un elemento puede actuar en un sentido, en el otro o en ambos. Como los valores de un hecho, todos los elementos de un vínculo pueden ser refutados mediante pruebas.
+
+Cada elemento de un vínculo posee una **veracidad**, una **incertidumbre** (alta y baja) y una **originalidad**, como la mayoría de los valores de un hecho. Posee además un valor propio, la **fuerza**, que describe la intensidad de la influencia ejercida por el vínculo.
+
+Para saber cómo un vínculo modifica un hecho, [haga clic aquí](./operacion.md#vínculo).
 
 ---
 

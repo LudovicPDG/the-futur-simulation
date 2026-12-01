@@ -116,11 +116,13 @@ An object, a material or a machine. It inherits from Fact and adds its **number 
 
 A link connects two facts, of any type, and describes how a characteristic of one influences a characteristic of the other. For example, "the higher the unemployment, the lower a group's satisfaction".
 
-A link can act in one direction, the other, or both. It also has an existence, an originality and an impact, like a fact, and it can be challenged with proofs.
-
 Linked facts form a graph: modifying one fact modifies those linked to it, and so on, step by step.
 
-> This section is being written: the detailed workings of links will be added later.
+A link also has an existence, an originality and an impact, like a fact. It is made of **elements**, each describing how a characteristic of a fact A influences a characteristic of a fact B. An element can act in one direction, the other, or both. Like the values of a fact, all the elements of a link can be challenged with proofs.
+
+Each element of a link has a **veracity**, an **uncertainty** (high and low) and an **originality**, like most values of a fact. It also has a value of its own, the **strength**, which describes the intensity of the influence exerted by the link.
+
+To find out how a link modifies a fact, [click here](./operation.md#link).
 
 ---
 
