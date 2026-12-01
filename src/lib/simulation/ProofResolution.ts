@@ -8,8 +8,8 @@ import { combineEvolution, countAt, scoreAt, toScoreFunction, type EvolutionComp
  * edited_fields) vote, next to the status quo:
  * - a debated proof is changed by its sub-proofs, next to its "original proof" copy (the proof before the debate);
  * - a value of an element is changed by its top-level proofs, the founding proof among them.
- * A text, a boolean... is decided by the voter with the best veracity * relevance, a boolean by the weighted vote of
- * the voters and a number or an evolution by their weighted average, with the weight veracity * relevance * originality.
+ * A text, a boolean... is decided by the voter with the best veracity * relevance * certainty, a boolean by the weighted vote of
+ * the voters and a number or an evolution by their weighted average, with the weight veracity * relevance * originality * certainty (100 - uncertainty).
  * The sub-proofs are resolved first (from the deepest), so that each proof votes with its debated scores.
  * The veracity, the uncertainty, the relevance and the originality are functions of the time: everything is decided at
  * one moment t.
@@ -48,15 +48,17 @@ const VALUE_SCORE_FUNCTION_FIELDS = ['veracity', 'uncertainty', 'impact', 'peopl
 type Scores = { veracity: number; uncertainty: number; relevance: number; originality: number };
 type Voter<T = unknown> = { value: T; scores: Scores };
 
-/** Whether a proof counts at all: a veracity, a relevance or an originality under the threshold takes it out (see CountThreshold). */
+/** Whether a proof counts at all: a veracity, a relevance, an originality or a certainty under the threshold takes it out (see CountThreshold). */
 const counts = (scores: Scores) =>
-	isCounted({ veracity: scores.veracity, relevance: scores.relevance, originality: scores.originality });
+	isCounted({ veracity: scores.veracity, relevance: scores.relevance, originality: scores.originality, uncertainty: scores.uncertainty });
+/** The certainty of a proof: its uncertainty turned over, so that a high uncertainty lowers the weight. */
+const certainty = (scores: Scores) => 100 - scores.uncertainty;
 /** The score that decides a text or an array: the best one wins. */
-const pickScore = (scores: Scores) => scores.veracity * scores.relevance;
+const pickScore = (scores: Scores) => scores.veracity * scores.relevance * certainty(scores);
 /** The weight of a vote: the originality keeps copies of the same proof from adding up; 0 when it does not count. */
-const voteWeight = (scores: Scores) => (counts(scores) ? scores.veracity * scores.relevance * scores.originality : 0);
+const voteWeight = (scores: Scores) => (counts(scores) ? scores.veracity * scores.relevance * scores.originality * certainty(scores) : 0);
 
-/** The value of the voter with the best veracity * relevance; on a tie, the first one (the status quo). */
+/** The value of the voter with the best veracity * relevance * certainty; on a tie, the first one (the status quo). */
 function pickBest(voters: Voter[]): unknown {
 	let best = voters[0];
 	// A voter that does not count only wins when nobody counts (the status quo stays).
@@ -429,12 +431,13 @@ export function resolveValueFunctions(proofs: ProofData[]): {
 			result[field] = scores[0];
 			continue;
 		}
-		// The weight is 0 where the veracity, the relevance or the originality is under the threshold (see CountThreshold).
+		// The weight is 0 where the veracity, the relevance, the originality or the certainty is under the threshold (see CountThreshold).
 		const weights = voters.map((proof) => {
-			const [veracity, relevance, originality] = [proof.veracity, proof.relevance, proof.originality].map((score) =>
-				clamp(toScoreFunction(score))
+			const [veracity, relevance, originality, uncertainty] = [proof.veracity, proof.relevance, proof.originality, proof.uncertainty].map(
+				(score) => clamp(toScoreFunction(score))
 			);
-			return `${veracity} * ${relevance} * ${originality} * ((${veracity}) >= ${SCORE_THRESHOLD} and (${relevance}) >= ${SCORE_THRESHOLD} and (${originality}) >= ${SCORE_THRESHOLD} ? 1 : 0)`;
+			const certainty = `(100 - ${uncertainty})`;
+			return `${veracity} * ${relevance} * ${originality} * ${certainty} * ((${veracity}) >= ${SCORE_THRESHOLD} and (${relevance}) >= ${SCORE_THRESHOLD} and (${originality}) >= ${SCORE_THRESHOLD} and ${certainty} >= ${SCORE_THRESHOLD} ? 1 : 0)`;
 		});
 		result[field] = `(${scores
 			.map((score, index) => `(${weights[index]}) * ${field === 'people_impacted' ? count(score) : clamp(score)}`)

@@ -122,12 +122,13 @@
 		});
 	}
 
-	/** The scores of the proof under their threshold at the date: veracity, relevance and originality (see CountThreshold). */
+	/** The scores of the proof under their threshold at the date: veracity, relevance, originality and uncertainty (see CountThreshold). */
 	function belowProof(proof: StoredProof): CountedScore[] {
 		return belowThreshold({
 			veracity: scoreAt(proof.veracity, year),
 			relevance: scoreAt(proof.relevance, year),
-			originality: scoreAt(proof.originality, year)
+			originality: scoreAt(proof.originality, year),
+			uncertainty: scoreAt(proof.uncertainty, year)
 		});
 	}
 
