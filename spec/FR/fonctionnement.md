@@ -112,13 +112,13 @@ Un objet, une matière ou une machine. Elle hérite de Fait et ajoute son **nomb
 
 ## Les liens
 
-Un lien relie deux faits, de n'importe quel type, et décrit comment une caractéristique de l'un influence une caractéristique de l'autre. Par exemple, « plus il y a de chômage, plus la satisfaction d'un groupe baisse ».
+Un lien relie deux faits, de n'importe quel type, et est composé d'une ou plusieurs **relations**, chacune décrivant comment une valeur de l'un influencent une valeur de l'autre. Par exemple, « plus il y a de chômage, plus la satisfaction d'un groupe baisse ».
 
-Les faits reliés forment un graphe : modifier un fait modifie ceux qui lui sont liés, et ainsi de suite, de proche en proche.
+Les faits reliés grace au liens forment un graphe : modifier un fait modifie ceux qui lui sont liés, et ainsi de suite, de proche en proche.
 
-Un lien a lui aussi une existence, une originalité et un impact, comme un fait. Il est composé d'**éléments**, chacun décrivant comment une caractéristique d'un fait A influence une caractéristique d'un fait B. Un élément peut agir dans un sens, dans l'autre, ou dans les deux. Comme les valeurs d'un fait, tous les éléments d'un lien peuvent être contestés par des preuves.
+Un lien a lui aussi une existence, une originalité et un impact, comme un fait. Il est composé de **relation**, chacun décrivant comment une caractéristique d'un fait A influence une caractéristique d'un fait B. Un élément peut agir dans un sens, dans l'autre, ou dans les deux. Comme les valeurs d'un fait, tous les éléments d'un lien peuvent être contestés par des preuves.
 
-Chaque élément d'un lien possède une **véracité**, une **incertitude** (haute et basse) et une **originalité**, comme la plupart des valeurs d'un fait. Il possède en plus une valeur propre, la **force**, qui décrit l'intensité de l'influence exercée par le lien.
+Chaque élément d'un lien possède une **véracité**, une **incertitude** (haute et basse) et une **originalité**, comme la plupart des valeurs d'un fait. Il possède en plus comme valeur propre, la **force**, qui décrit l'intensité de l'influence exercée par le lien et le **pourcentage**, qui décrit a combiten de pourcentage cette force correspond par rapportb a l'ensemble des force connue et inconnue.
 
 Pour savoir comment un lien modifie un fait, [cliquez ici](./operation.md#lien).
 
