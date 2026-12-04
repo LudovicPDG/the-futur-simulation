@@ -114,7 +114,6 @@
 		</section>
 	{/if}
 
-	<h5>{m.simulation_influence()}</h5>
 	<h6>{m.simulation_influence_proofs()}</h6>
 	{#if info.proofs.length > 0}
 		<ProofList
