@@ -129,32 +129,6 @@
 		<p class="influence-empty">—</p>
 	{/if}
 	<button type="button" class="influence-add" onclick={info.addProof}>+ {m.proof_add()}</button>
-
-	{#if info.addRelation}
-		<h6>{m.simulation_influence_relations()}</h6>
-		{#if info.relations.length > 0}
-			<ul class="influence-list">
-				{#each info.relations as { relation, entries }}
-					<li>
-						<strong>{format(relation.name)}</strong>
-						<p>{format(relation.description)}</p>
-						{#each entries as entry}
-							<div class="relation-entry">
-								<span>{entry.from} → {entry.to}</span>
-								<span class="relation-impact">
-									{m.simulation_field_impact()}: <strong>{format(entry.impact)}</strong>
-								</span>
-							</div>
-						{/each}
-					</li>
-				{/each}
-			</ul>
-		{:else}
-			<p class="influence-empty">—</p>
-		{/if}
-
-		<button type="button" class="influence-add" onclick={info.addRelation}>+ {m.relation_add()}</button>
-	{/if}
 </details>
 
 <style>
@@ -373,69 +347,12 @@
 		opacity: 1;
 	}
 
-	.influence-list {
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.influence-list > li {
-		padding: 6px 0;
-		border-bottom: 1px solid rgb(148 163 184 / 14%);
-		overflow-wrap: anywhere;
-	}
-
-	.influence-list > li:last-child {
-		border-bottom: 0;
-	}
-
-	.influence-list p {
-		margin: 2px 0 6px;
-		color: #cbd5e1;
-		white-space: pre-wrap;
-	}
-
-	.relation-entry {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto;
-		gap: 3px 8px;
-		margin-bottom: 6px;
-		padding: 6px 8px;
-		border-left: 3px solid #a78bfa;
-		border-radius: 4px;
-		background: rgb(167 139 250 / 8%);
-	}
-
-	.relation-kind {
-		grid-column: 1 / -1;
-		color: #94a3b8;
-		font-size: 10px;
-		font-weight: 700;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-	}
-
-	.relation-value {
-		grid-column: 1 / -1;
-		font-weight: 600;
-	}
-
-	.relation-impact {
-		color: #94a3b8;
-		font-size: 11px;
-		white-space: nowrap;
-	}
-
 	:global(body.light) .score strong {
 		color: #0f172a;
 	}
 
 	:global(body.light) .score {
 		background: rgb(255 255 255 / 60%);
-	}
-
-	:global(body.light) .influence-list p {
-		color: #475569;
 	}
 
 	:global(body.light) summary {
@@ -445,9 +362,7 @@
 
 	:global(body.light) .score dt,
 	:global(body.light) h6,
-	:global(body.light) .influence-empty,
-	:global(body.light) .relation-impact,
-	:global(body.light) .relation-kind {
+	:global(body.light) .influence-empty {
 		color: #64748b;
 	}
 
@@ -455,8 +370,4 @@
 		color: #087e8b;
 	}
 
-	:global(body.light) .relation-entry {
-		border-left-color: #7c3aed;
-		background: rgb(124 58 237 / 8%);
-	}
 </style>
