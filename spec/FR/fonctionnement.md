@@ -118,7 +118,7 @@ Les faits reliés grace au liens forment un graphe : modifier un fait modifie ce
 
 Un lien a lui aussi une existence, une originalité et un impact, comme un fait. Il est composé de **relation**, chacun décrivant comment une caractéristique d'un fait A influence une caractéristique d'un fait B. Un élément peut agir dans un sens, dans l'autre, ou dans les deux. Comme les valeurs d'un fait, tous les éléments d'un lien peuvent être contestés par des preuves.
 
-Chaque élément d'un lien possède une **véracité**, une **incertitude** (haute et basse) et une **originalité**, comme la plupart des valeurs d'un fait. Il possède en plus comme valeur propre, la **force**, qui décrit l'intensité de l'influence exercée par le lien et le **pourcentage**, qui décrit a combiten de pourcentage cette force correspond par rapport b a l'ensemble des force connue et inconnue.
+Chaque élément d'un lien possède une **véracité**, une **incertitude** (haute et basse) et une **originalité**, comme la plupart des valeurs d'un fait. Il possède en plus comme valeur propre, la **force**, qui décrit l'intensité de l'influence exercée par le lien et le **pourcentage**, qui décrit à combien de pourcentage cette force correspond par rapport à l'ensemble des forces connues et inconnues.
 
 Pour savoir comment un lien modifie un fait, [cliquez ici](./operation.md#lien).
 
@@ -132,7 +132,7 @@ Dans cette simulation, chaque valeur possède des paramètres de valeur qui sont
 
 En plus de cela, chaque valeur possède un impact, composé de deux valeurs (l'impact moyen et le nombre de personnes impactées). Cela décrit à quel point cette valeur impacte les autres valeurs. Si vous voulez en savoir plus sur l'impact, [cliquez ici](#impact-et-score-global).
 
-Les valeurs numériques et les fonctions ont deux types d'incertude : l'incertitude du bas et l'incertitude du haut.
+Les valeurs numériques et les fonctions ont deux types d'incertitude : l'incertitude basse et l'incertitude haute.
 
 Les valeurs faisant partie d'un tableau possèdent deux paramètres de valeur en plus : l'originalité et la pertinence.
 
@@ -143,15 +143,15 @@ Voici en détail à quoi servent ces différents paramètres de valeur :
 - **pertinence** : à quel point cette valeur est pertinente par rapport au fait. Une preuve peut être véridique mais impertinente ;
 - **originalité** : à quel point la preuve est originale et apporte quelque chose de nouveau. Cela évite les doublons et le spam.
 
-Il existe différent type de valeur: les valeur textuel et numérique (chiffre, fonction, booleun).
+Il existe différents types de valeur : les valeurs textuelles et les valeurs numériques (nombre, fonction, booléen).
 
-les parametre de valeur sont toujours des fonction prenant comme parametre t (le temps).
+Les paramètres de valeur sont toujours des fonctions prenant comme paramètre $t$ (le temps).
 
-La plupart des valeur numérique sont des fonction prennant comme parametre au moins comme valeur, une valeur t qui correspond au temps dans la simulation. En plus de cela, ils peuvent prendre d'autre parametre relatif ou non a d'autre valeur dans la simulation [comme expliqué ici](fonctionnement.md#système-dinfluences-des-preuves).
+La plupart des valeurs numériques sont des fonctions prenant comme paramètre au moins $t$, qui correspond au temps dans la simulation. En plus de cela, elles peuvent prendre d'autres paramètres, relatifs ou non à d'autres valeurs de la simulation, [comme expliqué plus bas](#système-dinfluences-des-preuves).
 
-Comme il est difficile de créer une fonction qui corresponde à la réalité de l'évolution d'une valeur, l'utilisateur peut faire créer cette fonction en mettant plusieur point (appelé point d'interpolation), en suite une fonction (appelé fonction d'interpolation) viendra relié les différent point [cela est détailler plus en détail ici](operation.md#interpoltion-et-point-dinterpolation).pour la partie de la courbe avant le premier point et après le dernier point, on peut utiliser des fonction d'extrapolation pour prolongé la courbe avant et après ces points.
+Comme il est difficile de créer à la main une fonction qui corresponde à la réalité de l'évolution d'une valeur, l'utilisateur peut la faire créer en plaçant plusieurs points (appelés **points d'interpolation**). Une **fonction d'interpolation** vient ensuite relier ces points [comme détaillé ici](./operation.md#interpolation-et-point-dinterpolation). Pour la partie de la courbe avant le premier point et après le dernier, on utilise des **fonctions d'extrapolation** qui prolongent la courbe.
 
-Pour les valeurs ayant en plus de t des parametre relatif a d'autre valeur au lieu de mettre de simple point (point d'interpolation) a chaque instant t de la courbe, en peut mettre des fonction (des point d'interpolation a valeur fonctionnel) décrivant l'influence de chaque élément a chaque instant t de la courbe. Ensuite comme pour de simple point d'interpolation, une fonction (fonction d'interpolation) viendra tracé une fonction qui sera égal a chaque instant t a chacune de ces fonction. [Cela est décrit plus en détail ici](operation.md#point-dinterpolation-a-valeur-fonctionnel)
+Pour les valeurs qui prennent, en plus de $t$, des paramètres relatifs à d'autres valeurs, on peut remplacer les simples points par des **fonctions** (des points d'interpolation à valeur fonctionnelle) décrivant l'influence de chaque élément à un instant $t$ donné. Comme pour de simples points, une fonction d'interpolation trace ensuite une courbe qui, à chacun de ces instants, est égale à la fonction correspondante. [Cela est décrit plus en détail ici](./operation.md#point-dinterpolation-à-valeur-fonctionnelle).
 
 ### Le système de preuves
 
@@ -183,25 +183,25 @@ Une preuve peut elle-même être contestée par une **sous-preuve**. Une sous-pr
 
 Le rôle des influences dans une preuve est de permettre à sa valeur d'être influencée par d'autres valeurs de la simulation. Ces influences peuvent provenir de valeurs appartenant au même fait ou de valeurs provenant d'autres faits.
 
-En plus de cela pour rendre les diffénte fonction d'influence plus lisible on peut rajouté des variable non lié a la simulation et des inconnue [comme cela est décrit plus bas](#déclaration-des-influences).
+Pour rendre les différentes fonctions d'influence plus lisibles, on peut aussi ajouter des variables non liées à la simulation et des inconnues, [comme décrit plus bas](#déclaration-des-influences).
 
-Une preuve n'est toutefois pas obligée d'avoir beaucoup influences : Elle peut ne prendre que comme parametre t et n'avoir aucune influence.
+Une preuve n'est toutefois pas obligée d'avoir beaucoup d'influences : elle peut ne prendre que $t$ comme paramètre et n'avoir aucune influence.
 
-Lorsqu'une preuve possède des influences, sa valeur peut évoluer automatiquement en fonction des changements de ces dernières.
+Lorsqu'une preuve possède des influences, sa valeur évolue automatiquement en fonction des changements de ces dernières.
 
-Les valeur prenant en plus du temps des influence en souvent une véracité moins élévé car il est souvent difficile de déterminé les influence d'une valeur. Mais cela peut permettre d'expliquer au génie pourquoi on pense cela.
+Les valeurs qui dépendent d'influences en plus du temps ont souvent une véracité moins élevée, car il est difficile de déterminer les influences réelles d'une valeur. Mais cela permet d'expliquer au génie pourquoi on pense ce que l'on pense.
 
 #### Déclaration des influences
 
-Chaque preuve peut déclarer les éléments qui influencent sa valeur. Elle peut utiliser trois types de variables :
+Chaque preuve peut déclarer les éléments qui influencent sa valeur. Elle peut utiliser trois types d'éléments :
 
-- Influences liées à la simulation : des valeurs correspondant au fait de la valeur ou à d'autres éléments de la simulation, quand ces valeur change, cela fait changer la valeur.
+- **Influences liées à la simulation** : des valeurs appartenant au fait de la valeur ou à d'autres éléments de la simulation. Quand elles changent, la valeur change aussi.
 
-- Variables indépendantes : des variables ajoutées directement dans la preuve, qui ne correspondent à aucune valeur existante dans la simulation, se sont belle et bien des variable mais elle ne change pas car elle n'ont pas de système de preuve, elle ne peut donc pas modifier la preuve après ca création. Une variable indépendant sert a rendre les fonction d'influence plus lisible. Elle possede leur propre valeur qui ne prend que t en paramtre. Elles ont leur propre véracité et incertitude (haute et basse) qui sont définie que avec t
+- **Variables indépendantes** : des variables ajoutées directement dans la preuve, qui ne correspondent à aucune valeur existante de la simulation. Elles n'ont pas de système de preuves : elles ne changent donc pas après la création de la preuve. Une variable indépendante sert à rendre les fonctions d'influence plus lisibles. Elle possède sa propre valeur, qui ne prend que $t$ en paramètre, ainsi que sa propre véracité et sa propre incertitude (haute et basse), elles aussi définies uniquement avec $t$.
 
-- Inconnues : des variables dont on ne connaît pas la nature ou l'origine, mais dont on sait qu'elles influencent le résultat final. elle fonctionne comme des variable indépendante. Les inconnues permettent notamment de prendre en compte des facteurs non identifiés ou des phénomènes que le modèle ne sait pas encore expliquer.
+- **Inconnues** : des variables dont on ne connaît pas la nature ou l'origine, mais dont on sait qu'elles influencent le résultat final. Elles fonctionnent comme des variables indépendantes. Les inconnues permettent de prendre en compte des facteurs non identifiés ou des phénomènes que le modèle ne sait pas encore expliquer.
 
-pour savoir l'impact qu'on les influence sur les valeur [rendez vous ici](operation.md#influence).
+Pour savoir quel impact ont les influences sur les valeurs, [rendez-vous ici](./operation.md#influence).
 
 ## Impact et score global
 

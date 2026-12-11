@@ -4,15 +4,48 @@
 
 # Opération
 
-## Interpoltion et point d'interpolation
+## Interpolation et point d'interpolation
 
-...(bla bla) En trace cette fonction avec une fonction d'interpolation de type pchip (bla bla) ...
+Une valeur numérique qui ne dépend que du temps est une fonction $f(t)$. Au lieu de l'écrire à la main, l'utilisateur place des **points d'interpolation** $(t_k, y_k)$, avec $t_0 < t_1 < \dots < t_{m}$, et une **fonction d'interpolation** trace la courbe qui passe par tous ces points.
 
-### Point d'interpolation a valeur fonctionnel
+Dans cette simulation, la fonction d'interpolation est de type **PCHIP** (*Piecewise Cubic Hermite Interpolating Polynomial*). On la choisit parce qu'elle ne « déborde » pas : entre deux points, la courbe ne dépasse jamais leurs valeurs et elle est monotone là où les points le sont. Une interpolation cubique classique créerait des oscillations qui n'ont aucun sens (un prix qui devient négatif entre deux points positifs, par exemple).
 
-... (bla bla) pareil avec en trace la courbe avec une fonction d'interpolation de type pchip (bla bla) ...
+**Construction.** Pour chaque intervalle $[t_k, t_{k+1}]$ :
 
+$$h_k = t_{k+1} - t_k \qquad \delta_k = \frac{y_{k+1} - y_k}{h_k}$$
 
+On associe à chaque point une pente $d_k$ :
+
+- aux points intérieurs, si $\delta_{k-1}$ et $\delta_k$ sont de signe opposé ou si l'un d'eux est nul, alors $d_k = 0$ (le point est un extremum local, la courbe y est plate) ;
+- sinon, $d_k$ est la moyenne harmonique pondérée des deux pentes voisines :
+
+$$d_k = \frac{w_1 + w_2}{\dfrac{w_1}{\delta_{k-1}} + \dfrac{w_2}{\delta_k}} \qquad w_1 = 2h_k + h_{k-1} \qquad w_2 = h_k + 2h_{k-1}$$
+
+- aux deux extrémités, on utilise une formule à trois points, corrigée pour conserver la forme : si la pente obtenue n'a pas le signe de $\delta$ de l'intervalle voisin, on la met à $0$ ; si les deux pentes voisines sont de signes opposés et que la pente dépasse $3\delta$ en valeur absolue, on la limite à $3\delta$.
+
+**Évaluation.** Pour $t \in [t_k, t_{k+1}]$, on pose $s = \dfrac{t - t_k}{h_k}$ et :
+
+$$f(t) = (2s^3 - 3s^2 + 1)\,y_k + (s^3 - 2s^2 + s)\,h_k d_k + (-2s^3 + 3s^2)\,y_{k+1} + (s^3 - s^2)\,h_k d_{k+1}$$
+
+La courbe passe exactement par chaque point et a une pente continue partout.
+
+**Extrapolation.** Avant le premier point et après le dernier, une **fonction d'extrapolation** prolonge la courbe. L'utilisateur en choisit une :
+
+- **constante** : la valeur du point extrême est conservée (par défaut) ;
+- **linéaire** : on prolonge avec la pente $d_0$ (ou $d_m$) du point extrême ;
+- **cubique** : on prolonge le polynôme de l'intervalle le plus proche.
+
+Comme la précision d'une extrapolation diminue vite avec la distance, la véracité de la valeur peut être contestée par des preuves, comme pour toute autre valeur.
+
+### Point d'interpolation à valeur fonctionnelle
+
+Quand une valeur dépend aussi d'autres valeurs $x = (x_1, \dots, x_n)$ (ses influences, voir [Influence](#influence)), un point d'interpolation n'est plus un nombre $y_k$ mais une **fonction** $g_k(x)$ qui décrit, à l'instant $t_k$, comment la valeur dépend de ces influences. Par exemple, à $t_k = 2030$ : $g_k(a, s) = a + s$ (le prix de la confiture est la somme du prix de l'abricot et du sucre), et à $t_{k+1} = 2040$ : $g_{k+1}(a, s) = a + 1{,}5\,s$.
+
+La courbe se trace comme pour des points simples, avec une fonction d'interpolation de type PCHIP, mais **à influences fixées** : à un instant $t$ donné, avec les valeurs courantes $x$ des influences, on obtient les points $(t_k,\; g_k(x))$ et on évalue le PCHIP décrit ci-dessus sur ces points.
+
+$$f(t, x) = \text{PCHIP}\big(\{(t_k,\; g_k(x))\}_k\big)(t)$$
+
+Ainsi, à chaque instant $t_k$ la valeur est exactement égale à $g_k(x)$, et entre deux instants elle passe progressivement d'une fonction à l'autre, sans dépassement. Si une influence change, tous les $g_k(x)$ sont recalculés et la courbe est retracée. Hors des points, les mêmes fonctions d'extrapolation que ci-dessus s'appliquent, appliquées aux valeurs $g_k(x)$.
 
 ## Système de preuve
 
@@ -117,49 +150,42 @@ $$
 
 ### Action des influences
 
-Quand une valeur prend dans sa fonction des influence lié a la simulation [comme dit plus haut](#déclaration-des-influences) si la valeur de ces influence change, la valeur change.
+Quand une valeur prend dans sa fonction des influences liées à la simulation, [comme dit plus haut](./fonctionnement.md#déclaration-des-influences), si la valeur de ces influences change, la valeur change.
 
-par exemple si la valeur du prix d'un kilo de confiture d'abricot suit cette fonction:
+Par exemple, si le prix d'un kilo de confiture d'abricot suit cette fonction :
 
-f(t, a(t), s(t), i(t)) = (a(t) + s(t)) + i(t)
+$$f(t, a(t), s(t), i(t)) = a(t) + s(t) + i(t)$$
 
-t = temps de la simulation
-a = prix du kilo d'abrico en fonction du temps
-s = prix du de sucre en fonction du temps
-i = iconnu qui évolue en fonction du temps
+- $t$ : temps de la simulation ;
+- $a$ : prix du kilo d'abricots en fonction du temps ;
+- $s$ : prix du kilo de sucre en fonction du temps ;
+- $i$ : inconnue qui évolue en fonction du temps.
 
-si
+Si en 2030 on a $a(2030) = 10$, $s(2030) = 20$ et $i(2030) = 10$, alors $f(2030, a(2030), s(2030), i(2030)) = 40$.
 
-t= 2030
-a(2030)= 10
-s(2030)= 20
-i(2030)= 10
+Si quelqu'un modifie le prix du sucre et qu'en 2030 il passe à 24 €, le prix du kilo de confiture sera de 44 € si la valeur suit cette loi.
 
-alors f(2030, a(2030), s(2030), i(2030)) = 40
+#### Action des influences sur les paramètres de valeur
 
-si quelqu'un modifie le prix du sucre et qu'en 2030 il passe a 24€, le pris du kilo de confiture sera de 44€ si il suit cette loi.
+**1. Calcul du pourcentage d'influence de chaque élément**
 
-##### Action des influence sur les parametres de valeur
+En plus d'influencer la valeur, les influences agissent aussi sur ses paramètres de valeur.
 
-1. Calcule du pourcentage d'influence de chaque élement de la simulation
-
-En plus d'influencer la valeur, les influence influe aussi les parametre de valeur de la valeur.
-
-Pour connaitre a quelle point une influence influe sur la valeur il faut prendre la valeur de shapley de chaque influence.
-
-pour chaque facteur en fait donc:
+Pour savoir à quel point une influence pèse sur la valeur, on calcule sa **valeur de Shapley**. Soit $N$ l'ensemble des $n$ influences et $f(S)$ la valeur obtenue quand seules les influences de $S \subseteq N$ sont à leur valeur courante et les autres à leur valeur de référence (celle qu'elles ont à l'instant initial). Pour chaque influence $i$ :
 
 $$\phi_i = \sum_{S \subseteq N \setminus \{i\}} \frac{|S|!\,(n-|S|-1)!}{n!}\,\big[f(S \cup \{i\}) - f(S)\big]$$
 
-une fois que l'on a la valeur de shapley de chaque élément qui influe la variable, il faut obtenir son pourcentage en faisant:
+Une fois la valeur de Shapley de chaque influence obtenue, on en déduit son pourcentage :
 
 $$p_i = \frac{|\phi_i|}{\sum_{j \in N} |\phi_j|} \times 100$$
 
-2. logique de modifaction de chaque paramtre de valeur
+Si $\sum_j |\phi_j| = 0$ (aucune influence n'a d'effet), tous les pourcentages valent $0$.
 
-2.1 Véracité et incertitude
+**2. Modification de chaque paramètre de valeur**
 
-la logique qui modifie la véracité et l'uncertitude (hautes et basses) d'une variable possédant des influence est:
+**2.1 Véracité et incertitude**
+
+La véracité et l'incertitude (haute et basse) d'une valeur possédant des influences sont calculées ainsi :
 
 $$f(t) = V_{\max} \times \frac{\sum_{i=1}^{n} v_i(t)\,p_i(t)}{100 \sum_{i=1}^{n} p_i(t)}$$
 
@@ -173,11 +199,11 @@ $$f(t) = V_{\max} \times \frac{\sum_{i=1}^{n} v_i(t)\,p_i(t)}{100 \sum_{i=1}^{n}
 | $v_i(t)$   | véracité ou incertitude de l'influence $i$ à l'instant $t$ | de $0$ à $100$                     |
 | $p_i(t)$   | pourcentage d'influence de $i$ à l'instant $t$             | $\geq 0$, avec une somme non nulle |
 
-Le génie doit choisir un score max pour éviter qu'une personne mette une relation qui n'a ni queue ni tete mais avec plein d'influence ayant une véracité ou une uncertitude élévée, pour mécaniqement avoir des score élevé. La valeur max doit correspondre a la valeur que le génie aurait mis en tant normal a cette valeur. Cela peut parraitre assez sévére mais comme dit plus haut les valeur ayant des influence on souvent des véracité moins élévé car il est difficile de déterminé les influence d'une variable.
+Le génie doit choisir un score maximum $V_{\max}$, pour éviter qu'une personne déclare une relation sans queue ni tête mais avec de nombreuses influences ayant une véracité ou une incertitude élevée, afin d'obtenir mécaniquement des scores élevés. $V_{\max}$ doit correspondre à la valeur que le génie aurait attribuée à cette valeur en temps normal. Cela peut paraître sévère, mais, comme dit plus haut, les valeurs ayant des influences ont souvent une véracité moins élevée car il est difficile de déterminer les influences d'une valeur.
 
-2.2 originalité et pertinance
+**2.2 Originalité et pertinence**
 
-la logique qui modifie l'originalité et la pertinance d'une variable est:
+L'originalité et la pertinence d'une valeur possédant des influences sont calculées ainsi :
 
 $$r(t) = V_{\max} \times \frac{100 - \max\limits_{i \in N \setminus (I \cup U)} p_i(t)}{100}$$
 
@@ -193,7 +219,9 @@ $$r(t) = V_{\max} \times \frac{100 - \max\limits_{i \in N \setminus (I \cup U)} 
 | $p_i(t)$   | pourcentage d'influence de $i$ à l'instant $t$ | de $0$ à $100$                                    |
 
 
-Comme avec la véracité et l'uncertitude on mais un max sinon toute les variable n'ayant pas énormement d'influence extérieur (hors variable indépndante et inconnue) aurait une originalité et relevance élevé. Comme pour la véracité et l'uncertitude la valeur max doit correspondre a ce que le génie aurait mis si il aurait du estimé l'originalité et la relevance d'une variable.
+Plus une valeur est déterminée par une autre valeur de la simulation, moins elle apporte de nouveau : son originalité et sa pertinence baissent donc quand le pourcentage de la plus forte influence (hors variables indépendantes et inconnues) augmente. S'il n'y a aucune influence de ce type, le maximum est pris égal à $0$ et on obtient $V_{\max}$.
+
+Comme pour la véracité et l'incertitude, on fixe un maximum : sans lui, toutes les valeurs sans grande influence extérieure (hors variables indépendantes et inconnues) auraient une originalité et une pertinence élevées. $V_{\max}$ doit correspondre à ce que le génie aurait attribué s'il avait dû estimer l'originalité et la pertinence de cette valeur.
 
 ---
 
