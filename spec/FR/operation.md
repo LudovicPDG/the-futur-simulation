@@ -144,21 +144,21 @@ Si quelqu'un modifie le prix du sucre et qu'en 2030 il passe à 24 €, le prix 
 
 En plus d'influencer la valeur, les influences agissent aussi sur ses paramètres de valeur.
 
-Pour savoir à quel point une influence pèse sur la valeur, on utilise une **analyse par ablation**. Pour chaque influence \(i\), on calcule la valeur obtenue lorsque cette influence est complètement retirée de la fonction, ainsi que les opérations qui en dépendent. On note \(f_{-i}\) la fonction obtenue après cette suppression.
+Pour savoir à quel point une influence pèse sur la valeur, on utilise une **analyse par ablation**. Pour chaque influence $i$, on calcule la valeur obtenue lorsque cette influence, ainsi que les opérations qui en dépendent, est complètement retirée de la fonction. On note $f_{-i}$ la fonction obtenue après cette suppression.
 
 La contribution de chaque influence est calculée par la différence absolue entre la valeur initiale de la fonction et sa valeur après ablation :
 
-\[
+```math
 \phi_i = |f(N)-f_{-i}(N\setminus\{i\})|
-\]
+```
 
 Une fois la contribution de chaque influence obtenue, on en déduit son pourcentage :
 
-\[
+```math
 p_i = \frac{\phi_i}{\sum_{j \in N}\phi_j}\times 100
-\]
+```
 
-Si \(\sum_j \phi_j = 0\) (aucune influence n'a d'effet), tous les pourcentages valent \(0\).
+Si $\sum_j \phi_j = 0$ (aucune influence n'a d'effet), tous les pourcentages valent $0$.
 
 **2. Modification de chaque paramètre de valeur**
 

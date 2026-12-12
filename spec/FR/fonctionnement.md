@@ -201,7 +201,8 @@ Chaque preuve peut déclarer les éléments qui influencent sa valeur. Elle peut
 
 - **Inconnues** : des variables dont on ne connaît pas la nature ou l'origine, mais dont on sait qu'elles influencent le résultat final. Elles fonctionnent comme des variables indépendantes. Les inconnues permettent de prendre en compte des facteurs non identifiés ou des phénomènes que le modèle ne sait pas encore expliquer.
 
-(important) Si une valeur prend des influence elle ne peut pas avoir de therme constante, si elle veut quand meme un ou des therme constant elle doit utilisé une inconnu ou une variable indépndante (important).
+> [!IMPORTANT]
+> Si une valeur prend des influences, elle ne peut pas avoir de terme constant. Si elle veut tout de même un ou plusieurs termes constants, elle doit utiliser une inconnue ou une variable indépendante.
 
 Pour savoir quel impact ont les influences sur les valeurs, [rendez-vous ici](./operation.md#influence).
 
