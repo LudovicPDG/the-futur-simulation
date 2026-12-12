@@ -8,34 +8,7 @@
 
 Une valeur numérique qui ne dépend que du temps est une fonction $f(t)$. Au lieu de l'écrire à la main, l'utilisateur place des **points d'interpolation** $(t_k, y_k)$, avec $t_0 < t_1 < \dots < t_{m}$, et une **fonction d'interpolation** trace la courbe qui passe par tous ces points.
 
-Dans cette simulation, la fonction d'interpolation est de type **PCHIP** (*Piecewise Cubic Hermite Interpolating Polynomial*). On la choisit parce qu'elle ne « déborde » pas : entre deux points, la courbe ne dépasse jamais leurs valeurs et elle est monotone là où les points le sont. Une interpolation cubique classique créerait des oscillations qui n'ont aucun sens (un prix qui devient négatif entre deux points positifs, par exemple).
-
-**Construction.** Pour chaque intervalle $[t_k, t_{k+1}]$ :
-
-$$h_k = t_{k+1} - t_k \qquad \delta_k = \frac{y_{k+1} - y_k}{h_k}$$
-
-On associe à chaque point une pente $d_k$ :
-
-- aux points intérieurs, si $\delta_{k-1}$ et $\delta_k$ sont de signe opposé ou si l'un d'eux est nul, alors $d_k = 0$ (le point est un extremum local, la courbe y est plate) ;
-- sinon, $d_k$ est la moyenne harmonique pondérée des deux pentes voisines :
-
-$$d_k = \frac{w_1 + w_2}{\dfrac{w_1}{\delta_{k-1}} + \dfrac{w_2}{\delta_k}} \qquad w_1 = 2h_k + h_{k-1} \qquad w_2 = h_k + 2h_{k-1}$$
-
-- aux deux extrémités, on utilise une formule à trois points, corrigée pour conserver la forme : si la pente obtenue n'a pas le signe de $\delta$ de l'intervalle voisin, on la met à $0$ ; si les deux pentes voisines sont de signes opposés et que la pente dépasse $3\delta$ en valeur absolue, on la limite à $3\delta$.
-
-**Évaluation.** Pour $t \in [t_k, t_{k+1}]$, on pose $s = \dfrac{t - t_k}{h_k}$ et :
-
-$$f(t) = (2s^3 - 3s^2 + 1)\,y_k + (s^3 - 2s^2 + s)\,h_k d_k + (-2s^3 + 3s^2)\,y_{k+1} + (s^3 - s^2)\,h_k d_{k+1}$$
-
-La courbe passe exactement par chaque point et a une pente continue partout.
-
-**Extrapolation.** Avant le premier point et après le dernier, une **fonction d'extrapolation** prolonge la courbe. L'utilisateur en choisit une :
-
-- **constante** : la valeur du point extrême est conservée (par défaut) ;
-- **linéaire** : on prolonge avec la pente $d_0$ (ou $d_m$) du point extrême ;
-- **cubique** : on prolonge le polynôme de l'intervalle le plus proche.
-
-Comme la précision d'une extrapolation diminue vite avec la distance, la véracité de la valeur peut être contestée par des preuves, comme pour toute autre valeur.
+Dans cette simulation, la fonction d'interpolation est de type **PCHIP** (_Piecewise Cubic Hermite Interpolating Polynomial_). On la choisit parce qu'elle ne « déborde » pas : entre deux points, la courbe ne dépasse jamais leurs valeurs et elle est monotone là où les points le sont. Une interpolation cubique classique créerait des oscillations qui n'ont aucun sens (un prix qui devient négatif entre deux points positifs, par exemple).
 
 ### Point d'interpolation à valeur fonctionnelle
 
@@ -171,15 +144,21 @@ Si quelqu'un modifie le prix du sucre et qu'en 2030 il passe à 24 €, le prix 
 
 En plus d'influencer la valeur, les influences agissent aussi sur ses paramètres de valeur.
 
-Pour savoir à quel point une influence pèse sur la valeur, on calcule sa **valeur de Shapley**. Soit $N$ l'ensemble des $n$ influences et $f(S)$ la valeur obtenue quand seules les influences de $S \subseteq N$ sont à leur valeur courante et les autres à leur valeur de référence (celle qu'elles ont à l'instant initial). Pour chaque influence $i$ :
+Pour savoir à quel point une influence pèse sur la valeur, on utilise une **analyse par ablation**. Pour chaque influence \(i\), on calcule la valeur obtenue lorsque cette influence est complètement retirée de la fonction, ainsi que les opérations qui en dépendent. On note \(f_{-i}\) la fonction obtenue après cette suppression.
 
-$$\phi_i = \sum_{S \subseteq N \setminus \{i\}} \frac{|S|!\,(n-|S|-1)!}{n!}\,\big[f(S \cup \{i\}) - f(S)\big]$$
+La contribution de chaque influence est calculée par la différence absolue entre la valeur initiale de la fonction et sa valeur après ablation :
 
-Une fois la valeur de Shapley de chaque influence obtenue, on en déduit son pourcentage :
+\[
+\phi_i = |f(N)-f_{-i}(N\setminus\{i\})|
+\]
 
-$$p_i = \frac{|\phi_i|}{\sum_{j \in N} |\phi_j|} \times 100$$
+Une fois la contribution de chaque influence obtenue, on en déduit son pourcentage :
 
-Si $\sum_j |\phi_j| = 0$ (aucune influence n'a d'effet), tous les pourcentages valent $0$.
+\[
+p_i = \frac{\phi_i}{\sum_{j \in N}\phi_j}\times 100
+\]
+
+Si \(\sum_j \phi_j = 0\) (aucune influence n'a d'effet), tous les pourcentages valent \(0\).
 
 **2. Modification de chaque paramètre de valeur**
 
@@ -217,7 +196,6 @@ $$r(t) = V_{\max} \times \frac{100 - \max\limits_{i \in N \setminus (I \cup U)} 
 | $U$        | ensemble des influences inconnues              | inclus dans $N$                                   |
 | $i$        | indice d'une influence retenue                 | $i \in N \setminus (I \cup U)$, ensemble non vide |
 | $p_i(t)$   | pourcentage d'influence de $i$ à l'instant $t$ | de $0$ à $100$                                    |
-
 
 Plus une valeur est déterminée par une autre valeur de la simulation, moins elle apporte de nouveau : son originalité et sa pertinence baissent donc quand le pourcentage de la plus forte influence (hors variables indépendantes et inconnues) augmente. S'il n'y a aucune influence de ce type, le maximum est pris égal à $0$ et on obtient $V_{\max}$.
 
