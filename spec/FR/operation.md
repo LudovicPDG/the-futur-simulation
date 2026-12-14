@@ -20,6 +20,12 @@ $$f(t, x) = \text{PCHIP}\big(\{(t_k,\; g_k(x))\}_k\big)(t)$$
 
 Ainsi, à chaque instant $t_k$ la valeur est exactement égale à $g_k(x)$, et entre deux instants elle passe progressivement d'une fonction à l'autre, sans dépassement. Si une influence change, tous les $g_k(x)$ sont recalculés et la courbe est retracée. Hors des points, les mêmes fonctions d'extrapolation que ci-dessus s'appliquent, appliquées aux valeurs $g_k(x)$.
 
+## Nombres trop grands
+
+Une valeur peut grandir de plus en plus vite, à cause d'une [boucle d'influences](#boucles-dinfluences) ou simplement de sa propre fonction ($f(t) = 3^t$, par exemple). Ce n'est pas empêché : une hyperinflation ou une épidémie se comporte réellement ainsi. Les bornes naturelles d'une valeur restent respectées (par exemple 0 à 100 pour une satisfaction).
+
+Si un calcul dépasse ce que la machine sait représenter (un résultat infini ou indéfini), la valeur garde son dernier résultat calculable et elle est signalée à l'utilisateur.
+
 ## Système de preuve
 
 ### Texte et tableau
@@ -115,7 +121,7 @@ $$
 - **Exclusion :** comme pour les preuves, une relation dont la véracité, l'originalité ou la certitude est inférieure à 10 n'a aucun effet.
 - **Unités :** A et B n'ont pas forcément la même unité (chômage en %, argent en €…). On utilise donc des évolutions relatives (en % par unité de temps).
 - **Effet en chaîne :** B transmet à son tour son évolution aux faits qui lui sont liés, et ainsi de suite. Quand l'effet transmis devient négligeable (par exemple moins de 0,1 %), il n'est plus pris en compte et la propagation s'arrête sur ce chemin.
-- **Boucles :** une modification de A peut entraîner une modification de B qui entraîne à son tour une modification de A (A → B → A). Pour éviter qu'une valeur se modifie elle-même à l'infini au même instant, chaque effet garde en mémoire le chemin qu'il a parcouru : il ne peut pas revenir, **à la même date**, sur une valeur déjà présente sur ce chemin. Le retour de la boucle est appliqué **au pas de temps suivant**. Une boucle peut donc s'amplifier (panique bancaire, épidémie…), mais progressivement dans le temps, comme dans la réalité.
+- **Boucles :** une modification de A peut entraîner une modification de B qui entraîne à son tour une modification de A (A → B → A). Pour éviter qu'une valeur se modifie elle-même à l'infini au même instant, chaque effet garde en mémoire le chemin qu'il a parcouru : il ne peut pas revenir, **à la même date**, sur une valeur déjà présente sur ce chemin. Le retour de la boucle est appliqué **au pas de temps suivant** (la durée d'un pas est celle des [boucles d'influences](#boucles-dinfluences)). Une boucle peut donc s'amplifier (panique bancaire, épidémie…), mais progressivement dans le temps, comme dans la réalité.
 - **Bornes :** une valeur ne sort jamais de ses bornes (par exemple 0 à 100 pour une satisfaction). C'est ce qui arrête naturellement une boucle qui s'emballe.
 - **Booléen :** si A est un booléen, son évolution vaut +100 % quand il passe à `true` et −100 % quand il passe à `false`. Si B est un booléen, c'est son **existence** (sa probabilité) qui évolue.
 
@@ -144,21 +150,27 @@ Si quelqu'un modifie le prix du sucre et qu'en 2030 il passe à 24 €, le prix 
 
 En plus d'influencer la valeur, les influences agissent aussi sur ses paramètres de valeur.
 
-Pour savoir à quel point une influence pèse sur la valeur, on utilise une **analyse par ablation**. Pour chaque influence $i$, on calcule la valeur obtenue lorsque cette influence, ainsi que les opérations qui en dépendent, est complètement retirée de la fonction. On note $f_{-i}$ la fonction obtenue après cette suppression.
+Pour savoir à quel point une influence pèse sur la valeur, on utilise les **valeurs de Shapley**. On ne supprime rien dans la fonction : pour « retirer » une influence, on la remplace par sa **valeur de référence**.
 
-La contribution de chaque influence est calculée par la différence absolue entre la valeur initiale de la fonction et sa valeur après ablation :
+**Valeur de référence.** La référence d'une influence est $0$. Si $0$ rend le calcul impossible (l'influence est un diviseur ou l'argument d'un logarithme), sa référence est $1$.
 
-```math
-\phi_i = |f(N)-f_{-i}(N\setminus\{i\})|
-```
-
-Une fois la contribution de chaque influence obtenue, on en déduit son pourcentage :
+Soit $N$ l'ensemble des influences, $n$ leur nombre, et $v(S)$ la valeur de la fonction à l'instant $t$ quand les influences de l'ensemble $S$ gardent leur valeur et que toutes les autres prennent leur référence. La contribution de l'influence $i$ est la moyenne de ce qu'elle change quand on la rajoute, sur tous les ordres possibles d'ajout des influences :
 
 ```math
-p_i = \frac{\phi_i}{\sum_{j \in N}\phi_j}\times 100
+\phi_i = \sum_{S \subseteq N \setminus \{i\}} \frac{|S|!\,(n-|S|-1)!}{n!}\,\big(v(S \cup \{i\}) - v(S)\big)
 ```
 
-Si $\sum_j \phi_j = 0$ (aucune influence n'a d'effet), tous les pourcentages valent $0$.
+Une contribution pouvant être négative, le pourcentage se calcule sur les valeurs absolues :
+
+```math
+p_i = \frac{|\phi_i|}{\sum_{j \in N}|\phi_j|}\times 100
+```
+
+Si le calcul reste impossible avec les références, ou si toutes les contributions valent $0$, les influences se partagent le pourcentage à parts égales : $p_i = \dfrac{100}{n}$.
+
+Par exemple, pour $(a + b) \times s$ avec $a = 2$, $b = 3$ et $s = 4$, on obtient $\phi_a = 4$, $\phi_b = 6$ et $\phi_s = 10$, soit $20\,\%$, $30\,\%$ et $50\,\%$.
+
+Le nombre de combinaisons double à chaque influence ajoutée : au-delà d'une dizaine d'influences, les contributions sont estimées en tirant au hasard une partie des ordres d'ajout.
 
 **2. Modification de chaque paramètre de valeur**
 
@@ -166,40 +178,68 @@ Si $\sum_j \phi_j = 0$ (aucune influence n'a d'effet), tous les pourcentages val
 
 La véracité et l'incertitude (haute et basse) d'une valeur possédant des influences sont calculées ainsi :
 
-$$f(t) = V_{\max} \times \frac{\sum_{i=1}^{n} v_i(t)\,p_i(t)}{100 \sum_{i=1}^{n} p_i(t)}$$
+$$f(t) = V_{\min} + (V_{\max} - V_{\min}) \times \frac{\sum_{i=1}^{n} v_i(t)\,p_i(t)}{100 \sum_{i=1}^{n} p_i(t)}$$
 
-| Paramètre  | Signification                                              | Valeurs                            |
-| ---------- | ---------------------------------------------------------- | ---------------------------------- |
-| $f(t)$     | véracité ou incertitude de la variable à l'instant $t$     | de $0$ à $V_{\max}$                |
-| $t$        | temps                                                      | selon l'unité choisie              |
-| $V_{\max}$ | valeur maximale que peut prendre la variable               | $> 0$                              |
-| $n$        | nombre d'influences sur la variable                        | entier $\geq 1$                    |
-| $i$        | indice d'une influence                                     | de $1$ à $n$                       |
-| $v_i(t)$   | véracité ou incertitude de l'influence $i$ à l'instant $t$ | de $0$ à $100$                     |
-| $p_i(t)$   | pourcentage d'influence de $i$ à l'instant $t$             | $\geq 0$, avec une somme non nulle |
+| Paramètre  | Signification                                              | Valeurs                                              |
+| ---------- | ---------------------------------------------------------- | ---------------------------------------------------- |
+| $f(t)$     | véracité ou incertitude de la variable à l'instant $t$     | de $V_{\min}$ à $V_{\max}$                           |
+| $t$        | temps                                                      | selon l'unité choisie                                |
+| $V_{\min}$ | valeur minimale que peut prendre la variable               | de $0$ à $V_{\max}$                                  |
+| $V_{\max}$ | valeur maximale que peut prendre la variable               | de $V_{\min}$ à $100$                                |
+| $n$        | nombre d'influences sur la variable                        | entier $\geq 1$                                      |
+| $i$        | indice d'une influence                                     | de $1$ à $n$                                         |
+| $v_i(t)$   | véracité ou incertitude de l'influence $i$ à l'instant $t$ | de $0$ à $100$                                       |
+| $p_i(t)$   | pourcentage d'influence de $i$ à l'instant $t$             | $\geq 0$, avec une somme non nulle                   |
 
-Le génie doit choisir un score maximum $V_{\max}$, pour éviter qu'une personne déclare une relation sans queue ni tête mais avec de nombreuses influences ayant une véracité ou une incertitude élevée, afin d'obtenir mécaniquement des scores élevés. $V_{\max}$ doit correspondre à la valeur que le génie aurait attribuée à cette valeur en temps normal. Cela peut paraître sévère, mais, comme dit plus haut, les valeurs ayant des influences ont souvent une véracité moins élevée car il est difficile de déterminer les influences d'une valeur.
+Le génie attribue $V_{\min}$ et $V_{\max}$, séparément pour la véracité, l'incertitude haute et l'incertitude basse :
+
+- $V_{\max}$ évite qu'une personne déclare une relation sans queue ni tête mais avec de nombreuses influences ayant une véracité ou une incertitude élevée, afin d'obtenir mécaniquement des scores élevés. Il doit correspondre à la valeur que le génie aurait attribuée à cette valeur en temps normal. Cela peut paraître sévère, mais, comme dit plus haut, les valeurs ayant des influences ont souvent une véracité moins élevée car il est difficile de déterminer les influences d'une valeur.
+- $V_{\min}$ est le score que la valeur conserve même si ses influences ont des scores très faibles. Le génie le choisit librement, jusqu'à $0$ : pour une preuve qu'il juge absurde, il peut la laisser tomber sous le [seuil d'exclusion](#valeur-numérique-et-fonction).
 
 **2.2 Originalité et pertinence**
 
 L'originalité et la pertinence d'une valeur possédant des influences sont calculées ainsi :
 
-$$r(t) = V_{\max} \times \frac{100 - \max\limits_{i \in N \setminus (I \cup U)} p_i(t)}{100}$$
+$$r(t) = V_{\min} + (V_{\max} - V_{\min}) \times \frac{100 - \max\limits_{i \in N \setminus (I \cup U)} p_i(t)}{100}$$
 
 | Paramètre  | Signification                                  | Valeurs                                           |
 | ---------- | ---------------------------------------------- | ------------------------------------------------- |
-| $r(t)$     | part restante de la variable à l'instant $t$   | de $0$ à $V_{\max}$                               |
+| $r(t)$     | originalité ou pertinence à l'instant $t$      | de $V_{\min}$ à $V_{\max}$                        |
 | $t$        | temps                                          | selon l'unité choisie                             |
-| $V_{\max}$ | valeur maximale que peut prendre la variable   | $> 0$                                             |
+| $V_{\min}$ | valeur minimale que peut prendre la variable   | de $0$ à $V_{\max}$                               |
+| $V_{\max}$ | valeur maximale que peut prendre la variable   | de $V_{\min}$ à $100$                             |
 | $N$        | ensemble des influences sur la variable        | ensemble fini                                     |
 | $I$        | ensemble des variables indépendantes           | inclus dans $N$                                   |
 | $U$        | ensemble des influences inconnues              | inclus dans $N$                                   |
 | $i$        | indice d'une influence retenue                 | $i \in N \setminus (I \cup U)$, ensemble non vide |
 | $p_i(t)$   | pourcentage d'influence de $i$ à l'instant $t$ | de $0$ à $100$                                    |
 
-Plus une valeur est déterminée par une autre valeur de la simulation, moins elle apporte de nouveau : son originalité et sa pertinence baissent donc quand le pourcentage de la plus forte influence (hors variables indépendantes et inconnues) augmente. S'il n'y a aucune influence de ce type, le maximum est pris égal à $0$ et on obtient $V_{\max}$.
+Plus une valeur est déterminée par une autre valeur de la simulation, moins elle apporte de nouveau : son originalité et sa pertinence baissent donc, de $V_{\max}$ vers $V_{\min}$, quand le pourcentage de la plus forte influence (hors variables indépendantes et inconnues) augmente. S'il n'y a aucune influence de ce type, le maximum est pris égal à $0$ et on obtient $V_{\max}$.
 
-Comme pour la véracité et l'incertitude, on fixe un maximum : sans lui, toutes les valeurs sans grande influence extérieure (hors variables indépendantes et inconnues) auraient une originalité et une pertinence élevées. $V_{\max}$ doit correspondre à ce que le génie aurait attribué s'il avait dû estimer l'originalité et la pertinence de cette valeur.
+Le génie attribue $V_{\min}$ et $V_{\max}$, séparément pour l'originalité et pour la pertinence :
+
+- $V_{\max}$ correspond à ce que le génie aurait attribué s'il avait dû estimer l'originalité ou la pertinence de cette valeur. Sans ce maximum, toutes les valeurs sans grande influence extérieure (hors variables indépendantes et inconnues) auraient une originalité et une pertinence élevées.
+- $V_{\min}$ est le score que la valeur conserve même si elle dépend entièrement d'une autre valeur. Le génie le choisit librement, jusqu'à $0$ : il le met assez haut pour une preuve légitime (par exemple « prix de 100 pots = 100 × prix d'un pot »), et sous le [seuil d'exclusion](#valeur-numérique-et-fonction) pour une preuve recopiée ou sans valeur.
+
+### Boucles d'influences
+
+Deux valeurs peuvent s'influencer mutuellement : les salaires font monter les prix, qui font monter les salaires. La boucle peut aussi être plus longue ($A$ dépend de $B$, qui dépend de $C$, qui dépend de $A$). Calculées à la même date, ces valeurs s'attendraient les unes les autres sans fin.
+
+**Détection.** On représente les dépendances (influences et [liens](#lien)) par un graphe, et l'**algorithme de Tarjan** y trouve les groupes de valeurs qui dépendent les unes des autres. Il est linéaire, en $O(V + E)$, où $V$ est le nombre de valeurs et $E$ le nombre de dépendances. Il n'est relancé que lorsqu'une dépendance change.
+
+**Priorité à la plus ancienne.** Dans un tel groupe, une valeur lit sans décalage les valeurs créées **après** elle. Elle lit avec un décalage d'un pas $d$ les valeurs créées **avant** elle (et elle-même, si elle se référence). Si deux valeurs ont été créées en même temps, celle qui a le plus petit identifiant est considérée comme la plus ancienne. Toute boucle contient ainsi au moins un décalage.
+
+Par exemple, si $A$ est plus ancienne que $B$ :
+
+$$A(t) = f\big(B(t)\big) \qquad B(t) = g\big(A(t - d)\big)$$
+
+L'influence reste mutuelle, mais l'aller-retour se déroule dans le temps, et chaque valeur reste exactement égale à sa fonction. Les valeurs qui ne font partie d'aucune boucle ne subissent aucun décalage.
+
+**Durée d'un pas.** Le pas $d$ est d'un an par défaut. Le génie peut en choisir un autre pour chaque influence, selon la vitesse réelle de la réaction (quelques jours pour une épidémie, plusieurs mois pour des salaires).
+
+**Point de départ.** La boucle commence à la première date où toutes ses valeurs ont un point d'interpolation. Pour toute date lue avant ce départ, l'influence décalée prend la valeur calculée sans les preuves qui forment la boucle. S'il n'existe aucune autre preuve, la preuve doit fournir une **valeur initiale**, notée par le génie comme les autres valeurs.
+
+**Limite de calcul.** Une boucle est calculée en $1000$ pas au maximum : au-delà, le pas est allongé, au prix d'un peu de précision.
 
 ---
 
