@@ -4,19 +4,19 @@
 
 # Fonctionnement
 
-La simulation est composée de **faits** et de **liens** :
+La simulation est composée de **faits**, dont les valeurs peuvent dépendre les unes des autres grâce aux **influences** :
 
 - un **fait** est une chose du monde : une personne, une organisation, un événement, une action…
-- un **lien** relie des faits entre eux et décrit comment l'un influence l'autre.
+- une **influence** indique qu'une valeur dépend d'une autre valeur, du même fait ou d'un autre fait.
 
-La simulation est donc représentée sous la forme d'un graphe : les faits sont les sommets, les liens sont les arcs entre eux.
+La simulation est donc représentée sous la forme d'un graphe : les faits sont les sommets, les influences entre leurs valeurs sont les arcs.
 
 Quatre mécanismes font fonctionner l'ensemble :
 
 1. [Le Génie](#le-génie) crée et estime les éléments.
 2. [La machine à voyager dans le temps](#la-machine-à-voyager-dans-le-temps) modifie l'époque simulée.
 3. [Les faits](#les-faits) sont de types prédéfinis, qui héritent les uns des autres.
-4. [Les liens](#les-liens) propagent l'influence d'un fait à l'autre.
+4. [Les influences](#les-influences) propagent les changements d'une valeur à l'autre.
 
 Enfin, [tout peut être contesté](#le-système-de-preuves) grâce aux preuves.
 
@@ -31,7 +31,7 @@ Il sert à construire le monde sans que l'utilisateur ait à tout remplir à la 
 - il crée les faits (personnes, organisations, événements, actions…) ;
 - pour une personne ou une organisation réelle, il cherche à retrouver des informations fiables ;
 - il estime les valeurs de départ : dates, quantités, probabilités ;
-- il crée les liens entre les faits ;
+- il déclare les influences entre les valeurs ;
 - il évalue les preuves : leur crédibilité et leur impact.
 
 L'IA coûte cher : le Génie n'intervient que lorsqu'un élément est créé ou modifié. Ensuite, la simulation calcule seule les conséquences.
@@ -110,17 +110,13 @@ Un objet, une matière ou une machine. Elle hérite de Fait et ajoute son **nomb
 
 ---
 
-## Les liens
+## Les influences
 
-Un lien relie deux faits, de n'importe quel type, et est composé d'une ou plusieurs **relations**, chacune décrivant comment une valeur de l'un influencent une valeur de l'autre. Par exemple, « plus il y a de chômage, plus la satisfaction d'un groupe baisse ».
+Une influence indique qu'une valeur dépend d'une autre, qu'elle appartienne au même fait ou à un autre. Par exemple, « plus il y a de chômage, plus la satisfaction d'un groupe baisse » : la satisfaction du groupe prend le chômage comme influence.
 
-Les faits reliés grace au liens forment un graphe : modifier un fait modifie ceux qui lui sont liés, et ainsi de suite, de proche en proche.
+Les valeurs ainsi reliées forment un graphe : modifier une valeur modifie celles qui en dépendent, et ainsi de suite, de proche en proche. Deux valeurs peuvent aussi [s'influencer mutuellement](./operation.md#boucles-dinfluences).
 
-Un lien a lui aussi une existence, une originalité et un impact, comme un fait. Il est composé de **relation**, chacun décrivant comment une caractéristique d'un fait A influence une caractéristique d'un fait B. Un élément peut agir dans un sens, dans l'autre, ou dans les deux. Comme les valeurs d'un fait, tous les éléments d'un lien peuvent être contestés par des preuves.
-
-Chaque élément d'un lien possède une **véracité**, une **incertitude** (haute et basse) et une **originalité**, comme la plupart des valeurs d'un fait. Il possède en plus comme valeur propre, la **force**, qui décrit l'intensité de l'influence exercée par le lien et le **pourcentage**, qui décrit à combien de pourcentage cette force correspond par rapport à l'ensemble des forces connues et inconnues.
-
-Pour savoir comment un lien modifie un fait, [cliquez ici](./operation.md#lien).
+Les influences sont déclarées dans les [preuves](#le-système-de-preuves) d'une valeur, et peuvent donc être contestées par d'autres preuves. Pour savoir comment les déclarer, [cliquez ici](#déclaration-des-influences) ; pour savoir comment elles agissent sur une valeur, [cliquez ici](./operation.md#influence).
 
 ---
 
@@ -155,7 +151,9 @@ Pour les valeurs qui prennent, en plus de $t$, des paramètres relatifs à d'aut
 
 ### Le système de preuves
 
-Rien n'est considéré comme une vérité : **chaque élément peut être contesté**, qu'il s'agisse d'un fait, d'un lien ou d'une valeur précise.
+Rien n'est considéré comme une vérité : **chaque élément peut être contesté**, qu'il s'agisse d'un fait, d'une influence ou d'une valeur précise.
+
+Chaque valeur naît avec une **preuve originale** : la première proposition, avec ses sources, ses scores et ses éventuelles influences.
 
 Pour cela, on ajoute une **preuve** : un argument qui propose une autre valeur. Une preuve contient :
 
@@ -175,7 +173,7 @@ Pour les booléens, on ne fait pas de moyenne : chaque preuve vote « vrai » ou
 Une preuve peut elle-même être contestée par une **sous-preuve**. Une sous-preuve fonctionne comme une preuve, avec deux différences :
 
 - elle ne peut modifier que les valeurs propres de la preuve contestée (son nom, sa description, ses sources, ses scores, etc.), mais pas la valeur qu'elle propose ;
-- la preuve d'origine est recopiée parmi ses sous-preuves, afin qu'elle soit elle aussi comptée dans le résultat. Cette copie n'est pas modifiable.
+- la preuve contestée est recopiée parmi ses sous-preuves, afin qu'elle soit elle aussi comptée dans le résultat. Cette copie n'est pas modifiable.
 
 ### Système d'influences des preuves
 
