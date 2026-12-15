@@ -4,19 +4,19 @@
 
 # Funktionsweise
 
-Die Simulation besteht aus **Fakten** und **Verknüpfungen**:
+Die Simulation besteht aus **Fakten**, deren Werte durch **Einflüsse** voneinander abhängen können:
 
 - ein **Fakt** ist etwas in der Welt: eine Person, eine Organisation, ein Ereignis, eine Aktion …
-- eine **Verknüpfung** verbindet Fakten miteinander und beschreibt, wie der eine den anderen beeinflusst.
+- ein **Einfluss** gibt an, dass ein Wert von einem anderen Wert desselben oder eines anderen Fakts abhängt.
 
-Die Simulation wird somit als Graph dargestellt: Die Fakten sind die Knoten, die Verknüpfungen sind die Kanten zwischen ihnen.
+Die Simulation wird somit als Graph dargestellt: Die Fakten sind die Knoten, die Einflüsse zwischen ihren Werten sind die Kanten.
 
 Vier Mechanismen halten das Ganze am Laufen:
 
 1. [Der Dschinn](#der-dschinn) erstellt und schätzt die Elemente.
 2. [Die Zeitmaschine](#die-zeitmaschine) ändert die simulierte Epoche.
 3. [Die Fakten](#die-fakten) haben vordefinierte Typen, die voneinander erben.
-4. [Die Verknüpfungen](#die-verknüpfungen) übertragen den Einfluss von einem Fakt auf den anderen.
+4. [Die Einflüsse](#die-einflüsse) übertragen die Änderungen von einem Wert auf den anderen.
 
 Schließlich kann [alles angefochten werden](#das-beweissystem), dank der Beweise.
 
@@ -31,7 +31,7 @@ Er dient dazu, die Welt aufzubauen, ohne dass der Nutzer alles von Hand ausfüll
 - er erstellt die Fakten (Personen, Organisationen, Ereignisse, Aktionen …);
 - bei einer realen Person oder Organisation versucht er, verlässliche Informationen zu finden;
 - er schätzt die Startwerte: Daten, Mengen, Wahrscheinlichkeiten;
-- er erstellt die Verknüpfungen zwischen den Fakten;
+- er deklariert die Einflüsse zwischen den Werten;
 - er bewertet die Beweise: ihre Glaubwürdigkeit und ihre Auswirkung.
 
 KI ist teuer: Der Dschinn greift nur ein, wenn ein Element erstellt oder geändert wird. Danach berechnet die Simulation die Folgen allein.
@@ -112,17 +112,13 @@ Ein Gegenstand, ein Material oder eine Maschine. Sie erbt von Fakt und fügt ihr
 
 ---
 
-## Die Verknüpfungen
+## Die Einflüsse
 
-Eine Verknüpfung verbindet zwei Fakten beliebigen Typs und beschreibt, wie ein Merkmal des einen ein Merkmal des anderen beeinflusst. Zum Beispiel: „Je höher die Arbeitslosigkeit, desto stärker sinkt die Zufriedenheit einer Gruppe.“
+Ein Einfluss gibt an, dass ein Wert von einem anderen abhängt, ob dieser zum selben Fakt gehört oder zu einem anderen. Zum Beispiel: „Je höher die Arbeitslosigkeit, desto stärker sinkt die Zufriedenheit einer Gruppe“: Die Zufriedenheit der Gruppe nimmt die Arbeitslosigkeit als Einfluss.
 
-Verknüpfte Fakten bilden einen Graphen: Wird ein Fakt verändert, verändern sich die mit ihm verbundenen, und so weiter, Schritt für Schritt.
+Die so verbundenen Werte bilden einen Graphen: Wird ein Wert verändert, verändern sich die von ihm abhängigen, und so weiter, Schritt für Schritt. Zwei Werte können sich auch [gegenseitig beeinflussen](./berechnung.md#einflussschleifen).
 
-Eine Verknüpfung hat wie ein Fakt eine Existenz, eine Originalität und eine Auswirkung. Sie besteht aus **Elementen**, die jeweils beschreiben, wie ein Merkmal eines Fakts A ein Merkmal eines Fakts B beeinflusst. Ein Element kann in eine Richtung, in die andere oder in beide wirken. Wie die Werte eines Fakts können alle Elemente einer Verknüpfung durch Beweise angefochten werden.
-
-Jedes Element einer Verknüpfung besitzt einen **Wahrheitsgrad**, eine **Unsicherheit** (obere und untere) und eine **Originalität**, wie die meisten Werte eines Fakts. Außerdem besitzt es einen eigenen Wert, die **Stärke**, die die Intensität des Einflusses der Verknüpfung beschreibt.
-
-Um zu erfahren, wie eine Verknüpfung einen Fakt verändert, [klicken Sie hier](./berechnung.md#verknüpfung).
+Einflüsse werden in den [Beweisen](#das-beweissystem) eines Werts deklariert und können daher durch andere Beweise angefochten werden. Um zu erfahren, wie man sie deklariert, [klicken Sie hier](#deklaration-der-einflüsse); um zu erfahren, wie sie auf einen Wert wirken, [klicken Sie hier](./berechnung.md#einfluss).
 
 ---
 
@@ -134,7 +130,7 @@ In dieser Simulation besitzt jeder Wert Wertparameter, nämlich: Unsicherheit un
 
 Außerdem besitzt jeder Wert eine Auswirkung, die aus zwei Werten besteht (der durchschnittlichen Auswirkung und der Anzahl betroffener Personen). Sie beschreibt, wie stark dieser Wert andere Werte beeinflusst. Wenn du mehr über die Auswirkung wissen möchtest, [klicke hier](#auswirkung-und-gesamtwert).
 
-Numerische Werte und Funktionen haben zwei Arten von Wahrheitsgrad: den Wahrheitsgrad nach unten und den Wahrheitsgrad nach oben.
+Numerische Werte und Funktionen haben zwei Arten von Unsicherheit: die niedrige und die hohe Unsicherheit.
 
 Werte, die Teil einer Tabelle sind, besitzen zwei weitere Wertparameter: Originalität und Relevanz.
 
@@ -145,9 +141,21 @@ Wofür diese verschiedenen Wertparameter im Einzelnen dienen:
 - **Relevanz**: wie relevant dieser Wert in Bezug auf den Fakt ist. Ein Beweis kann wahr, aber irrelevant sein;
 - **Originalität**: wie originell der Beweis ist und wie viel Neues er beiträgt. Das verhindert Duplikate und Spam.
 
+Es gibt verschiedene Arten von Werten: Textwerte und numerische Werte (Zahl, Funktion, boolescher Wert).
+
+Die Wertparameter sind immer Funktionen mit dem Parameter $t$ (der Zeit).
+
+Die meisten numerischen Werte sind Funktionen, die mindestens $t$ als Parameter haben, also die Zeit in der Simulation. Darüber hinaus können sie weitere Parameter haben, die sich auf andere Werte der Simulation beziehen oder nicht, [wie weiter unten erklärt](#das-einflusssystem-der-beweise).
+
+Da es schwierig ist, von Hand eine Funktion zu erstellen, die der tatsächlichen Entwicklung eines Werts entspricht, kann der Nutzer sie erstellen lassen, indem er mehrere Punkte setzt (sogenannte **Interpolationspunkte**). Eine **Interpolationsfunktion** verbindet dann diese Punkte, [wie hier beschrieben](./berechnung.md#interpolation-und-interpolationspunkte). Für den Teil der Kurve vor dem ersten und nach dem letzten Punkt werden **Extrapolationsfunktionen** verwendet, die die Kurve fortsetzen.
+
+Bei Werten, die neben $t$ auch Parameter haben, die sich auf andere Werte beziehen, können die einfachen Punkte durch **Funktionen** ersetzt werden (Interpolationspunkte mit Funktionswert), die den Einfluss jedes Elements zu einem gegebenen Zeitpunkt $t$ beschreiben. Wie bei einfachen Punkten zeichnet eine Interpolationsfunktion dann eine Kurve, die zu jedem dieser Zeitpunkte der entsprechenden Funktion gleicht. [Dies wird hier genauer beschrieben](./berechnung.md#interpolationspunkt-mit-funktionswert).
+
 ### Das Beweissystem
 
-Nichts gilt als Wahrheit: **Jedes Element kann angefochten werden**, sei es ein Fakt, eine Verknüpfung oder ein bestimmter Wert.
+Nichts gilt als Wahrheit: **Jedes Element kann angefochten werden**, sei es ein Fakt, ein Einfluss oder ein bestimmter Wert.
+
+Jeder Wert entsteht mit einem **ursprünglichen Beweis**: dem ersten Vorschlag mit seinen Quellen, seinen Bewertungen und seinen etwaigen Einflüssen.
 
 Dazu fügt man einen **Beweis** hinzu: ein Argument, das einen anderen Wert vorschlägt. Ein Beweis enthält:
 
@@ -167,7 +175,36 @@ Bei Booleschen Werten wird kein Mittelwert gebildet: Jeder Beweis stimmt mit sei
 Ein Beweis kann seinerseits durch einen **Unterbeweis** angefochten werden. Ein Unterbeweis funktioniert wie ein Beweis, mit zwei Unterschieden:
 
 - Er kann nur die eigenen Werte des angefochtenen Beweises ändern (Name, Beschreibung, Quellen, Bewertungen usw.), nicht aber den Wert, den er vorschlägt.
-- Der ursprüngliche Beweis wird unter seinen Unterbeweisen kopiert, damit er ebenfalls im Ergebnis berücksichtigt wird. Diese Kopie kann nicht geändert werden.
+- Der angefochtene Beweis wird unter seinen Unterbeweisen kopiert, damit er ebenfalls im Ergebnis berücksichtigt wird. Diese Kopie kann nicht geändert werden.
+
+### Das Einflusssystem der Beweise
+
+#### Rolle der Einflüsse
+
+Einflüsse in einem Beweis ermöglichen es, dass sein Wert von anderen Werten der Simulation beeinflusst wird. Diese Einflüsse können von Werten desselben Fakts oder von Werten anderer Fakten stammen.
+
+Um die verschiedenen Einflussfunktionen lesbarer zu machen, können auch nicht mit der Simulation verbundene Variablen und Unbekannte hinzugefügt werden, [wie weiter unten beschrieben](#deklaration-der-einflüsse).
+
+Ein Beweis muss jedoch nicht viele Einflüsse haben: Er kann nur $t$ als Parameter verwenden und gar keinen Einfluss haben.
+
+Besitzt ein Beweis Einflüsse, entwickelt sich sein Wert automatisch entsprechend deren Änderungen.
+
+Werte, die neben der Zeit von Einflüssen abhängen, haben oft einen niedrigeren Wahrheitsgrad, weil es schwierig ist, die tatsächlichen Einflüsse eines Werts zu bestimmen. Aber so lässt sich dem Dschinn erklären, warum man denkt, was man denkt.
+
+#### Deklaration der Einflüsse
+
+Jeder Beweis kann die Elemente deklarieren, die seinen Wert beeinflussen. Er kann drei Arten von Elementen verwenden:
+
+- **Mit der Simulation verbundene Einflüsse**: Werte, die zum Fakt des Werts oder zu anderen Elementen der Simulation gehören. Wenn sie sich ändern, ändert sich auch der Wert.
+
+- **Unabhängige Variablen**: innerhalb des Werts deklarierte Variablen, die keinem vorhandenen Wert der Simulation entsprechen. Eine unabhängige Variable dient dazu, die Einflussfunktionen lesbarer zu machen. Sie besitzt einen eigenen Wert, der nur $t$ als Parameter hat, sowie einen eigenen Wahrheitsgrad und eine eigene Unsicherheit (hoch und niedrig), die ebenfalls nur mit $t$ definiert sind. Wie bei anderen Werten legt der Nutzer den Wert und die Unsicherheit fest, und der Dschinn vergibt Wahrheitsgrad, Originalität und Relevanz. Sie besitzt kein eigenes Beweissystem: Sie ist direkt in den Wert eingebettet. Sie kann über das Beweissystem des Werts geändert werden.
+
+- **Unbekannte**: Variablen, deren Natur oder Ursprung man nicht kennt, von denen man aber weiß, dass sie das Endergebnis beeinflussen. Sie funktionieren wie unabhängige Variablen. Mit Unbekannten lassen sich nicht identifizierte Faktoren oder Phänomene berücksichtigen, die das Modell noch nicht erklären kann.
+
+> [!IMPORTANT]
+> Wenn ein Wert Einflüsse verwendet, darf er keinen konstanten Term haben. Will er dennoch einen oder mehrere konstante Terme, muss er eine Unbekannte oder eine unabhängige Variable verwenden.
+
+Um zu erfahren, welche Auswirkung die Einflüsse auf die Werte haben, [klicken Sie hier](./berechnung.md#einfluss).
 
 ## Auswirkung und Gesamtwert
 

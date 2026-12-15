@@ -8,7 +8,7 @@
 
 La mayoría de las simulaciones clásicas son específicas de un solo ámbito y son rígidas: un experto construye un modelo en un ámbito y el usuario solo puede consultarlo. Aquí ocurre lo contrario:
 
-- **La simulación es generalista.** El usuario puede crear cualquier tipo de hecho y cualquier vínculo entre esos hechos.
+- **La simulación es generalista.** El usuario puede crear cualquier tipo de hecho y cualquier influencia entre esos hechos.
 - **Todo es modificable** por el usuario: personajes, acciones, eventos, valores, relaciones.
 - **Nada se presenta como una verdad**: cada dato del mundo es una hipótesis, con un grado de veracidad, y puede ser refutado mediante pruebas.
 - Una **IA, el Genio** (llamado «el oráculo» en las primeras notas), ayuda a construir el mundo: crea los elementos, estima sus parámetros y evalúa las pruebas.

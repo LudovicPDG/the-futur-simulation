@@ -4,19 +4,19 @@
 
 # How It Works
 
-The simulation is made of **facts** and **links**:
+The simulation is made of **facts**, whose values can depend on one another through **influences**:
 
 - a **fact** is a thing in the world: a person, an organization, an event, an action…
-- a **link** connects facts to each other and describes how one influences the other.
+- an **influence** indicates that a value depends on another value, of the same fact or of another fact.
 
-The simulation is therefore represented as a graph: facts are the vertices, links are the edges between them.
+The simulation is therefore represented as a graph: facts are the vertices, the influences between their values are the edges.
 
 Four mechanisms make the whole thing work:
 
 1. [The Genie](#the-genie) creates and estimates elements.
 2. [The time machine](#the-time-machine) changes the simulated era.
 3. [Facts](#facts) have predefined types, which inherit from one another.
-4. [Links](#links) propagate influence from one fact to another.
+4. [Influences](#influences) propagate changes from one value to another.
 
 Finally, [everything can be challenged](#the-proof-system) through proofs.
 
@@ -31,7 +31,7 @@ It is used to build the world without the user having to fill everything in by h
 - it creates facts (people, organizations, events, actions…);
 - for a real person or organization, it tries to find reliable information;
 - it estimates starting values: dates, quantities, probabilities;
-- it creates the links between facts;
+- it declares the influences between values;
 - it evaluates proofs: their credibility and their impact.
 
 AI is expensive: the Genie only steps in when an element is created or modified. After that, the simulation computes the consequences on its own.
@@ -112,17 +112,13 @@ An object, a material or a machine. It inherits from Fact and adds its **number 
 
 ---
 
-## Links
+## Influences
 
-A link connects two facts, of any type, and describes how a characteristic of one influences a characteristic of the other. For example, "the higher the unemployment, the lower a group's satisfaction".
+An influence indicates that a value depends on another one, whether it belongs to the same fact or to another. For example, "the higher the unemployment, the lower a group's satisfaction": the group's satisfaction takes unemployment as an influence.
 
-Linked facts form a graph: modifying one fact modifies those linked to it, and so on, step by step.
+The values connected in this way form a graph: modifying a value modifies those that depend on it, and so on, step by step. Two values can also [influence each other](./operation.md#influence-loops).
 
-A link also has an existence, an originality and an impact, like a fact. It is made of **elements**, each describing how a characteristic of a fact A influences a characteristic of a fact B. An element can act in one direction, the other, or both. Like the values of a fact, all the elements of a link can be challenged with proofs.
-
-Each element of a link has a **veracity**, an **uncertainty** (high and low) and an **originality**, like most values of a fact. It also has a value of its own, the **strength**, which describes the intensity of the influence exerted by the link.
-
-To find out how a link modifies a fact, [click here](./operation.md#link).
+Influences are declared in the [proofs](#the-proof-system) of a value, and can therefore be challenged by other proofs. To find out how to declare them, [click here](#declaring-influences); to find out how they act on a value, [click here](./operation.md#influence).
 
 ---
 
@@ -134,7 +130,7 @@ In this simulation, every value has value parameters, which are: uncertainty and
 
 In addition, every value has an impact, made up of two values (the average impact and the number of people impacted). This describes how strongly this value affects other values. If you want to know more about impact, [click here](#impact-and-global-score).
 
-Numeric values and functions have two types of veracity: veracity below and veracity above.
+Numeric values and functions have two types of uncertainty: low uncertainty and high uncertainty.
 
 Values that are part of an array have two additional value parameters: originality and relevance.
 
@@ -145,9 +141,21 @@ Here is in detail what these different value parameters are for:
 - **relevance**: how relevant this value is to the fact. A proof can be truthful but irrelevant;
 - **originality**: how original the proof is and how much new it brings. This avoids duplicates and spam.
 
+There are different types of value: text values and numeric values (number, function, boolean).
+
+Value parameters are always functions taking $t$ (time) as a parameter.
+
+Most numeric values are functions that take at least $t$ as a parameter, which is the time in the simulation. In addition, they can take other parameters, related or not to other values of the simulation, [as explained below](#proof-influence-system).
+
+Since it is difficult to create by hand a function that matches the real evolution of a value, the user can have it created by placing several points (called **interpolation points**). An **interpolation function** then connects these points [as detailed here](./operation.md#interpolation-and-interpolation-points). For the part of the curve before the first point and after the last one, **extrapolation functions** are used to extend the curve.
+
+For values that take, in addition to $t$, parameters related to other values, the simple points can be replaced by **functions** (function-valued interpolation points) describing the influence of each element at a given moment $t$. As with simple points, an interpolation function then draws a curve which, at each of these moments, is equal to the corresponding function. [This is described in more detail here](./operation.md#function-valued-interpolation-point).
+
 ### The proof system
 
-Nothing is considered to be truth: **every element can be challenged**, whether it is a fact, a link or a specific value.
+Nothing is considered to be truth: **every element can be challenged**, whether it is a fact, an influence or a specific value.
+
+Every value is born with an **original proof**: the first proposal, with its sources, its scores and its influences, if any.
 
 To do so, a **proof** is added: an argument that proposes another value. A proof contains:
 
@@ -167,7 +175,36 @@ For booleans, no average is taken: each proof votes "true" or "false" with its w
 A proof can itself be challenged by a **sub-proof**. A sub-proof works like a proof, with two differences:
 
 - it can only modify the own values of the challenged proof (its name, description, sources, scores, etc.), but not the value it proposes;
-- the original proof is copied among its sub-proofs so that it is also counted in the result. This copy cannot be modified.
+- the challenged proof is copied among its sub-proofs so that it is also counted in the result. This copy cannot be modified.
+
+### Proof influence system
+
+#### Role of influences
+
+The role of influences in a proof is to allow its value to be influenced by other values of the simulation. These influences can come from values belonging to the same fact or from values of other facts.
+
+To make the various influence functions more readable, variables not linked to the simulation and unknowns can also be added, [as described below](#declaring-influences).
+
+A proof is however not required to have many influences: it can take only $t$ as a parameter and have no influence at all.
+
+When a proof has influences, its value evolves automatically according to their changes.
+
+Values that depend on influences in addition to time often have a lower veracity, because it is difficult to determine the real influences of a value. But this makes it possible to explain to the Genie why we think what we think.
+
+#### Declaring influences
+
+Each proof can declare the elements that influence its value. It can use three types of elements:
+
+- **Influences linked to the simulation**: values belonging to the value's fact or to other elements of the simulation. When they change, the value changes too.
+
+- **Independent variables**: variables declared inside the value, which do not correspond to any existing value of the simulation. An independent variable serves to make influence functions more readable. It has its own value, which takes only $t$ as a parameter, as well as its own veracity and its own uncertainty (high and low), also defined with $t$ only. As for other values, the user sets the value and the uncertainty, and the Genie assigns the veracity, originality and relevance. It does not have its own proof system: it is directly embedded in the value. It can be modified through the value's proof system.
+
+- **Unknowns**: variables whose nature or origin is not known, but which are known to influence the final result. They work like independent variables. Unknowns make it possible to take into account unidentified factors or phenomena that the model cannot yet explain.
+
+> [!IMPORTANT]
+> If a value takes influences, it cannot have a constant term. If it nevertheless wants one or more constant terms, it must use an unknown or an independent variable.
+
+To find out what impact influences have on values, [go here](./operation.md#influence).
 
 ## Impact and Global Score
 

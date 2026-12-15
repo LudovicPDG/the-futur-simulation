@@ -57,6 +57,8 @@
 
 	/** The proof system can be hidden to keep only the scores. */
 	let showProofs = $state(false);
+	/** The links that influence the value can be shown on demand. */
+	let showInfluence = $state(false);
 </script>
 
 <!-- A score as a card with a gauge from 0 to 100, like the scores of a desired value in the proofs. -->
@@ -87,6 +89,42 @@
 			<span class="summary-score">{m.simulation_veracity_label()} {info.veracity}</span>
 		{/if}
 	</summary>
+	<button
+		type="button"
+		class="proofs-toggle influence-toggle"
+		aria-expanded={showInfluence}
+		onclick={() => (showInfluence = !showInfluence)}
+	>
+		<span class="chevron" aria-hidden="true">▸</span>
+		<span class="label">{m.simulation_influence()}</span>
+		<span class="count">{info.relations.length}</span>
+	</button>
+	{#if showInfluence}
+		<h6>{m.simulation_influence_relations()}</h6>
+		{#if info.relations.length > 0}
+			<ul class="influence-list">
+				{#each info.relations as { relation, entries }}
+					<li>
+						<strong>{format(relation.name)}</strong>
+						<p>{format(relation.description)}</p>
+						{#each entries as entry}
+							<div class="relation-entry">
+								<span>{entry.from} → {entry.to}</span>
+								<span class="relation-impact">
+									{m.simulation_field_impact()}: <strong>{format(entry.impact)}</strong>
+								</span>
+							</div>
+						{/each}
+					</li>
+				{/each}
+			</ul>
+		{:else}
+			<p class="influence-empty">—</p>
+		{/if}
+		{#if info.addRelation}
+			<button type="button" class="influence-add" onclick={info.addRelation}>+ {m.relation_add()}</button>
+		{/if}
+	{/if}
 	<dl class="value-scores">
 		{@render score('veracity', m.simulation_veracity_label(), info.veracity, info.functions?.veracity)}
 		{#if !info.hideUncertainty}
@@ -337,6 +375,53 @@
 		font-size: 10px;
 		text-transform: uppercase;
 		letter-spacing: 0.06em;
+	}
+
+	.influence-list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.influence-list > li {
+		padding: 6px 0;
+		border-bottom: 1px solid rgb(148 163 184 / 14%);
+		overflow-wrap: anywhere;
+	}
+
+	.influence-list > li:last-child {
+		border-bottom: 0;
+	}
+
+	.influence-list p {
+		margin: 2px 0 6px;
+		color: #cbd5e1;
+		white-space: pre-wrap;
+	}
+
+	.relation-entry {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: 3px 8px;
+		margin-bottom: 6px;
+		padding: 6px 8px;
+		border-left: 3px solid #a78bfa;
+		border-radius: 4px;
+		background: rgb(167 139 250 / 8%);
+	}
+
+	.relation-impact {
+		color: #94a3b8;
+		font-size: 11px;
+		white-space: nowrap;
+	}
+
+	:global(body.light) .influence-list p {
+		color: #475569;
+	}
+
+	:global(body.light) .relation-impact {
+		color: #64748b;
 	}
 
 	.influence-empty {

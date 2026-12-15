@@ -4,19 +4,19 @@
 
 # Funcionamiento
 
-La simulación se compone de **hechos** y **vínculos**:
+La simulación se compone de **hechos**, cuyos valores pueden depender unos de otros gracias a las **influencias**:
 
 - un **hecho** es una cosa del mundo: una persona, una organización, un evento, una acción…
-- un **vínculo** conecta hechos entre sí y describe cómo uno influye en otro.
+- una **influencia** indica que un valor depende de otro valor, del mismo hecho o de otro hecho.
 
-Por tanto, la simulación se representa como un grafo: los hechos son los vértices y los vínculos son las aristas entre ellos.
+Por tanto, la simulación se representa como un grafo: los hechos son los vértices y las influencias entre sus valores son las aristas.
 
 Cuatro mecanismos hacen funcionar el conjunto:
 
 1. [El Genio](#el-genio) crea y estima los elementos.
 2. [La máquina del tiempo](#la-máquina-del-tiempo) cambia la época simulada.
 3. [Los hechos](#los-hechos) tienen tipos predefinidos, que heredan unos de otros.
-4. [Los vínculos](#los-vínculos) propagan la influencia de un hecho a otro.
+4. [Las influencias](#las-influencias) propagan los cambios de un valor a otro.
 
 Por último, [todo puede ser refutado](#el-sistema-de-pruebas) gracias a las pruebas.
 
@@ -31,7 +31,7 @@ Sirve para construir el mundo sin que el usuario tenga que rellenarlo todo a man
 - crea los hechos (personas, organizaciones, eventos, acciones…);
 - para una persona o una organización real, intenta encontrar información fiable;
 - estima los valores iniciales: fechas, cantidades, probabilidades;
-- crea los vínculos entre los hechos;
+- declara las influencias entre los valores;
 - evalúa las pruebas: su credibilidad y su impacto.
 
 La IA es cara: el Genio solo interviene cuando se crea o se modifica un elemento. Después, la simulación calcula las consecuencias por sí sola.
@@ -112,17 +112,13 @@ Un objeto, una materia o una máquina. Hereda de Hecho y añade su **número de 
 
 ---
 
-## Los vínculos
+## Las influencias
 
-Un vínculo conecta dos hechos, de cualquier tipo, y describe cómo una característica de uno influye en una característica del otro. Por ejemplo, «cuanto más desempleo, más baja la satisfacción de un grupo».
+Una influencia indica que un valor depende de otro, pertenezca al mismo hecho o a otro. Por ejemplo, «cuanto más desempleo, más baja la satisfacción de un grupo»: la satisfacción del grupo toma el desempleo como influencia.
 
-Los hechos vinculados forman un grafo: modificar un hecho modifica los que están ligados a él, y así sucesivamente, paso a paso.
+Los valores así conectados forman un grafo: modificar un valor modifica los que dependen de él, y así sucesivamente, paso a paso. Dos valores también pueden [influirse mutuamente](./operacion.md#bucles-de-influencias).
 
-Un vínculo también tiene una existencia, una originalidad y un impacto, como un hecho. Está compuesto por **elementos**, cada uno de los cuales describe cómo una característica de un hecho A influye en una característica de un hecho B. Un elemento puede actuar en un sentido, en el otro o en ambos. Como los valores de un hecho, todos los elementos de un vínculo pueden ser refutados mediante pruebas.
-
-Cada elemento de un vínculo posee una **veracidad**, una **incertidumbre** (alta y baja) y una **originalidad**, como la mayoría de los valores de un hecho. Posee además un valor propio, la **fuerza**, que describe la intensidad de la influencia ejercida por el vínculo.
-
-Para saber cómo un vínculo modifica un hecho, [haga clic aquí](./operacion.md#vínculo).
+Las influencias se declaran en las [pruebas](#el-sistema-de-pruebas) de un valor y, por tanto, pueden ser refutadas por otras pruebas. Para saber cómo declararlas, [haz clic aquí](#declaración-de-las-influencias); para saber cómo actúan sobre un valor, [haz clic aquí](./operacion.md#influencia).
 
 ---
 
@@ -134,7 +130,7 @@ En esta simulación, cada valor posee parámetros de valor, que son: la incertid
 
 Además, cada valor posee un impacto, compuesto por dos valores (el impacto medio y el número de personas impactadas). Esto describe hasta qué punto este valor impacta en los demás valores. Si quieres saber más sobre el impacto, [haz clic aquí](#impacto-y-puntuación-global).
 
-Los valores numéricos y las funciones tienen dos tipos de veracidad: la veracidad por debajo y la veracidad por encima.
+Los valores numéricos y las funciones tienen dos tipos de incertidumbre: la incertidumbre baja y la incertidumbre alta.
 
 Los valores que forman parte de una tabla poseen dos parámetros de valor más: la originalidad y la pertinencia.
 
@@ -145,9 +141,21 @@ Para qué sirven en detalle estos parámetros de valor:
 - **pertinencia**: hasta qué punto este valor es pertinente respecto al hecho. Una prueba puede ser veraz pero impertinente;
 - **originalidad**: hasta qué punto la prueba es original y aporta algo nuevo. Esto evita duplicados y spam.
 
+Existen distintos tipos de valor: los valores de texto y los valores numéricos (número, función, booleano).
+
+Los parámetros de valor son siempre funciones que toman como parámetro $t$ (el tiempo).
+
+La mayoría de los valores numéricos son funciones que toman como parámetro al menos $t$, que corresponde al tiempo en la simulación. Además, pueden tomar otros parámetros, relacionados o no con otros valores de la simulación, [como se explica más abajo](#sistema-de-influencias-de-las-pruebas).
+
+Como es difícil crear a mano una función que corresponda a la evolución real de un valor, el usuario puede hacer que se cree colocando varios puntos (llamados **puntos de interpolación**). Después, una **función de interpolación** une esos puntos [como se detalla aquí](./operacion.md#interpolación-y-punto-de-interpolación). Para la parte de la curva anterior al primer punto y posterior al último, se utilizan **funciones de extrapolación** que prolongan la curva.
+
+Para los valores que toman, además de $t$, parámetros relativos a otros valores, los puntos simples pueden sustituirse por **funciones** (puntos de interpolación con valor funcional) que describen la influencia de cada elemento en un instante $t$ dado. Como con los puntos simples, una función de interpolación traza después una curva que, en cada uno de esos instantes, es igual a la función correspondiente. [Esto se describe con más detalle aquí](./operacion.md#punto-de-interpolación-con-valor-funcional).
+
 ### El sistema de pruebas
 
-Nada se considera una verdad: **todo elemento puede ser refutado**, ya sea un hecho, un vínculo o un valor concreto.
+Nada se considera una verdad: **todo elemento puede ser refutado**, ya sea un hecho, una influencia o un valor concreto.
+
+Cada valor nace con una **prueba original**: la primera propuesta, con sus fuentes, sus puntuaciones y sus posibles influencias.
 
 Para ello se añade una **prueba**: un argumento que propone otro valor. Una prueba contiene:
 
@@ -167,7 +175,36 @@ Para los booleanos no se hace media: cada prueba vota «verdadero» o «falso» 
 Una prueba puede ser refutada a su vez por una **subprueba**. Una subprueba funciona como una prueba, con dos diferencias:
 
 - solo puede modificar los valores propios de la prueba refutada (su nombre, su descripción, sus fuentes, sus puntuaciones, etc.), pero no el valor que propone;
-- la prueba original se copia entre sus subpruebas para que también se cuente en el resultado. Esta copia no se puede modificar.
+- la prueba refutada se copia entre sus subpruebas para que también se cuente en el resultado. Esta copia no se puede modificar.
+
+### Sistema de influencias de las pruebas
+
+#### Papel de las influencias
+
+El papel de las influencias en una prueba es permitir que su valor esté influido por otros valores de la simulación. Estas influencias pueden provenir de valores pertenecientes al mismo hecho o de valores de otros hechos.
+
+Para que las distintas funciones de influencia sean más legibles, también se pueden añadir variables no vinculadas a la simulación e incógnitas, [como se describe más abajo](#declaración-de-las-influencias).
+
+No obstante, una prueba no está obligada a tener muchas influencias: puede tomar solo $t$ como parámetro y no tener ninguna.
+
+Cuando una prueba tiene influencias, su valor evoluciona automáticamente en función de los cambios de estas.
+
+Los valores que dependen de influencias además del tiempo suelen tener una veracidad menor, porque es difícil determinar las influencias reales de un valor. Pero esto permite explicar al Genio por qué se piensa lo que se piensa.
+
+#### Declaración de las influencias
+
+Cada prueba puede declarar los elementos que influyen en su valor. Puede utilizar tres tipos de elementos:
+
+- **Influencias vinculadas a la simulación**: valores pertenecientes al hecho del valor o a otros elementos de la simulación. Cuando cambian, el valor cambia también.
+
+- **Variables independientes**: variables declaradas dentro del valor, que no corresponden a ningún valor existente de la simulación. Una variable independiente sirve para que las funciones de influencia sean más legibles. Posee su propio valor, que solo toma $t$ como parámetro, así como su propia veracidad y su propia incertidumbre (alta y baja), definidas igualmente solo con $t$. Como con los demás valores, el usuario fija el valor y la incertidumbre, y el Genio asigna la veracidad, la originalidad y la pertinencia. No posee su propio sistema de pruebas: está incorporada directamente en el valor. Se puede modificar mediante el sistema de pruebas del valor.
+
+- **Incógnitas**: variables cuya naturaleza u origen se desconoce, pero de las que se sabe que influyen en el resultado final. Funcionan como las variables independientes. Las incógnitas permiten tener en cuenta factores no identificados o fenómenos que el modelo todavía no sabe explicar.
+
+> [!IMPORTANT]
+> Si un valor toma influencias, no puede tener un término constante. Si aun así quiere uno o varios términos constantes, debe utilizar una incógnita o una variable independiente.
+
+Para saber qué impacto tienen las influencias sobre los valores, [ve aquí](./operacion.md#influencia).
 
 ## Impacto y puntuación global
 
