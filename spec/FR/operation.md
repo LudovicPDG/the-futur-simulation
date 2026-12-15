@@ -56,7 +56,7 @@ $$
 - $X_i$ : valeur défendue par la preuve $i$.
 - $V_i$ : véracité de la preuve $i$.
 - $R_i$ : pertinence de la preuve $i$.
-- $I_i$ : incertitude de la preuve $i$.
+- $I_i$ : incertitude de la preuve $i$. Un texte ou un tableau n'a qu'une seule incertitude : il n'y a pas d'incertitude haute et basse à combiner.
 - $\arg\max$ : sélectionne la preuve ayant le score maximal.
 
 ### Valeur numérique et fonction
@@ -87,7 +87,7 @@ $$
 
 ### Booléen
 
-Un booléen n'est pas moyenné : il est décidé par un vote pondéré. Chaque preuve comptée vote pour `true` ou `false` avec le poids $w_i = V_iO_iR_i(100-I_i)$ (même condition d'exclusion que pour une valeur numérique, appliquée à $100-I_i$).
+Un booléen n'est pas moyenné : il est décidé par un vote pondéré. Chaque preuve comptée vote pour `true` ou `false` avec le poids $w_i = V_iO_iR_i(100-I_i)$ où $I_i = \dfrac{Ih_i+Ib_i}{2}$ est la moyenne de l'incertitude haute et de l'incertitude basse, comme pour une [valeur numérique](#valeur-numérique-et-fonction). La condition d'exclusion est aussi la même : une preuve dont l'incertitude haute ou basse dépasse 90 est ignorée.
 
 $$
 B=\sum_{i:\,X_i=\text{true}} w_i-\sum_{i:\,X_i=\text{false}} w_i

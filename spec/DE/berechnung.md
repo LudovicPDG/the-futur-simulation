@@ -56,7 +56,7 @@ $$
 - $X_i$: vom Beweis $i$ vertretener Wert.
 - $V_i$: Wahrheitsgrad des Beweises $i$.
 - $R_i$: Relevanz des Beweises $i$.
-- $I_i$: Unsicherheit des Beweises $i$.
+- $I_i$: Unsicherheit des Beweises $i$. Ein Text oder eine Tabelle hat nur eine Unsicherheit: Es gibt keine hohe und niedrige Unsicherheit zu kombinieren.
 - $\arg\max$: wählt den Beweis mit der maximalen Bewertung aus.
 
 ### Numerischer Wert und Funktion
@@ -87,7 +87,7 @@ $$
 
 ### Boolescher Wert
 
-Ein boolescher Wert wird nicht gemittelt, sondern durch eine gewichtete Abstimmung entschieden. Jeder berücksichtigte Beweis stimmt mit dem Gewicht $w_i = V_iO_iR_i(100-I_i)$ für `true` oder `false` (gleiche Ausschlussbedingung wie bei einem numerischen Wert, angewendet auf $100-I_i$).
+Ein boolescher Wert wird nicht gemittelt, sondern durch eine gewichtete Abstimmung entschieden. Jeder berücksichtigte Beweis stimmt mit dem Gewicht $w_i = V_iO_iR_i(100-I_i)$ für `true` oder `false`, wobei $I_i = \dfrac{Ih_i+Ib_i}{2}$ der Mittelwert aus hoher und niedriger Unsicherheit ist, wie bei einem [numerischen Wert](#numerischer-wert-und-funktion). Auch die Ausschlussbedingung ist dieselbe: Ein Beweis, dessen hohe oder niedrige Unsicherheit 90 übersteigt, wird ignoriert.
 
 $$
 B=\sum_{i:\,X_i=\text{true}} w_i-\sum_{i:\,X_i=\text{false}} w_i

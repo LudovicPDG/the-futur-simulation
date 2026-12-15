@@ -56,7 +56,7 @@ $$
 - $X_i$: valor defendido por la prueba $i$.
 - $V_i$: veracidad de la prueba $i$.
 - $R_i$: pertinencia de la prueba $i$.
-- $I_i$: incertidumbre de la prueba $i$.
+- $I_i$: incertidumbre de la prueba $i$. Un texto o una tabla solo tiene una incertidumbre: no hay incertidumbre alta y baja que combinar.
 - $\arg\max$: selecciona la prueba con la puntuación máxima.
 
 ### Valor numérico y función
@@ -87,7 +87,7 @@ $$
 
 ### Booleano
 
-Un booleano no se promedia: se decide mediante una votación ponderada. Cada prueba contada vota por `true` o `false` con el peso $w_i = V_iO_iR_i(100-I_i)$ (misma condición de exclusión que para un valor numérico, aplicada a $100-I_i$).
+Un booleano no se promedia: se decide mediante una votación ponderada. Cada prueba contada vota por `true` o `false` con el peso $w_i = V_iO_iR_i(100-I_i)$ donde $I_i = \dfrac{Ih_i+Ib_i}{2}$ es la media de la incertidumbre alta y la incertidumbre baja, como para un [valor numérico](#valor-numérico-y-función). La condición de exclusión también es la misma: se ignora una prueba cuya incertidumbre alta o baja supere 90.
 
 $$
 B=\sum_{i:\,X_i=\text{true}} w_i-\sum_{i:\,X_i=\text{false}} w_i

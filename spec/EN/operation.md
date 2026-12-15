@@ -56,7 +56,7 @@ $$
 - $X_i$: value defended by proof $i$.
 - $V_i$: veracity of proof $i$.
 - $R_i$: relevance of proof $i$.
-- $I_i$: uncertainty of proof $i$.
+- $I_i$: uncertainty of proof $i$. A text or an array has only one uncertainty: there is no high and low uncertainty to combine.
 - $\arg\max$: selects the proof with the maximum score.
 
 ### Numeric value and function
@@ -87,7 +87,7 @@ $$
 
 ### Boolean
 
-A boolean is not averaged: it is decided by a weighted vote. Each counted proof votes for `true` or `false` with the weight $w_i = V_iO_iR_i(100-I_i)$ (same exclusion condition as for a numeric value, applied to $100-I_i$).
+A boolean is not averaged: it is decided by a weighted vote. Each counted proof votes for `true` or `false` with the weight $w_i = V_iO_iR_i(100-I_i)$ where $I_i = \dfrac{Ih_i+Ib_i}{2}$ is the average of the high uncertainty and the low uncertainty, as for a [numeric value](#numeric-value-and-function). The exclusion condition is also the same: a proof whose high or low uncertainty exceeds 90 is ignored.
 
 $$
 B=\sum_{i:\,X_i=\text{true}} w_i-\sum_{i:\,X_i=\text{false}} w_i

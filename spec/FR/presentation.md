@@ -15,7 +15,7 @@ La plupart des simulations classiques sont relatif a un domaine et sont figées 
 
 **L'objectif ultime** est de maximiser la **satisfaction globale de l'humanité sur le long terme**. 
 
-[Voir le fonctionnement](./fonctionning.md)
+[Voir le fonctionnement](./fonctionnement.md)
 
 ---
 
