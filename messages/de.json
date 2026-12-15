@@ -171,6 +171,8 @@
 	"value_add_remove": "Hinzufügen eines Werts abbrechen",
 	"relation_add": "Verknüpfung hinzufügen",
 	"proof_add": "Beweis hinzufügen",
+	"proof_system_hide": "Beweissystem ausblenden",
+	"proof_system_show": "Beweissystem anzeigen",
 	"proof_add_chip": "Beweis hinzufügen",
 	"proof_add_remove": "Hinzufügen eines Beweises abbrechen",
 	"relation_add_chip": "Verknüpfung hinzufügen",

@@ -171,6 +171,8 @@
 	"value_add_remove": "Cancel adding a value",
 	"relation_add": "Add a link",
 	"proof_add": "Add a proof",
+	"proof_system_hide": "Hide the proof system",
+	"proof_system_show": "Show the proof system",
 	"proof_add_chip": "Add a proof",
 	"proof_add_remove": "Cancel adding a proof",
 	"relation_add_chip": "Add a link",

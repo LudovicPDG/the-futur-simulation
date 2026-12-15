@@ -54,6 +54,9 @@
 		format,
 		label
 	}: { info: ValueInfluence; format: (value: unknown) => string; label?: string } = $props();
+
+	/** The proof system can be hidden to keep only the scores. */
+	let showProofs = $state(false);
 </script>
 
 <!-- A score as a card with a gauge from 0 to 100, like the scores of a desired value in the proofs. -->
@@ -114,6 +117,17 @@
 		</section>
 	{/if}
 
+	<button
+		type="button"
+		class="proofs-toggle"
+		aria-expanded={showProofs}
+		onclick={() => (showProofs = !showProofs)}
+	>
+		<span class="chevron" aria-hidden="true">▸</span>
+		<span class="label">{showProofs ? m.proof_system_hide() : m.proof_system_show()}</span>
+		<span class="count">{info.proofs.length}</span>
+	</button>
+	{#if showProofs}
 	<h6>{m.simulation_influence_proofs()}</h6>
 	{#if info.proofs.length > 0}
 		<ProofList
@@ -128,6 +142,7 @@
 		<p class="influence-empty">—</p>
 	{/if}
 	<button type="button" class="influence-add" onclick={info.addProof}>+ {m.proof_add()}</button>
+	{/if}
 </details>
 
 <style>
@@ -340,6 +355,66 @@
 		font-size: 12px;
 		opacity: 0.8;
 		cursor: pointer;
+	}
+
+	.proofs-toggle {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		width: 100%;
+		margin: 8px 0 4px;
+		padding: 6px 10px;
+		color: #cbd5e1;
+		background: rgb(148 163 184 / 8%);
+		border: 1px solid rgb(148 163 184 / 22%);
+		border-radius: 8px;
+		font-size: 11px;
+		font-weight: 600;
+		text-align: left;
+		cursor: pointer;
+		transition: background 0.15s, border-color 0.15s;
+	}
+
+	.proofs-toggle:hover {
+		background: rgb(125 211 252 / 12%);
+		border-color: rgb(125 211 252 / 45%);
+	}
+
+	.proofs-toggle:focus-visible {
+		outline: 2px solid #7dd3fc;
+		outline-offset: 2px;
+	}
+
+	.proofs-toggle .chevron {
+		color: #7dd3fc;
+		transition: transform 0.15s;
+	}
+
+	.proofs-toggle[aria-expanded='true'] .chevron {
+		transform: rotate(90deg);
+	}
+
+	.proofs-toggle .label {
+		flex: 1;
+	}
+
+	.proofs-toggle .count {
+		min-width: 18px;
+		padding: 0 6px;
+		color: #7dd3fc;
+		background: rgb(125 211 252 / 15%);
+		border-radius: 999px;
+		font-variant-numeric: tabular-nums;
+		text-align: center;
+	}
+
+	:global(body.light) .proofs-toggle {
+		color: #334155;
+	}
+
+	:global(body.light) .proofs-toggle .chevron,
+	:global(body.light) .proofs-toggle .count {
+		color: #087e8b;
 	}
 
 	.influence-add:hover {

@@ -171,6 +171,8 @@
 	"value_add_remove": "Cancelar la adición de un valor",
 	"relation_add": "Añadir un enlace",
 	"proof_add": "Añadir una prueba",
+	"proof_system_hide": "Ocultar el sistema de pruebas",
+	"proof_system_show": "Mostrar el sistema de pruebas",
 	"proof_add_chip": "Añadir una prueba",
 	"proof_add_remove": "Cancelar la adición de una prueba",
 	"relation_add_chip": "Añadir un enlace",
