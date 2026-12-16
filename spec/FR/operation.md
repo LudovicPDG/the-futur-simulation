@@ -101,7 +101,7 @@ $$
 
 ### Action des influences
 
-Quand une valeur prend dans sa fonction des influences liées à la simulation, [comme dit plus haut](./fonctionnement.md#déclaration-des-influences), si la valeur de ces influences change, la valeur change.
+Quand une valeur prend dans sa fonction des valeurs liées, [comme dit plus haut](./fonctionnement.md#déclaration-des-influences), si la valeur de ces influences change, la valeur change.
 
 Par exemple, si le prix d'un kilo de confiture d'abricot suit cette fonction :
 

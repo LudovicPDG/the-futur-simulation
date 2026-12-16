@@ -101,7 +101,7 @@ $$
 
 ### How influences act
 
-When a value takes influences linked to the simulation in its function, [as said above](./functioning.md#declaring-influences), if the value of these influences changes, the value changes.
+When a value takes linked values in its function, [as said above](./functioning.md#declaring-influences), if the value of these linked values changes, the value changes.
 
 For example, if the price of a kilo of apricot jam follows this function:
 

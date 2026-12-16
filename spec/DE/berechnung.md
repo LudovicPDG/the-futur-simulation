@@ -101,7 +101,7 @@ $$
 
 ### Wirkung der Einflüsse
 
-Wenn ein Wert in seiner Funktion Einflüsse aus der Simulation verwendet, [wie oben beschrieben](./funktionsweise.md#deklaration-der-einflüsse), und sich der Wert dieser Einflüsse ändert, ändert sich auch der Wert.
+Wenn ein Wert in seiner Funktion verknüpfte Werte verwendet, [wie oben beschrieben](./funktionsweise.md#deklaration-der-einflüsse), und sich der Wert dieser verknüpften Werte ändert, ändert sich auch der Wert.
 
 Wenn zum Beispiel der Preis eines Kilos Aprikosenmarmelade dieser Funktion folgt:
 

@@ -195,11 +195,13 @@ Werte, die neben der Zeit von Einflüssen abhängen, haben oft einen niedrigeren
 
 Jeder Beweis kann die Elemente deklarieren, die seinen Wert beeinflussen. Er kann drei Arten von Elementen verwenden:
 
-- **Mit der Simulation verbundene Einflüsse**: Werte, die zum Fakt des Werts oder zu anderen Elementen der Simulation gehören. Wenn sie sich ändern, ändert sich auch der Wert.
+- **Verknüpfte Werte**: Werte, die zum Fakt des Werts oder zu anderen Elementen der Simulation gehören. Wenn sie sich ändern, ändert sich auch der Wert.
 
 - **Unabhängige Variablen**: innerhalb des Werts deklarierte Variablen, die keinem vorhandenen Wert der Simulation entsprechen. Eine unabhängige Variable dient dazu, die Einflussfunktionen lesbarer zu machen. Sie besitzt einen eigenen Wert, der nur $t$ als Parameter hat, sowie einen eigenen Wahrheitsgrad und eine eigene Unsicherheit (hoch und niedrig), die ebenfalls nur mit $t$ definiert sind. Wie bei anderen Werten legt der Nutzer den Wert und die Unsicherheit fest, und der Dschinn vergibt Wahrheitsgrad, Originalität und Relevanz. Sie besitzt kein eigenes Beweissystem: Sie ist direkt in den Wert eingebettet. Sie kann über das Beweissystem des Werts geändert werden.
 
 - **Unbekannte**: Variablen, deren Natur oder Ursprung man nicht kennt, von denen man aber weiß, dass sie das Endergebnis beeinflussen. Sie funktionieren wie unabhängige Variablen. Mit Unbekannten lassen sich nicht identifizierte Faktoren oder Phänomene berücksichtigen, die das Modell noch nicht erklären kann.
+
+In den Wertparametern zeigt eine Schaltfläche **Einfluss** die Liste der Einflüsse des Werts, nach diesen drei Arten sortiert, und danach den **Ausdruck**, der sie verbindet.
 
 > [!IMPORTANT]
 > Wenn ein Wert Einflüsse verwendet, darf er keinen konstanten Term haben. Will er dennoch einen oder mehrere konstante Terme, muss er eine Unbekannte oder eine unabhängige Variable verwenden.

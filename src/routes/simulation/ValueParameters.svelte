@@ -13,6 +13,12 @@
 		impact: number;
 	}
 
+	/** An independent variable or an unknown declared inside the value. */
+	export interface InfluenceVariable {
+		name: string;
+		value: string;
+	}
+
 	export interface ValueInfluence {
 		/** Veracity now and its uncertainty, already formatted. */
 		veracity: string | null;
@@ -33,6 +39,11 @@
 		allProofs: (ProofData & { id: string })[];
 		proofs: (ProofData & { id: string })[];
 		relations: { relation: RelationData; entries: RelationInfluenceEntry[] }[];
+		/** The independent variables and the unknowns of the value. */
+		variables?: InfluenceVariable[];
+		unknowns?: InfluenceVariable[];
+		/** The expression that combines the influences. */
+		expression?: string;
 		/** The date of the time machine, as a decimal year. */
 		year: number;
 		/** Veracity, uncertainty, impact and originality as functions of t (expressions). */
@@ -59,6 +70,13 @@
 	let showProofs = $state(false);
 	/** The links that influence the value can be shown on demand. */
 	let showInfluence = $state(false);
+	/** The values of the simulation that influence this one, through its links. */
+	const linked = $derived(
+		info.relations.flatMap(({ relation, entries }) => entries.map((entry) => ({ relation, entry })))
+	);
+	const influenceCount = $derived(
+		linked.length + (info.variables?.length ?? 0) + (info.unknowns?.length ?? 0)
+	);
 </script>
 
 <!-- A score as a card with a gauge from 0 to 100, like the scores of a desired value in the proofs. -->
@@ -79,6 +97,22 @@
 	</div>
 {/snippet}
 
+{#snippet variableList(title: string, items: InfluenceVariable[] | undefined)}
+	<h5>{title}</h5>
+	{#if items && items.length > 0}
+		<ul class="influence-list">
+			{#each items as item}
+				<li class="relation-entry">
+					<span>{item.name}</span>
+					<strong>{item.value}</strong>
+				</li>
+			{/each}
+		</ul>
+	{:else}
+		<p class="influence-empty">—</p>
+	{/if}
+{/snippet}
+
 <details class="value-parameters">
 	<summary>
 		<span>{label ?? m.simulation_value_parameters()}</span>
@@ -97,27 +131,31 @@
 	>
 		<span class="chevron" aria-hidden="true">▸</span>
 		<span class="label">{m.simulation_influence()}</span>
-		<span class="count">{info.relations.length}</span>
+		<span class="count">{influenceCount}</span>
 	</button>
 	{#if showInfluence}
-		<h6>{m.simulation_influence_relations()}</h6>
-		{#if info.relations.length > 0}
+		<h6>{m.simulation_influence()}</h6>
+		<h5>{m.simulation_influence_linked()}</h5>
+		{#if linked.length > 0}
 			<ul class="influence-list">
-				{#each info.relations as { relation, entries }}
-					<li>
-						<strong>{format(relation.name)}</strong>
-						<p>{format(relation.description)}</p>
-						{#each entries as entry}
-							<div class="relation-entry">
-								<span>{entry.from} → {entry.to}</span>
-								<span class="relation-impact">
-									{m.simulation_field_impact()}: <strong>{format(entry.impact)}</strong>
-								</span>
-							</div>
-						{/each}
+				{#each linked as { relation, entry }}
+					<li class="relation-entry">
+						<span>{entry.from} → {entry.to}</span>
+						<span class="relation-impact">
+							{m.simulation_field_impact()}: <strong>{format(entry.impact)}</strong>
+						</span>
+						<span class="relation-name" title={format(relation.description)}>{format(relation.name)}</span>
 					</li>
 				{/each}
 			</ul>
+		{:else}
+			<p class="influence-empty">—</p>
+		{/if}
+		{@render variableList(m.simulation_influence_variables(), info.variables)}
+		{@render variableList(m.simulation_influence_unknowns(), info.unknowns)}
+		<h6>{m.simulation_influence_expression()}</h6>
+		{#if info.expression}
+			<code class="influence-expression">{info.expression}</code>
 		{:else}
 			<p class="influence-empty">—</p>
 		{/if}
@@ -383,22 +421,6 @@
 		list-style: none;
 	}
 
-	.influence-list > li {
-		padding: 6px 0;
-		border-bottom: 1px solid rgb(148 163 184 / 14%);
-		overflow-wrap: anywhere;
-	}
-
-	.influence-list > li:last-child {
-		border-bottom: 0;
-	}
-
-	.influence-list p {
-		margin: 2px 0 6px;
-		color: #cbd5e1;
-		white-space: pre-wrap;
-	}
-
 	.relation-entry {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) auto;
@@ -410,14 +432,25 @@
 		background: rgb(167 139 250 / 8%);
 	}
 
+	.relation-name {
+		grid-column: 1 / -1;
+		font-size: 11px;
+		opacity: 0.7;
+	}
+
+	.influence-expression {
+		display: block;
+		padding: 6px 8px;
+		margin-bottom: 6px;
+		border: 1px solid rgb(148 163 184 / 22%);
+		border-radius: 6px;
+		overflow-wrap: anywhere;
+	}
+
 	.relation-impact {
 		color: #94a3b8;
 		font-size: 11px;
 		white-space: nowrap;
-	}
-
-	:global(body.light) .influence-list p {
-		color: #475569;
 	}
 
 	:global(body.light) .relation-impact {

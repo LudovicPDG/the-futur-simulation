@@ -195,11 +195,13 @@ Los valores que dependen de influencias además del tiempo suelen tener una vera
 
 Cada prueba puede declarar los elementos que influyen en su valor. Puede utilizar tres tipos de elementos:
 
-- **Influencias vinculadas a la simulación**: valores pertenecientes al hecho del valor o a otros elementos de la simulación. Cuando cambian, el valor cambia también.
+- **Valores vinculados**: valores pertenecientes al hecho del valor o a otros elementos de la simulación. Cuando cambian, el valor cambia también.
 
 - **Variables independientes**: variables declaradas dentro del valor, que no corresponden a ningún valor existente de la simulación. Una variable independiente sirve para que las funciones de influencia sean más legibles. Posee su propio valor, que solo toma $t$ como parámetro, así como su propia veracidad y su propia incertidumbre (alta y baja), definidas igualmente solo con $t$. Como con los demás valores, el usuario fija el valor y la incertidumbre, y el Genio asigna la veracidad, la originalidad y la pertinencia. No posee su propio sistema de pruebas: está incorporada directamente en el valor. Se puede modificar mediante el sistema de pruebas del valor.
 
 - **Incógnitas**: variables cuya naturaleza u origen se desconoce, pero de las que se sabe que influyen en el resultado final. Funcionan como las variables independientes. Las incógnitas permiten tener en cuenta factores no identificados o fenómenos que el modelo todavía no sabe explicar.
+
+En los parámetros de valor, un botón **Influencia** muestra la lista de las influencias del valor, ordenadas según estos tres tipos, y después la **expresión** que las relaciona.
 
 > [!IMPORTANT]
 > Si un valor toma influencias, no puede tener un término constante. Si aun así quiere uno o varios términos constantes, debe utilizar una incógnita o una variable independiente.

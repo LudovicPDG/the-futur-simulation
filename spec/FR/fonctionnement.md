@@ -193,11 +193,13 @@ Les valeurs qui dépendent d'influences en plus du temps ont souvent une véraci
 
 Chaque preuve peut déclarer les éléments qui influencent sa valeur. Elle peut utiliser trois types d'éléments :
 
-- **Influences liées à la simulation** : des valeurs appartenant au fait de la valeur ou à d'autres éléments de la simulation. Quand elles changent, la valeur change aussi.
+- **Valeurs liées** : des valeurs appartenant au fait de la valeur ou à d'autres éléments de la simulation. Quand elles changent, la valeur change aussi.
 
 - **Variables indépendantes** : des variables déclarées à l'intérieur de la valeur, qui ne correspondent à aucune valeur existante de la simulation. Une variable indépendante sert à rendre les fonctions d'influence plus lisibles. Elle possède sa propre valeur, qui ne prend que $t$ en paramètre, ainsi que sa propre véracité et sa propre incertitude (haute et basse), elles aussi définies uniquement avec $t$. Comme pour les autres valeurs, l'utilisateur fixe la valeur et l'incertitude, et le Génie attribue la véracité, l'originalité et la pertinence. Elle ne possède pas son propre système de preuves : elle est directement incorporée dans la valeur. On peut la modifier grâce au système de preuves de la valeur.
 
 - **Inconnues** : des variables dont on ne connaît pas la nature ou l'origine, mais dont on sait qu'elles influencent le résultat final. Elles fonctionnent comme des variables indépendantes. Les inconnues permettent de prendre en compte des facteurs non identifiés ou des phénomènes que le modèle ne sait pas encore expliquer.
+
+Dans les paramètres de valeur, un bouton **Influence** affiche la liste des influences de la valeur, classées selon ces trois types, puis l'**expression** qui les relie entre elles.
 
 > [!IMPORTANT]
 > Si une valeur prend des influences, elle ne peut pas avoir de terme constant. Si elle veut tout de même un ou plusieurs termes constants, elle doit utiliser une inconnue ou une variable indépendante.

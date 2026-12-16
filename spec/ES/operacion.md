@@ -14,7 +14,7 @@ Antes del primer punto y después del último, la curva se prolonga mediante **f
 
 ### Punto de interpolación con valor funcional
 
-Cuando un valor depende además de otros valores $x = (x_1, \dots, x_n)$ (sus influencias, véase [Influencia](#influencia)), un punto de interpolación ya no es un número $y_k$ sino una **función** $g_k(x)$ que describe, en el instante $t_k$, cómo depende el valor de esas influencias. Por ejemplo, en $t_k = 2030$: $g_k(a, s) = a + s$ (el precio de la mermelada es la suma del precio del albaricoque y del azúcar), y en $t_{k+1} = 2040$: $g_{k+1}(a, s) = a + 1{,}5\,s$.
+Cuando un valor depende además de otros valores $x = (x_1, \dots, x_n)$ (sus influencias, véase [Influencia](#influencia)), un punto de interpolación ya no es un número $y_k$ sino una **función** $g_k(x)$ que describe, en el instante $t_k$, cómo depende el valor de esos valores vinculados. Por ejemplo, en $t_k = 2030$: $g_k(a, s) = a + s$ (el precio de la mermelada es la suma del precio del albaricoque y del azúcar), y en $t_{k+1} = 2040$: $g_{k+1}(a, s) = a + 1{,}5\,s$.
 
 La curva se traza como con puntos simples, con una función de interpolación de tipo PCHIP, pero **con las influencias fijadas**: en un instante $t$ dado, con los valores actuales $x$ de las influencias, se obtienen los puntos $(t_k,\; g_k(x))$ y se evalúa sobre ellos el PCHIP descrito más arriba.
 
@@ -101,7 +101,7 @@ $$
 
 ### Acción de las influencias
 
-Cuando un valor toma en su función influencias vinculadas a la simulación, [como se ha dicho antes](./funcionamiento.md#declaración-de-las-influencias), si cambia el valor de esas influencias, cambia el valor.
+Cuando un valor toma en su función valores vinculados, [como se ha dicho antes](./funcionamiento.md#declaración-de-las-influencias), si cambia el valor de esos valores vinculados, cambia el valor.
 
 Por ejemplo, si el precio de un kilo de mermelada de albaricoque sigue esta función:
 
