@@ -4,6 +4,8 @@
 	import * as m from '$lib/paraglide/messages';
 	import ProofList from './ProofList.svelte';
 	import ScoreFunction from './ScoreFunction.svelte';
+	import InfluenceSection from './InfluenceSection.svelte';
+	import type { ProofInfluences } from '$lib/simulation/Influence';
 	import { RELATION_IMPACT_THRESHOLD, SCORE_THRESHOLD } from '$lib/simulation/CountThreshold';
 
 	/** A change made by a relation on the value: the property it comes from, its impact. */
@@ -11,12 +13,6 @@
 		from: string;
 		to: string;
 		impact: number;
-	}
-
-	/** An independent variable or an unknown declared inside the value. */
-	export interface InfluenceVariable {
-		name: string;
-		value: string;
 	}
 
 	export interface ValueInfluence {
@@ -39,11 +35,8 @@
 		allProofs: (ProofData & { id: string })[];
 		proofs: (ProofData & { id: string })[];
 		relations: { relation: RelationData; entries: RelationInfluenceEntry[] }[];
-		/** The independent variables and the unknowns of the value. */
-		variables?: InfluenceVariable[];
-		unknowns?: InfluenceVariable[];
-		/** The expression that combines the influences. */
-		expression?: string;
+		/** The influences and their expression, as declared by the newest proof of the value that has some. */
+		influences?: ProofInfluences;
 		/** The date of the time machine, as a decimal year. */
 		year: number;
 		/** Veracity, uncertainty, impact and originality as functions of t (expressions). */
@@ -55,28 +48,25 @@
 		belowThreshold?: string[];
 		/** True when the impact is the ratio of a relation (threshold 0.1) and not a score from 0 to 100. */
 		relationImpact?: boolean;
-		/** Ask the genie for a new proof / a new relation of this value. */
+		/** Ask the genie for a new proof of this value. */
 		addProof?: () => void;
-		addRelation?: () => void;
 	}
 
 	let {
 		info,
 		format,
-		label
-	}: { info: ValueInfluence; format: (value: unknown) => string; label?: string } = $props();
+		label,
+		hideInfluences = false
+	}: {
+		info: ValueInfluence;
+		format: (value: unknown) => string;
+		label?: string;
+		/** True for an evolution: its influences are shown above its function. */
+		hideInfluences?: boolean;
+	} = $props();
 
 	/** The proof system can be hidden to keep only the scores. */
 	let showProofs = $state(false);
-	/** The links that influence the value can be shown on demand. */
-	let showInfluence = $state(false);
-	/** The values of the simulation that influence this one, through its links. */
-	const linked = $derived(
-		info.relations.flatMap(({ relation, entries }) => entries.map((entry) => ({ relation, entry })))
-	);
-	const influenceCount = $derived(
-		linked.length + (info.variables?.length ?? 0) + (info.unknowns?.length ?? 0)
-	);
 </script>
 
 <!-- A score as a card with a gauge from 0 to 100, like the scores of a desired value in the proofs. -->
@@ -97,22 +87,6 @@
 	</div>
 {/snippet}
 
-{#snippet variableList(title: string, items: InfluenceVariable[] | undefined)}
-	<h5>{title}</h5>
-	{#if items && items.length > 0}
-		<ul class="influence-list">
-			{#each items as item}
-				<li class="relation-entry">
-					<span>{item.name}</span>
-					<strong>{item.value}</strong>
-				</li>
-			{/each}
-		</ul>
-	{:else}
-		<p class="influence-empty">—</p>
-	{/if}
-{/snippet}
-
 <details class="value-parameters">
 	<summary>
 		<span>{label ?? m.simulation_value_parameters()}</span>
@@ -123,45 +97,13 @@
 			<span class="summary-score">{m.simulation_veracity_label()} {info.veracity}</span>
 		{/if}
 	</summary>
-	<button
-		type="button"
-		class="proofs-toggle influence-toggle"
-		aria-expanded={showInfluence}
-		onclick={() => (showInfluence = !showInfluence)}
-	>
-		<span class="chevron" aria-hidden="true">▸</span>
-		<span class="label">{m.simulation_influence()}</span>
-		<span class="count">{influenceCount}</span>
-	</button>
-	{#if showInfluence}
-		<h6>{m.simulation_influence()}</h6>
-		<h5>{m.simulation_influence_linked()}</h5>
-		{#if linked.length > 0}
-			<ul class="influence-list">
-				{#each linked as { relation, entry }}
-					<li class="relation-entry">
-						<span>{entry.from} → {entry.to}</span>
-						<span class="relation-impact">
-							{m.simulation_field_impact()}: <strong>{format(entry.impact)}</strong>
-						</span>
-						<span class="relation-name" title={format(relation.description)}>{format(relation.name)}</span>
-					</li>
-				{/each}
-			</ul>
-		{:else}
-			<p class="influence-empty">—</p>
-		{/if}
-		{@render variableList(m.simulation_influence_variables(), info.variables)}
-		{@render variableList(m.simulation_influence_unknowns(), info.unknowns)}
-		<h6>{m.simulation_influence_expression()}</h6>
-		{#if info.expression}
-			<code class="influence-expression">{info.expression}</code>
-		{:else}
-			<p class="influence-empty">—</p>
-		{/if}
-		{#if info.addRelation}
-			<button type="button" class="influence-add" onclick={info.addRelation}>+ {m.relation_add()}</button>
-		{/if}
+	{#if !hideInfluences}
+		<InfluenceSection
+			relations={info.relations}
+			influences={info.influences}
+			year={info.year}
+			{format}
+		/>
 	{/if}
 	<dl class="value-scores">
 		{@render score('veracity', m.simulation_veracity_label(), info.veracity, info.functions?.veracity)}
@@ -413,48 +355,6 @@
 		font-size: 10px;
 		text-transform: uppercase;
 		letter-spacing: 0.06em;
-	}
-
-	.influence-list {
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.relation-entry {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto;
-		gap: 3px 8px;
-		margin-bottom: 6px;
-		padding: 6px 8px;
-		border-left: 3px solid #a78bfa;
-		border-radius: 4px;
-		background: rgb(167 139 250 / 8%);
-	}
-
-	.relation-name {
-		grid-column: 1 / -1;
-		font-size: 11px;
-		opacity: 0.7;
-	}
-
-	.influence-expression {
-		display: block;
-		padding: 6px 8px;
-		margin-bottom: 6px;
-		border: 1px solid rgb(148 163 184 / 22%);
-		border-radius: 6px;
-		overflow-wrap: anywhere;
-	}
-
-	.relation-impact {
-		color: #94a3b8;
-		font-size: 11px;
-		white-space: nowrap;
-	}
-
-	:global(body.light) .relation-impact {
-		color: #64748b;
 	}
 
 	.influence-empty {

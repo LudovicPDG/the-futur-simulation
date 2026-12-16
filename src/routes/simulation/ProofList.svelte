@@ -15,8 +15,15 @@
 	import DatedValue from './DatedValue.svelte';
 	import ScoreFunction from './ScoreFunction.svelte';
 	import ProofList from './ProofList.svelte';
+	import InfluenceSection from './InfluenceSection.svelte';
+	import type { ProofInfluences } from '$lib/simulation/Influence';
 
 	const PAGE_SIZE = 5;
+
+	/** The influences a proof declares for its value. */
+	function influencesOf(proof: ProofData): ProofInfluences | undefined {
+		return (proof.desired_value as { influences?: ProofInfluences } | null)?.influences;
+	}
 
 	type StoredProof = ProofData & { id: string };
 
@@ -279,6 +286,12 @@
 			{#if desired.texts.length > 0 || desired.sources || desired.scores.length > 0}
 				<section class="desired-value">
 					<span class="desired-label">{m.proof_desired_value()}</span>
+					{#if !desired.texts.some((field) => field.key === 'value' && field.evolution)}
+						<!-- Without a function to sit above, the influences stay at the top of the desired value. -->
+						<div>
+							<InfluenceSection influences={influencesOf(proof)} {year} {format} />
+						</div>
+					{/if}
 					{#each desired.texts as field (field.key)}
 						<div
 							class="desired-field {field.accent ?? ''}"
@@ -300,7 +313,14 @@
 									bounds={[0, 100]}
 									edited={field.parts}
 									ranges={field.ranges}
-								/>
+									functionalPoints={field.key === 'value' ? influencesOf(proof)?.points : undefined}
+								>
+									{#snippet beforeFunction()}
+										{#if field.key === 'value'}
+											<InfluenceSection influences={influencesOf(proof)} {year} {format} />
+										{/if}
+									{/snippet}
+								</DatedValue>
 							{:else if field.evolution}
 								<DatedValue
 									evolution={field.evolution.evolution}
@@ -310,7 +330,14 @@
 										{accent}
 										edited={field.parts}
 										ranges={field.ranges}
-									/>
+										functionalPoints={field.key === 'value' ? influencesOf(proof)?.points : undefined}
+									>
+										{#snippet beforeFunction()}
+											{#if field.key === 'value'}
+												<InfluenceSection influences={influencesOf(proof)} {year} {format} />
+											{/if}
+										{/snippet}
+									</DatedValue>
 								{:else}
 								<span class="field-text">{field.text}</span>
 							{/if}

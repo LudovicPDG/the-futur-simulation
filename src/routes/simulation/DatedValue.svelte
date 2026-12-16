@@ -1,4 +1,5 @@
 <script lang="ts">
+	import type { Snippet } from 'svelte';
 	import {
 		buildEvolutionFunction,
 		buildEvolutionUncertainty,
@@ -18,8 +19,14 @@
 		bounds,
 		accent,
 		edited,
-		ranges
+		ranges,
+		functionalPoints,
+		beforeFunction
 	}: {
+		/** Shown above the function: the influences of the value */
+		beforeFunction?: Snippet;
+		/** The functions of the influences that are the interpolation points of the value */
+		functionalPoints?: { date: number; expression: string }[];
 		evolution?: unknown;
 		unit?: string;
 		/** The date of the time machine, as a decimal year */
@@ -95,6 +102,8 @@
 				{accent}
 				{edited}
 				{ranges}
+				{functionalPoints}
+				{beforeFunction}
 			/>
 		</div>
 	{/if}

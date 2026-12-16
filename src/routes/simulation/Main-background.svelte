@@ -10,10 +10,12 @@
 	import DatedValue from './DatedValue.svelte';
 	import ScoreFunction from './ScoreFunction.svelte';
 	import { simulationYear } from '$lib/stores/simulationYear';
+	import InfluenceSection from './InfluenceSection.svelte';
 	import ValueParameters, {
 		type RelationInfluenceEntry,
 		type ValueInfluence
 	} from './ValueParameters.svelte';
+	import type { ProofInfluences } from '$lib/simulation/Influence';
 	import {
 		parseEvolutionFunction,
 		parseEvolutionValue,
@@ -279,20 +281,6 @@
 		addProofTarget.set({
 			id: activeElement.id as string,
 			kind: activeRelation ? 'relation' : 'fact',
-			valueName,
-			name: `${formatValue(valueName)} — ${formatValue(activeElement.name)}`
-		});
-	}
-
-	// "Add a relation" on a value of the active element: the next prompt asks the genie for a relation about it.
-	// A relation has no relation of its own: the new one is about the first element it connects.
-	function startAddRelation(valueName: unknown) {
-		if (!activeElement) return;
-		debateTarget.set(null);
-		addValueTarget.set(null);
-		addProofTarget.set(null);
-		addRelationTarget.set({
-			elementId: (activeRelation ? activeRelation.Element1ID : activeElement.id) as string,
 			valueName,
 			name: `${formatValue(valueName)} — ${formatValue(activeElement.name)}`
 		});
@@ -703,6 +691,14 @@
 	// Value parameters of a value of the active element: its veracity and uncertainty (from its latest proof),
 	// its originality (only for the values of an array, such as the other data) and the proofs and relations
 	// that influence it.
+	/**
+	 * The functions of the influences that are the interpolation points of a value. The value combines its proofs: its
+	 * points are the functions of its proof only when it has a single one.
+	 */
+	function functionalPointsOf(info: ValueInfluence | null) {
+		return info && info.proofs.length === 1 ? info.influences?.points : undefined;
+	}
+
 	function valueInfluence(
 		name: unknown,
 		inArray: boolean,
@@ -861,11 +857,13 @@
 			allProofs,
 			proofs,
 			relations,
+			influences: proofs
+				.map((proof) => (proof.desired_value as { influences?: ProofInfluences }).influences)
+				.find(Boolean),
 			year,
 			existence: activeExistence?.evolution,
 			accent: typeof name === 'string' ? ACCENTS[name] : undefined,
-			addProof: () => startAddProof(name),
-			addRelation: activeRelation ? undefined : () => startAddRelation(name)
+			addProof: () => startAddProof(name)
 		};
 	}
 	$effect(() => {
@@ -951,7 +949,12 @@
 									{year}
 									accent={ACCENTS[key]}
 									existence={activeExistence?.evolution}
-								/>
+									functionalPoints={functionalPointsOf(influence)}
+								>
+									{#snippet beforeFunction()}
+										{@render influencesOf(influence)}
+									{/snippet}
+								</DatedValue>
 							</dd>
 						{:else if key === 'rankings' && rankingEntries(value).length > 0}
 							<dd>
@@ -1015,7 +1018,7 @@
 								+ {m.value_add()}
 							</button>
 						{/if}
-						{#if influence && !ENTRY_LISTS.includes(key) && (evolutionOfField(key, value) || !listItems(value))}<ValueParameters info={influence} format={formatValue} />{/if}
+						{#if influence && !ENTRY_LISTS.includes(key) && (evolutionOfField(key, value) || !listItems(value))}<ValueParameters info={influence} format={formatValue} hideInfluences={!!evolutionOfField(key, value)} />{/if}
 					</div>
 				{/each}
 			</dl>
@@ -1122,10 +1125,14 @@
 								unit={activeExistence.unit}
 								{year}
 								bounds={[0, 100]}
-							/>
+							>
+								{#snippet beforeFunction()}
+									{@render influencesOf(valueInfluence('existence', false))}
+								{/snippet}
+							</DatedValue>
 						</div>
 						{@const existenceInfluence = valueInfluence('existence', false)}
-						{#if existenceInfluence}<ValueParameters info={existenceInfluence} format={formatValue} />{/if}
+						{#if existenceInfluence}<ValueParameters info={existenceInfluence} format={formatValue} hideInfluences />{/if}
 					{/if}
 					{#if activeImpact || activePeopleImpacted}
 						<div class="impact-category">
@@ -1140,8 +1147,13 @@
 											unit={part.data.unit}
 											{year}
 											bounds={part.bounds}
-										/>
-										{#if influence}<ValueParameters info={influence} format={formatValue} />{/if}
+											functionalPoints={functionalPointsOf(influence)}
+										>
+											{#snippet beforeFunction()}
+												{@render influencesOf(influence)}
+											{/snippet}
+										</DatedValue>
+										{#if influence}<ValueParameters info={influence} format={formatValue} hideInfluences />{/if}
 									</div>
 								{/if}
 							{/each}
@@ -1162,6 +1174,13 @@
 		</aside>
 	{/if}
 </main>
+
+<!-- The influences of an evolution, above its function. -->
+{#snippet influencesOf(info: ValueInfluence | null)}
+	{#if info}
+		<InfluenceSection relations={info.relations} influences={info.influences} year={info.year} format={formatValue} />
+	{/if}
+{/snippet}
 
 <!-- The "relation" array entry of a value to modify: its value, veracity, uncertainty, originality and its impact. -->
 {#snippet relationSummary(direction: 'symmetric' | 'element1_element2' | 'element2_element1', connexion: RelationConnexionData)}

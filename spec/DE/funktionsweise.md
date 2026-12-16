@@ -197,11 +197,13 @@ Jeder Beweis kann die Elemente deklarieren, die seinen Wert beeinflussen. Er kan
 
 - **Verknüpfte Werte**: Werte, die zum Fakt des Werts oder zu anderen Elementen der Simulation gehören. Wenn sie sich ändern, ändert sich auch der Wert.
 
-- **Unabhängige Variablen**: innerhalb des Werts deklarierte Variablen, die keinem vorhandenen Wert der Simulation entsprechen. Eine unabhängige Variable dient dazu, die Einflussfunktionen lesbarer zu machen. Sie besitzt einen eigenen Wert, der nur $t$ als Parameter hat, sowie einen eigenen Wahrheitsgrad und eine eigene Unsicherheit (hoch und niedrig), die ebenfalls nur mit $t$ definiert sind. Wie bei anderen Werten legt der Nutzer den Wert und die Unsicherheit fest, und der Dschinn vergibt Wahrheitsgrad, Originalität und Relevanz. Sie besitzt kein eigenes Beweissystem: Sie ist direkt in den Wert eingebettet. Sie kann über das Beweissystem des Werts geändert werden.
+- **Unabhängige Variablen**: innerhalb des Werts deklarierte Variablen, die keinem vorhandenen Wert der Simulation entsprechen. Eine unabhängige Variable dient dazu, die Einflussfunktionen lesbarer zu machen. Sie besitzt einen eigenen Wert, der nur $t$ als Parameter hat, sowie einen eigenen Wahrheitsgrad, eine eigene Unsicherheit (hoch und niedrig), eine eigene Relevanz und eine eigene Originalität, die ebenfalls nur mit $t$ definierte Funktionen sind. Wie bei anderen Werten legt der Nutzer den Wert und die Unsicherheit fest, und der Dschinn vergibt Wahrheitsgrad, Originalität und Relevanz. Sie besitzt kein eigenes Beweissystem: Sie ist direkt in den Wert eingebettet. Sie kann über das Beweissystem des Werts geändert werden.
 
 - **Unbekannte**: Variablen, deren Natur oder Ursprung man nicht kennt, von denen man aber weiß, dass sie das Endergebnis beeinflussen. Sie funktionieren wie unabhängige Variablen. Mit Unbekannten lassen sich nicht identifizierte Faktoren oder Phänomene berücksichtigen, die das Modell noch nicht erklären kann.
 
-In den Wertparametern zeigt eine Schaltfläche **Einfluss** die Liste der Einflüsse des Werts, nach diesen drei Arten sortiert, und danach den **Ausdruck**, der sie verbindet.
+Die Funktionen, die die Einflüsse verbinden, bilden keinen eigenen Ausdruck: Sie sind die [Interpolationspunkte mit Funktionswert](./berechnung.md#interpolationspunkt-mit-funktionswert) des Werts. Am Datum jedes Punkts gibt eine Funktion der Einflüsse, zum Beispiel $f_{2030}(a, b, c)$, den Wert an. Sie wird unter diesem Punkt in der Kurve des Werts angezeigt.
+
+Eine Schaltfläche **Einfluss** zeigt die Liste der Einflüsse des Werts, nach diesen drei Arten sortiert. Ist der Wert eine Entwicklung, befindet sich diese Schaltfläche in seiner Funktion, über der Kurve, sowohl beim Wert als auch beim **gewünschten Wert** eines Beweises. Andernfalls befindet sie sich in den Wertparametern. Ein Wert ohne Einflüsse hat diese Schaltfläche nicht.
 
 > [!IMPORTANT]
 > Wenn ein Wert Einflüsse verwendet, darf er keinen konstanten Term haben. Will er dennoch einen oder mehrere konstante Terme, muss er eine Unbekannte oder eine unabhängige Variable verwenden.

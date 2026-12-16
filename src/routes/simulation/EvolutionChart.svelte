@@ -1,5 +1,6 @@
 <script lang="ts">
 	import * as d3 from 'd3';
+	import type { Snippet } from 'svelte';
 	import {
 		buildEvolutionFunction,
 		buildEvolutionUncertainty,
@@ -30,8 +31,14 @@
 		height = 210,
 		accent,
 		threshold,
-		extras
+		extras,
+		functionalPoints,
+		beforeFunction
 	}: {
+		/** Shown above the function: the influences of the value */
+		beforeFunction?: Snippet;
+		/** The functions of the influences that are the interpolation points of the curve, at their dates */
+		functionalPoints?: { date: number; expression: string }[];
 		/** Other curves drawn over this one (each on its own vertical scale, fitted to its min and max) */
 		extras?: { label: string; expression: string; color: string; unit?: string }[];
 		/** Under this value, the function is not counted: its points and its portions are drawn in red */
@@ -434,6 +441,10 @@
 				<li class="spline-point" class:below={threshold !== undefined && item.part === 'function' && point.value < threshold} title={preciseFormatter.format(point.value)}>
 					<span class="spline-date">{formatPointDate(point.t)}</span>
 					<span class="spline-value">{formatter.format(point.value)}</span>
+					{#if item.part === 'function'}
+						{@const fn = functionalPoints?.find((candidate) => Math.abs(candidate.date - point.t) < 1e-3)}
+						{#if fn}<code class="spline-expression">{fn.expression}</code>{/if}
+					{/if}
 				</li>
 			{/each}
 		</ul>
@@ -471,6 +482,7 @@
 		<div class="error-badge">{m.simulation_evolution_invalid()}</div>
 	{:else}
 		<div class="function-list">
+			{@render beforeFunction?.()}
 			<div class="function-card">
 				{#each summary as item (item.part)}
 					<div
@@ -1172,6 +1184,17 @@
 
 	:global(body.light) .spline-value {
 		color: var(--accent-light, #047857);
+	}
+
+	/* The function of the influences that gives the point. */
+	.spline-expression {
+		color: #cbd5e1;
+		font-size: 9px;
+		overflow-wrap: anywhere;
+	}
+
+	:global(body.light) .spline-expression {
+		color: #334155;
 	}
 
 	:global(body.light) .spline-date {

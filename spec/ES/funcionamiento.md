@@ -197,11 +197,13 @@ Cada prueba puede declarar los elementos que influyen en su valor. Puede utiliza
 
 - **Valores vinculados**: valores pertenecientes al hecho del valor o a otros elementos de la simulación. Cuando cambian, el valor cambia también.
 
-- **Variables independientes**: variables declaradas dentro del valor, que no corresponden a ningún valor existente de la simulación. Una variable independiente sirve para que las funciones de influencia sean más legibles. Posee su propio valor, que solo toma $t$ como parámetro, así como su propia veracidad y su propia incertidumbre (alta y baja), definidas igualmente solo con $t$. Como con los demás valores, el usuario fija el valor y la incertidumbre, y el Genio asigna la veracidad, la originalidad y la pertinencia. No posee su propio sistema de pruebas: está incorporada directamente en el valor. Se puede modificar mediante el sistema de pruebas del valor.
+- **Variables independientes**: variables declaradas dentro del valor, que no corresponden a ningún valor existente de la simulación. Una variable independiente sirve para que las funciones de influencia sean más legibles. Posee su propio valor, que solo toma $t$ como parámetro, así como su propia veracidad, su propia incertidumbre (alta y baja), su propia pertinencia y su propia originalidad, que también son funciones definidas solo con $t$. Como con los demás valores, el usuario fija el valor y la incertidumbre, y el Genio asigna la veracidad, la originalidad y la pertinencia. No posee su propio sistema de pruebas: está incorporada directamente en el valor. Se puede modificar mediante el sistema de pruebas del valor.
 
 - **Incógnitas**: variables cuya naturaleza u origen se desconoce, pero de las que se sabe que influyen en el resultado final. Funcionan como las variables independientes. Las incógnitas permiten tener en cuenta factores no identificados o fenómenos que el modelo todavía no sabe explicar.
 
-En los parámetros de valor, un botón **Influencia** muestra la lista de las influencias del valor, ordenadas según estos tres tipos, y después la **expresión** que las relaciona.
+Las funciones que relacionan las influencias no forman una expresión aparte: son los [puntos de interpolación con valor funcional](./operacion.md#punto-de-interpolación-con-valor-funcional) del valor. En la fecha de cada punto, una función de las influencias, por ejemplo $f_{2030}(a, b, c)$, da el valor. Se muestra bajo ese punto, en la curva del valor.
+
+Un botón **Influencia** muestra la lista de las influencias del valor, ordenadas según estos tres tipos. Cuando el valor es una evolución, este botón está en su función, encima de la curva, tanto para el valor como para el **valor deseado** de una prueba. En caso contrario, está en los parámetros de valor. Un valor sin influencias no tiene este botón.
 
 > [!IMPORTANT]
 > Si un valor toma influencias, no puede tener un término constante. Si aun así quiere uno o varios términos constantes, debe utilizar una incógnita o una variable independiente.

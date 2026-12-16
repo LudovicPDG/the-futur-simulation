@@ -34,6 +34,7 @@ import {
 	editSpline,
 	isValidUncertaintyFunction,
 	parseEvolutionFunction,
+	splineDates,
 	parseSpline,
 	scoreAt,
 	toScoreFunction,
@@ -54,6 +55,8 @@ import {
 	type RelationData
 } from '$lib/simulation/Relation';
 import { RelationServer } from './Relation';
+import { INFLUENCES_TASK, InfluencesSchema, toInfluences, type LinkableValue } from './Influence';
+import type { ProofInfluences } from '$lib/simulation/Influence';
 import { convertToPg } from './PgConversion';
 import { db } from '../utils/database';
 
@@ -724,6 +727,15 @@ Create the founding proof of ONE value of this element: the value ${JSON.stringi
 					const valueOriginality = value.scored
 						? await this.valueOriginality(model_name, level_of_reasoning, target, value, element, context.element)
 						: undefined;
+					const influences = value.valueless
+						? undefined
+						: await this.declareInfluences(
+								model_name,
+								level_of_reasoning,
+								{ ...proofSummary(texts), value_name: value.value_name, changes: { value: value.value } },
+								targetId,
+								value.value
+							);
 					const proof: ProofData = {
 						...texts,
 						...own,
@@ -732,6 +744,7 @@ Create the founding proof of ONE value of this element: the value ${JSON.stringi
 						desired_value: {
 							...(value.valueless ? {} : { value: value.value }),
 							uncertainty: own.uncertainty,
+							...(influences ? { influences } : {}),
 							...(valueOriginality !== undefined ? { originality: String(valueOriginality) } : {}),
 							...Object.fromEntries(
 								Object.entries(columns).map(([key, column]) => [key, curveExpression(curves, key, column)])
@@ -859,6 +872,78 @@ Create the founding proof of ONE value of this element: the value ${JSON.stringi
 				contest
 			)
 		};
+	}
+
+	/**
+	 * The influences of the value of a proof and the expression that combines them (see INFLUENCES_TASK), asked to the
+	 * genie for a number or an evolution only. A second try with the error; without a usable answer, no influence.
+	 */
+	private async declareInfluences(
+		model_name: string,
+		level_of_reasoning: string,
+		proof: { value_name: ProofData['value_name'] } & Record<string, unknown>,
+		elementId: string,
+		value: unknown
+	): Promise<ProofInfluences | undefined> {
+		// The functions of the influences are interpolation points: only an evolution has some.
+		if (valueKind(value) !== 'evolution') return undefined;
+		const components = parseEvolutionFunction((value as { evolution: unknown }).evolution) ?? [];
+		const dates = [...new Set(components.flatMap((component) => splineDates(component.function)))].sort((a, b) => a - b);
+		if (dates.length === 0) return undefined;
+		try {
+			const own = valueNames(proof.value_name);
+			const values = await this.linkableValues(
+				(id, name) => id === elementId && valueNames(name).some((candidate) => own.includes(candidate))
+			);
+			const list = [...values].map(([ref, item]) => ({
+				ref,
+				element: item.element_name,
+				value: item.value_name
+			}));
+			const prompt = `The proof and its value:\n${JSON.stringify({ ...proof, element_id: elementId })}\n\nThe dates of the interpolation points of the value: ${JSON.stringify(dates)}\n\nThe existing values of the simulation that can influence it:\n${JSON.stringify(list)}`;
+			let extra = '';
+			for (let attempt = 0; attempt < 2; attempt++) {
+				const answer = await this.generateWithSchema(
+					model_name,
+					level_of_reasoning,
+					prompt + extra,
+					InfluencesSchema,
+					INFLUENCES_TASK
+				);
+				const { influences, error } = toInfluences(answer, values, dates);
+				if (!error) return influences;
+				extra = `\n\nYour previous answer was rejected: ${error}`;
+			}
+		} catch (error) {
+			console.error('Could not declare the influences of the proof:', error);
+		}
+		return undefined;
+	}
+
+	/** Every number and evolution of the facts, by a short reference, except the excluded one. */
+	private async linkableValues(
+		excluded: (elementId: string, name: ProofData['value_name']) => boolean
+	): Promise<Map<string, LinkableValue>> {
+		const facts = await db.query(
+			`SELECT to_jsonb(facts) ${FACT_TYPE_TABLES.map(
+				(table) => `|| COALESCE((SELECT to_jsonb(${table}) FROM ${table} WHERE ${table}.id = facts.id), '{}'::jsonb)`
+			).join(' ')} AS element
+			FROM facts`
+		);
+		const values = new Map<string, LinkableValue>();
+		for (const row of facts.rows) {
+			const element = row.element as Record<string, unknown>;
+			for (const item of elementValues(element)) {
+				const kind = valueKind(item.value);
+				if ((kind !== 'number' && kind !== 'evolution') || excluded(String(element.id), item.value_name)) continue;
+				values.set(`v${values.size + 1}`, {
+					element_id: String(element.id),
+					element_name: element.name as LinkableValue['element_name'],
+					value_name: item.value_name!
+				});
+			}
+		}
+		return values;
 	}
 
 	/** A proof is scored by comparing it with the other proofs (see generateForTarget), never as an element. */
@@ -1201,6 +1286,18 @@ ${
 					desired.originality = String(contested.originality);
 					if (!edited_fields.includes('originality')) edited_fields.push('originality');
 				}
+			}
+			// The influences are the ones of this proof: never the ones it inherits from the current value.
+			delete desired.influences;
+			if (!valueless) {
+				const influences = await this.declareInfluences(
+					model_name,
+					level_of_reasoning,
+					{ ...argument, value_name: generated.value_name, value: desired.value },
+					targetId,
+					desired.value
+				);
+				if (influences) desired.influences = influences;
 			}
 			desired_value = desired as ValueEdit;
 		}

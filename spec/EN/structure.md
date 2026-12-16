@@ -85,6 +85,7 @@ lib/
 | --- | --- |
 | `Action.ts`, `Material_resouce.ts`, `Relation.ts`, `Translation.ts`, `fact.ts` | Basic simulation objects |
 | `Proof.ts`, `ProofResolution.ts` | Proof system |
+| `Influence.ts` | Influences and expression of the proofs |
 | `Existence.ts`, `CountThreshold.ts`, `ProbabilityDistribution.ts` | Existence, thresholds and probabilities |
 | `RelationApplication.ts`, `RelationInfluence.ts` | Application and influence of relations |
 | `TimeAxis.ts` | Time axis |
@@ -100,7 +101,7 @@ server/
 │   └── database.ts           Database access
 └── simulation_object/        Server-side simulation objects
     ├── Action.ts, BaseSimulationObject.ts, Genie.ts, GeniePrompt.ts
-    ├── JsonSchema.ts, Material_resouce.ts, PgConversion.ts
+    ├── Influence.ts, JsonSchema.ts, Material_resouce.ts, PgConversion.ts
     ├── Proof.ts, Relation.ts, Translation.ts, Value.ts, fact.ts
     ├── character/            Character.ts, Interest_group.ts, Organization.ts, Person.ts
     └── event/                event.ts, Evolution.ts, Ranking.ts
@@ -120,7 +121,7 @@ routes/
 └── simulation/               /simulation page
     ├── +page.svelte, +page.server.ts
     ├── DatedValue.svelte, EvolutionChart.svelte, Main-background.svelte
-    ├── ProofList.svelte, ScoreFunction.svelte, TimeMachine.svelte
+    ├── InfluenceSection.svelte, ProofList.svelte, ScoreFunction.svelte, TimeMachine.svelte
     ├── ValueParameters.svelte
     └── backfill-proofs/
         └── +server.ts        Server endpoint (proof recomputation)

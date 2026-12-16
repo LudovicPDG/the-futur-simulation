@@ -804,3 +804,34 @@ export function splineSides(expressions: string[]): { before: string[]; after: s
 	}
 	return { before: [...before], after: [...after] };
 }
+
+/** The value of a function of the time without any bound; NaN where it cannot be computed. */
+export function valueAt(expression: string, t: number): number {
+	try {
+		const value = evaluateCompiled(compile(expression), t);
+		return Number.isFinite(value) ? value : Number.NaN;
+	} catch {
+		return Number.NaN;
+	}
+}
+
+/** True when the expression compiles and can be evaluated with t and these symbols only. */
+export function isComputableExpression(expression: string, symbols: string[]): boolean {
+	try {
+		const scope = Object.fromEntries(symbols.map((symbol, index) => [symbol, index + 2]));
+		return typeof compile(expression).evaluate({ ...scope, t: CHECK_YEARS[0] }) === 'number';
+	} catch {
+		return false;
+	}
+}
+
+/** True when the expression keeps the same non-zero value at every date once all its symbols are 0. */
+export function hasConstantTerm(expression: string, symbols: string[]): boolean {
+	try {
+		const scope = Object.fromEntries(symbols.map((symbol) => [symbol, 0]));
+		const [first, second] = CHECK_YEARS.map((t) => Number(compile(expression).evaluate({ ...scope, t })));
+		return Number.isFinite(first) && first !== 0 && first === second;
+	} catch {
+		return false;
+	}
+}

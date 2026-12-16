@@ -197,11 +197,13 @@ Each proof can declare the elements that influence its value. It can use three t
 
 - **Linked values**: values belonging to the value's fact or to other elements of the simulation. When they change, the value changes too.
 
-- **Independent variables**: variables declared inside the value, which do not correspond to any existing value of the simulation. An independent variable serves to make influence functions more readable. It has its own value, which takes only $t$ as a parameter, as well as its own veracity and its own uncertainty (high and low), also defined with $t$ only. As for other values, the user sets the value and the uncertainty, and the Genie assigns the veracity, originality and relevance. It does not have its own proof system: it is directly embedded in the value. It can be modified through the value's proof system.
+- **Independent variables**: variables declared inside the value, which do not correspond to any existing value of the simulation. An independent variable serves to make influence functions more readable. It has its own value, which takes only $t$ as a parameter, as well as its own veracity, its own uncertainty (high and low), its own relevance and its own originality, which are also functions defined with $t$ only. As for other values, the user sets the value and the uncertainty, and the Genie assigns the veracity, originality and relevance. It does not have its own proof system: it is directly embedded in the value. It can be modified through the value's proof system.
 
 - **Unknowns**: variables whose nature or origin is not known, but which are known to influence the final result. They work like independent variables. Unknowns make it possible to take into account unidentified factors or phenomena that the model cannot yet explain.
 
-In the value parameters, an **Influence** button shows the list of the value's influences, sorted by these three types, then the **expression** that combines them.
+The functions that combine the influences are not a separate expression: they are the [function-valued interpolation points](./operation.md#function-valued-interpolation-point) of the value. At the date of each point, a function of the influences, for example $f_{2030}(a, b, c)$, gives the value. It is shown under that point, in the curve of the value.
+
+An **Influence** button shows the list of the value's influences, sorted by these three types. When the value is an evolution, this button is in its function, above the curve, for the value as well as for the **desired value** of a proof. Otherwise, it is in the value parameters. A value without influences does not have this button.
 
 > [!IMPORTANT]
 > If a value takes influences, it cannot have a constant term. If it nevertheless wants one or more constant terms, it must use an unknown or an independent variable.
