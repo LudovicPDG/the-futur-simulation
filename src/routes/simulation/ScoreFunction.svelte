@@ -17,7 +17,8 @@
 		unit?: string;
 		/** True for a value that is not from 0 to 100 (the impact of a relation): the axis fits the curve. */
 		fit?: boolean;
-		expression: string;
+		/** The function of t, or a function that builds it: only called when the chart is shown. */
+		expression: string | (() => string);
 		/** Under this value the score is not counted: drawn in red. */
 		threshold?: number;
 		/** The period of the score that a proof really changes: only this portion stands out. */
@@ -26,7 +27,14 @@
 
 	let shown = $state(false);
 	// A score is a function of t from 0 to 100 without uncertainty: drawn on its whole axis.
-	const evolution = $derived([{ function: expression, weight: 1, uncertainty_down: '0', uncertainty_up: '0' }]);
+	const evolution = $derived([
+		{
+			function: shown ? (typeof expression === 'function' ? expression() : expression) : '0',
+			weight: 1,
+			uncertainty_down: '0',
+			uncertainty_up: '0'
+		}
+	]);
 </script>
 
 <div class="score-function">

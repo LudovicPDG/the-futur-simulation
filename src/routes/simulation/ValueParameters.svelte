@@ -39,6 +39,8 @@
 		influences?: ProofInfluences;
 		/** The date of the time machine, as a decimal year. */
 		year: number;
+		/** The elements of the simulation at this date, to read the linked values. */
+		elements?: object[];
 		/** Veracity, uncertainty, impact and originality as functions of t (expressions). */
 		functions?: { veracity?: string; uncertainty?: string; impact?: string; people_impacted?: string; relevance?: string; originality?: string; percentage?: string };
 		/** Existence of the element and color of the value: the evolutions of the proofs are drawn like the value. */
@@ -103,6 +105,7 @@
 			relations={info.relations}
 			influences={info.influences}
 			year={info.year}
+			elements={info.elements}
 			{format}
 		/>
 	{/if}
@@ -157,6 +160,7 @@
 				roots={info.proofs}
 				{format}
 				year={info.year}
+				elements={info.elements}
 				existence={info.existence}
 				accent={info.accent}
 			/>

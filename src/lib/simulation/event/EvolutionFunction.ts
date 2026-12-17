@@ -835,3 +835,27 @@ export function hasConstantTerm(expression: string, symbols: string[]): boolean 
 		return false;
 	}
 }
+
+/**
+ * The value at the moment t of a curve whose interpolation points are functions g_k(x) of influences: the points
+ * (t_k, g_k(x)) are computed with the values x of the influences, then drawn with a PCHIP. The curve stays at the nearest
+ * point outside of them. NaN when a function cannot be computed.
+ */
+export function functionalValueAt(
+	points: { date: number; expression: string }[],
+	influences: Record<string, number>,
+	t: number
+): number {
+	try {
+		const sorted = [...points].sort((a, b) => a.date - b.date);
+		if (sorted.length === 0) return Number.NaN;
+		const xs = sorted.map((point) => point.date);
+		const ys = sorted.map((point) => Number(compile(point.expression).evaluate({ ...influences, t: point.date })));
+		if (ys.some((y) => !Number.isFinite(y))) return Number.NaN;
+		if (t <= xs[0]) return ys[0];
+		if (t >= xs[xs.length - 1]) return ys[ys.length - 1];
+		return hermiteAt(xs, ys, pchipSlopes(xs, ys, true, true), t);
+	} catch {
+		return Number.NaN;
+	}
+}

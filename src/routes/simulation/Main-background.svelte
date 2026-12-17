@@ -861,6 +861,7 @@
 				.map((proof) => (proof.desired_value as { influences?: ProofInfluences }).influences)
 				.find(Boolean),
 			year,
+			elements: simulation_data,
 			existence: activeExistence?.evolution,
 			accent: typeof name === 'string' ? ACCENTS[name] : undefined,
 			addProof: () => startAddProof(name)
@@ -1178,7 +1179,7 @@
 <!-- The influences of an evolution, above its function. -->
 {#snippet influencesOf(info: ValueInfluence | null)}
 	{#if info}
-		<InfluenceSection relations={info.relations} influences={info.influences} year={info.year} format={formatValue} />
+		<InfluenceSection relations={info.relations} influences={info.influences} year={info.year} elements={info.elements} format={formatValue} />
 	{/if}
 {/snippet}
 

@@ -203,7 +203,7 @@ Each proof can declare the elements that influence its value. It can use three t
 
 The functions that combine the influences are not a separate expression: they are the [function-valued interpolation points](./operation.md#function-valued-interpolation-point) of the value. At the date of each point, a function of the influences, for example $f_{2030}(a, b, c)$, gives the value. It is shown under that point, in the curve of the value.
 
-An **Influence** button shows the list of the value's influences, sorted by these three types. When the value is an evolution, this button is in its function, above the curve, for the value as well as for the **desired value** of a proof. Otherwise, it is in the value parameters. A value without influences does not have this button.
+An **Influence** button shows the list of the value's influences, sorted by these three types. When the value is an evolution, this button is in its function, above the curve, for the value as well as for the **desired value** of a proof. Otherwise, it is in the value parameters. Each influence shows its [Shapley value and its percentage of influence](./operation.md#how-influences-act-on-value-parameters) at the date of the time machine, with a function that shows how each of the two evolves over time. A value without influences does not have this button.
 
 > [!IMPORTANT]
 > If a value takes influences, it cannot have a constant term. If it nevertheless wants one or more constant terms, it must use an unknown or an independent variable.

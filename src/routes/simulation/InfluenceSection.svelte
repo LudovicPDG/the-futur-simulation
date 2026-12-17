@@ -1,8 +1,16 @@
 <script lang="ts">
 	import * as m from '$lib/paraglide/messages';
 	import type { ValueInfluence } from './ValueParameters.svelte';
-	import { variableAt, type InfluenceVariable, type ProofInfluences } from '$lib/simulation/Influence';
+	import {
+		influenceWeights,
+		linkedValueAt,
+		variableAt,
+		type InfluenceVariable,
+		type ProofInfluences
+	} from '$lib/simulation/Influence';
+	import { getLocale } from '$lib/paraglide/runtime';
 	import { SCORE_THRESHOLD } from '$lib/simulation/CountThreshold';
+	import { splineExpression } from '$lib/simulation/event/EvolutionFunction';
 	import DatedValue from './DatedValue.svelte';
 	import ScoreFunction from './ScoreFunction.svelte';
 
@@ -10,8 +18,11 @@
 		relations = [],
 		influences,
 		year,
-		format
+		format,
+		elements = []
 	}: Partial<Pick<ValueInfluence, 'relations'>> & {
+		/** The elements of the simulation at the date, to read the values of the linked values. */
+		elements?: object[];
 		influences?: ProofInfluences;
 		/** The date of the time machine, as a decimal year. */
 		year: number;
@@ -31,10 +42,80 @@
 			(influences?.unknowns.length ?? 0)
 	);
 
+	/** The Shapley value and the percentage of every influence, at the date of the time machine. */
+	const weights = $derived.by(() => {
+		const values: Record<string, number | undefined> = {};
+		for (const item of influences?.linked ?? []) values[item.symbol] = linkedValueAt(elements, item, year);
+		for (const item of [...(influences?.variables ?? []), ...(influences?.unknowns ?? [])]) {
+			values[item.symbol] = variableAt(item, year).value;
+		}
+		return influenceWeights(influences?.points, values, year);
+	});
+
+	/** The values of the influences at the moment t. */
+	function valuesAt(t: number): Record<string, number | undefined> {
+		const values: Record<string, number | undefined> = {};
+		for (const item of influences?.linked ?? []) values[item.symbol] = linkedValueAt(elements, item, t);
+		for (const item of [...(influences?.variables ?? []), ...(influences?.unknowns ?? [])]) {
+			values[item.symbol] = variableAt(item, t).value;
+		}
+		return values;
+	}
+
+	/** The dates where the weights are calculated for the curves: around the points of the value and the date shown. */
+	const SAMPLES = 24;
+	const dates = $derived.by(() => {
+		const known = [...(influences?.points ?? []).map((point) => point.date), year];
+		const low = Math.min(...known);
+		const high = Math.max(...known);
+		const margin = Math.max((high - low) * 0.1, 5);
+		return Array.from({ length: SAMPLES }, (_, i) => low - margin + ((high - low + 2 * margin) * i) / (SAMPLES - 1));
+	});
+
+	/**
+	 * The function of t of the Shapley value or of the percentage of an influence, as a spline through the weights
+	 * calculated at the dates. Only built when its chart is shown.
+	 */
+	function weightFunction(symbol: string, part: 'shapley' | 'percentage'): string {
+		const points: [number, number][] = [];
+		for (const date of dates) {
+			const own = influenceWeights(influences?.points, valuesAt(date), date)[symbol];
+			const value = own?.[part];
+			// A Shapley value that cannot be calculated at a date leaves a gap: the spline goes through the others.
+			if (value !== undefined && Number.isFinite(value)) points.push([date, value]);
+		}
+		return splineExpression({ points, before: null, after: null });
+	}
+
+	function number(value: number): string {
+		return Number.isFinite(value)
+			? new Intl.NumberFormat(getLocale(), { maximumSignificantDigits: 4 }).format(value)
+			: '—';
+	}
+
 	function percent(score: number): string {
 		return Number.isFinite(score) ? `${Math.round(score)}%` : '—';
 	}
 </script>
+
+<!-- How much an influence weighs on the value: its Shapley value and its share. -->
+{#snippet weight(symbol: string)}
+	{@const own = influences?.points ? weights[symbol] : undefined}
+	{#if own}
+		<dl class="influence-weight">
+			<div>
+				<dt>{m.simulation_influence_shapley()}</dt>
+				<dd>{own.shapley === undefined ? '—' : number(own.shapley)}</dd>
+				<ScoreFunction expression={() => weightFunction(symbol, 'shapley')} fit />
+			</div>
+			<div>
+				<dt>{m.simulation_influence_percentage()}</dt>
+				<dd>{percent(own.percentage)}</dd>
+				<ScoreFunction expression={() => weightFunction(symbol, 'percentage')} />
+			</div>
+		</dl>
+	{/if}
+{/snippet}
 
 <!-- A score of a variable: its value at the date of the time machine, and its function of t. -->
 {#snippet variableScore(label: string, score: number, expression: string)}
@@ -53,6 +134,7 @@
 				{@const now = variableAt(item, year)}
 				<li class="relation-entry variable">
 					<span><code>{item.symbol}</code> {format(item.name)}</span>
+					{@render weight(item.symbol)}
 					<!-- Every part of a variable is a function of t: its value with its uncertainty, then its scores. -->
 					<DatedValue
 						evolution={[
@@ -95,6 +177,7 @@
 						{#each influences?.linked ?? [] as item}
 							<li class="relation-entry">
 								<span><code>{item.symbol}</code> {format(item.element_name)} · {format(item.value_name)}</span>
+								{@render weight(item.symbol)}
 							</li>
 						{/each}
 						{#each linked as { relation, entry }}
@@ -213,6 +296,32 @@
 		display: flex;
 		flex-direction: column;
 		gap: 6px;
+	}
+
+	.influence-weight {
+		grid-column: 1 / -1;
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		margin: 0;
+		font-size: 11px;
+	}
+
+	.influence-weight div {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 4px 6px;
+	}
+
+	.influence-weight dt {
+		opacity: 0.7;
+	}
+
+	.influence-weight dd {
+		margin: 0;
+		font-weight: 700;
+		font-variant-numeric: tabular-nums;
 	}
 
 	.influence-scores {

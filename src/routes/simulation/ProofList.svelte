@@ -34,8 +34,11 @@
 		format,
 		year,
 		existence,
-		accent
+		accent,
+		elements
 	}: {
+		/** The elements of the simulation at the date: the influences read the linked values from them. */
+		elements?: object[];
 		/** Every proof, to find the sub-proofs. */
 		proofs: StoredProof[];
 		/** The top-level proofs of the value (newest first), listed when there is no parent. */
@@ -289,7 +292,7 @@
 					{#if !desired.texts.some((field) => field.key === 'value' && field.evolution)}
 						<!-- Without a function to sit above, the influences stay at the top of the desired value. -->
 						<div>
-							<InfluenceSection influences={influencesOf(proof)} {year} {format} />
+							<InfluenceSection influences={influencesOf(proof)} {year} {format} {elements} />
 						</div>
 					{/if}
 					{#each desired.texts as field (field.key)}
@@ -317,7 +320,7 @@
 								>
 									{#snippet beforeFunction()}
 										{#if field.key === 'value'}
-											<InfluenceSection influences={influencesOf(proof)} {year} {format} />
+											<InfluenceSection influences={influencesOf(proof)} {year} {format} {elements} />
 										{/if}
 									{/snippet}
 								</DatedValue>
@@ -334,7 +337,7 @@
 									>
 										{#snippet beforeFunction()}
 											{#if field.key === 'value'}
-												<InfluenceSection influences={influencesOf(proof)} {year} {format} />
+												<InfluenceSection influences={influencesOf(proof)} {year} {format} {elements} />
 											{/if}
 										{/snippet}
 									</DatedValue>
@@ -443,7 +446,7 @@
 			{/if}
 			{#if expanded[proof.id]}
 				{#if count > 0}
-					<ProofList {proofs} parentId={proof.id} {format} {year} {existence} {accent} />
+					<ProofList {proofs} parentId={proof.id} {format} {year} {existence} {accent} {elements} />
 				{:else}
 					<p class="proof-empty">{m.proof_no_sub()}</p>
 				{/if}

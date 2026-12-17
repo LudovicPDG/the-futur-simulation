@@ -1,4 +1,12 @@
-import { hasConstantTerm, isComputableExpression, scoreAt, valueAt } from './event/EvolutionFunction';
+import {
+	buildEvolutionFunction,
+	functionalValueAt,
+	hasConstantTerm,
+	isComputableExpression,
+	parseEvolutionValue,
+	scoreAt,
+	valueAt
+} from './event/EvolutionFunction';
 import type { TranslationData as Translation } from './Translation';
 
 /**
@@ -39,6 +47,101 @@ export interface ProofInfluences {
 	unknowns: InfluenceVariable[];
 	/** One function for each interpolation point of the value (absent from the influences stored before them). */
 	points?: FunctionalPoint[];
+}
+
+/** The numeric value, at the year, of a linked value that is a property of its element; undefined when it is not found. */
+export function linkedValueAt(elements: object[], linked: LinkedValue, year: number): number | undefined {
+	const element = elements.find((each) => (each as { id?: unknown }).id === linked.element_id) as
+		| Record<string, unknown>
+		| undefined;
+	if (!element || typeof linked.value_name !== 'string' || !(linked.value_name in element)) return undefined;
+	const raw = element[linked.value_name];
+	if (typeof raw === 'number') return raw;
+	const evolution = parseEvolutionValue(raw);
+	const value = evolution ? buildEvolutionFunction(evolution.evolution)(year) : Number.NaN;
+	return Number.isFinite(value) ? value : undefined;
+}
+
+/** The Shapley value of an influence (its contribution to the value) and its share of the influence, from 0 to 100. */
+export interface InfluenceWeight {
+	shapley: number | undefined;
+	percentage: number;
+}
+
+/** Above this number of influences, the contributions are estimated from random orders instead of all the subsets. */
+const EXACT_LIMIT = 10;
+const SAMPLED_ORDERS = 2000;
+
+/**
+ * The Shapley values and the percentages of influence of the influences of a proof at the moment t. An influence that
+ * is left out takes its reference: 0, or 1 when 0 makes the calculation impossible. Without a value for every influence,
+ * or when the calculation stays impossible, or when every contribution is 0, they share the percentage equally.
+ */
+export function influenceWeights(
+	points: FunctionalPoint[] | undefined,
+	values: Record<string, number | undefined>,
+	t: number
+): Record<string, InfluenceWeight> {
+	const symbols = Object.keys(values);
+	const n = symbols.length;
+	const equal = () =>
+		Object.fromEntries(symbols.map((symbol) => [symbol, { shapley: undefined, percentage: n > 0 ? 100 / n : 0 }]));
+	if (!points || points.length === 0 || n === 0 || symbols.some((symbol) => !Number.isFinite(values[symbol]))) {
+		return equal();
+	}
+	const actual = values as Record<string, number>;
+	const calculate = (scope: Record<string, number>) => functionalValueAt(points, scope, t);
+	// The reference of an influence: 0, or 1 when 0 makes the function impossible to calculate.
+	const reference: Record<string, number> = {};
+	for (const symbol of symbols) reference[symbol] = Number.isFinite(calculate({ ...actual, [symbol]: 0 })) ? 0 : 1;
+	const worth = (kept: Set<string>) =>
+		calculate(Object.fromEntries(symbols.map((symbol) => [symbol, kept.has(symbol) ? actual[symbol] : reference[symbol]])));
+
+	const contribution: Record<string, number> = Object.fromEntries(symbols.map((symbol) => [symbol, 0]));
+	if (n <= EXACT_LIMIT) {
+		const factorial = (k: number): number => (k <= 1 ? 1 : k * factorial(k - 1));
+		const cache = new Map<number, number>();
+		const worthOf = (mask: number) => {
+			let known = cache.get(mask);
+			if (known === undefined) {
+				known = worth(new Set(symbols.filter((_, bit) => mask & (1 << bit))));
+				cache.set(mask, known);
+			}
+			return known;
+		};
+		for (let mask = 0; mask < 1 << n; mask++) {
+			const size = [...Array(n).keys()].filter((bit) => mask & (1 << bit)).length;
+			for (let bit = 0; bit < n; bit++) {
+				if (mask & (1 << bit)) continue;
+				const weight = (factorial(size) * factorial(n - size - 1)) / factorial(n);
+				contribution[symbols[bit]] += weight * (worthOf(mask | (1 << bit)) - worthOf(mask));
+			}
+		}
+	} else {
+		// A fixed seed: the same influences always give the same estimate.
+		let seed = 12345;
+		const random = () => ((seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296);
+		for (let round = 0; round < SAMPLED_ORDERS; round++) {
+			const order = [...symbols];
+			for (let i = n - 1; i > 0; i--) {
+				const j = Math.floor(random() * (i + 1));
+				[order[i], order[j]] = [order[j], order[i]];
+			}
+			const kept = new Set<string>();
+			let before = worth(kept);
+			for (const symbol of order) {
+				kept.add(symbol);
+				const after = worth(kept);
+				contribution[symbol] += (after - before) / SAMPLED_ORDERS;
+				before = after;
+			}
+		}
+	}
+	const total = symbols.reduce((sum, symbol) => sum + Math.abs(contribution[symbol]), 0);
+	if (!Number.isFinite(total) || total === 0) return equal();
+	return Object.fromEntries(
+		symbols.map((symbol) => [symbol, { shapley: contribution[symbol], percentage: (Math.abs(contribution[symbol]) / total) * 100 }])
+	);
 }
 
 /** True when two dates of points are the same one. */
