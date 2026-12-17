@@ -81,6 +81,8 @@
 </div>
 
 {#if components}
+	<!-- The frame encloses the button and what it shows: the influences and the evolution. -->
+	<div class="function-panel" class:open={functionShown}>
 	<button
 		type="button"
 		class="function-toggle"
@@ -107,6 +109,7 @@
 			/>
 		</div>
 	{/if}
+	</div>
 {/if}
 </div>
 
@@ -167,6 +170,32 @@
 
 	.message.error {
 		color: #f87171;
+	}
+
+	.function-panel {
+		align-self: stretch;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		border: 1px solid transparent;
+		border-radius: 8px;
+	}
+
+	/* Open: the button becomes the header of a frame around the influences and the evolution. */
+	.function-panel.open {
+		gap: 6px;
+		padding: 6px;
+		border-color: rgb(148 163 184 / 35%);
+		background: rgb(148 163 184 / 6%);
+	}
+
+	:global(body.light) .function-panel.open {
+		border-color: rgb(100 116 139 / 40%);
+	}
+
+	.function-panel.open .function-toggle {
+		align-self: stretch;
+		justify-content: flex-start;
 	}
 
 	.function-toggle {
