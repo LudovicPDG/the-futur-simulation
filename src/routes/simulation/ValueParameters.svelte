@@ -138,7 +138,7 @@
 </details>
 
 <!-- The proof system is independent: it comes right after the parameters button, not inside it. -->
-<div class="proof-system">
+<div class="proof-system" class:open={showProofs}>
 	<button
 		type="button"
 		class="proofs-toggle"
@@ -186,6 +186,19 @@
 	.proof-system {
 		font-size: 12px;
 		white-space: normal;
+		border: 1px solid transparent;
+		border-radius: 8px;
+	}
+
+	/* Open: a frame around the button and the whole proof system, to see what belongs to it. */
+	.proof-system.open {
+		padding: 6px;
+		border-color: rgb(148 163 184 / 35%);
+		background: rgb(148 163 184 / 6%);
+	}
+
+	:global(body.light) .proof-system.open {
+		border-color: rgb(100 116 139 / 40%);
 	}
 
 	summary {
