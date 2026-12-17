@@ -1,5 +1,6 @@
 import {
 	buildEvolutionFunction,
+	type EvolutionComponent,
 	functionalValueAt,
 	hasConstantTerm,
 	isComputableExpression,
@@ -8,6 +9,8 @@ import {
 	valueAt
 } from './event/EvolutionFunction';
 import type { TranslationData as Translation } from './Translation';
+import { resolveValueFunctions } from './ProofResolution';
+import type { ProofData } from './Proof';
 
 /**
  * The influences a proof declares for its value, and the functional interpolation points that combine them. They are
@@ -49,17 +52,49 @@ export interface ProofInfluences {
 	points?: FunctionalPoint[];
 }
 
-/** The numeric value, at the year, of a linked value that is a property of its element; undefined when it is not found. */
-export function linkedValueAt(elements: object[], linked: LinkedValue, year: number): number | undefined {
+/**
+ * The value of a linked value that is a property of its element, as an evolution (a number is a constant one);
+ * undefined when it is not found.
+ */
+export function linkedEvolutionOf(elements: object[], linked: LinkedValue): EvolutionComponent[] | undefined {
 	const element = elements.find((each) => (each as { id?: unknown }).id === linked.element_id) as
 		| Record<string, unknown>
 		| undefined;
 	if (!element || typeof linked.value_name !== 'string' || !(linked.value_name in element)) return undefined;
 	const raw = element[linked.value_name];
-	if (typeof raw === 'number') return raw;
-	const evolution = parseEvolutionValue(raw);
-	const value = evolution ? buildEvolutionFunction(evolution.evolution)(year) : Number.NaN;
+	if (typeof raw === 'number' && Number.isFinite(raw)) {
+		return [{ function: String(raw), weight: 1, uncertainty_down: '0', uncertainty_up: '0' }];
+	}
+	return parseEvolutionValue(raw)?.evolution;
+}
+
+/** The numeric value, at the year, of a linked value that is a property of its element; undefined when it is not found. */
+export function linkedValueAt(elements: object[], linked: LinkedValue, year: number): number | undefined {
+	const evolution = linkedEvolutionOf(elements, linked);
+	const value = evolution ? buildEvolutionFunction(evolution)(year) : Number.NaN;
 	return Number.isFinite(value) ? value : undefined;
+}
+
+/** The veracity, relevance and originality of a linked value, as functions of t: those its proofs vote for. */
+export function linkedScoresOf(elements: object[], linked: LinkedValue) {
+	const name = (value: unknown): string[] =>
+		typeof value === 'string'
+			? [value.toLowerCase()]
+			: typeof value === 'object' && value !== null
+				? Object.values(value).filter((each): each is string => typeof each === 'string').map((each) => each.toLowerCase())
+				: [];
+	const keys = name(linked.value_name);
+	const proofs = elements.filter((each) => {
+		const proof = each as { type?: unknown; fact_id?: unknown; parent_proof_id?: unknown; value_name?: unknown };
+		return (
+			proof.type === 'proof' &&
+			proof.fact_id === linked.element_id &&
+			!proof.parent_proof_id &&
+			name(proof.value_name).some((key) => keys.includes(key))
+		);
+	}) as ProofData[];
+	const { veracity, relevance, originality } = resolveValueFunctions(proofs);
+	return { veracity, relevance, originality };
 }
 
 /** The Shapley value of an influence (its contribution to the value) and its share of the influence, from 0 to 100. */
@@ -138,7 +173,9 @@ export function influenceWeights(
 		}
 	}
 	const total = symbols.reduce((sum, symbol) => sum + Math.abs(contribution[symbol]), 0);
-	if (!Number.isFinite(total) || total === 0) return equal();
+	if (!Number.isFinite(total)) return equal();
+	// No contribution at all: the Shapley values are really 0, and the percentage is shared equally.
+	if (total === 0) return Object.fromEntries(symbols.map((symbol) => [symbol, { shapley: 0, percentage: 100 / n }]));
 	return Object.fromEntries(
 		symbols.map((symbol) => [symbol, { shapley: contribution[symbol], percentage: (Math.abs(contribution[symbol]) / total) * 100 }])
 	);

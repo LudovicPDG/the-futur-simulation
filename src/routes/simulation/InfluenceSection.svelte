@@ -3,11 +3,15 @@
 	import type { ValueInfluence } from './ValueParameters.svelte';
 	import {
 		influenceWeights,
-		linkedValueAt,
+		linkedEvolutionOf,
+	linkedScoresOf,
+	linkedValueAt,
 		variableAt,
 		type InfluenceVariable,
+	type LinkedValue,
 		type ProofInfluences
 	} from '$lib/simulation/Influence';
+	import { scoreAt } from '$lib/simulation/event/EvolutionFunction';
 	import { getLocale } from '$lib/paraglide/runtime';
 	import { SCORE_THRESHOLD } from '$lib/simulation/CountThreshold';
 	import { splineExpression } from '$lib/simulation/event/EvolutionFunction';
@@ -62,15 +66,10 @@
 		return values;
 	}
 
-	/** The dates where the weights are calculated for the curves: around the points of the value and the date shown. */
-	const SAMPLES = 24;
-	const dates = $derived.by(() => {
-		const known = [...(influences?.points ?? []).map((point) => point.date), year];
-		const low = Math.min(...known);
-		const high = Math.max(...known);
-		const margin = Math.max((high - low) * 0.1, 5);
-		return Array.from({ length: SAMPLES }, (_, i) => low - margin + ((high - low + 2 * margin) * i) / (SAMPLES - 1));
-	});
+	/** The dates where the weights are calculated for the curves: the interpolation points of the value itself. */
+	const dates = $derived(
+		[...new Set((influences?.points ?? []).map((point) => point.date))].sort((a, b) => a - b)
+	);
 
 	/**
 	 * The function of t of the Shapley value or of the percentage of an influence, as a spline through the weights
@@ -126,6 +125,28 @@
 	</div>
 {/snippet}
 
+<!-- A linked value: its value with its uncertainties, then its veracity, relevance and originality, as functions of t. -->
+{#snippet linkedParameters(item: LinkedValue)}
+	{@const evolution = linkedEvolutionOf(elements, item)}
+	{@const scores = linkedScoresOf(elements, item)}
+	{#if evolution}
+		<DatedValue {evolution} {year} />
+	{/if}
+	{#if scores.veracity || scores.relevance || scores.originality}
+		<dl class="influence-scores">
+			{#if scores.veracity}
+				{@render variableScore(m.simulation_veracity_label(), scoreAt(scores.veracity, year), scores.veracity)}
+			{/if}
+			{#if scores.relevance}
+				{@render variableScore(`${m.proof_relevance()}:`, scoreAt(scores.relevance, year), scores.relevance)}
+			{/if}
+			{#if scores.originality}
+				{@render variableScore(m.simulation_originality_label(), scoreAt(scores.originality, year), scores.originality)}
+			{/if}
+		</dl>
+	{/if}
+{/snippet}
+
 {#snippet variableList(title: string, items: InfluenceVariable[] | undefined)}
 	<h5>{title}</h5>
 	{#if items && items.length > 0}
@@ -175,9 +196,10 @@
 				{#if linked.length > 0 || influences?.linked.length}
 					<ul class="influence-list">
 						{#each influences?.linked ?? [] as item}
-							<li class="relation-entry">
-								<span><code>{item.symbol}</code> {format(item.element_name)} · {format(item.value_name)}</span>
+							<li class="relation-entry variable">
+									<span><code>{item.symbol}</code> {format(item.element_name)} · {format(item.value_name)}</span>
 								{@render weight(item.symbol)}
+								{@render linkedParameters(item)}
 							</li>
 						{/each}
 						{#each linked as { relation, entry }}
