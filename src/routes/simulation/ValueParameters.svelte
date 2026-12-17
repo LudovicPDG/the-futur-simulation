@@ -87,6 +87,7 @@
 	</div>
 {/snippet}
 
+<div class="value-block">
 <details class="value-parameters">
 	<summary>
 		<span>{label ?? m.simulation_value_parameters()}</span>
@@ -134,7 +135,10 @@
 			</dl>
 		</section>
 	{/if}
+</details>
 
+<!-- The proof system is independent: it comes right after the parameters button, not inside it. -->
+<div class="proof-system">
 	<button
 		type="button"
 		class="proofs-toggle"
@@ -146,27 +150,40 @@
 		<span class="count">{info.proofs.length}</span>
 	</button>
 	{#if showProofs}
-	<h6>{m.simulation_influence_proofs()}</h6>
-	{#if info.proofs.length > 0}
-		<ProofList
-			proofs={info.allProofs}
-			roots={info.proofs}
-			{format}
-			year={info.year}
-			existence={info.existence}
-			accent={info.accent}
-		/>
-	{:else}
-		<p class="influence-empty">—</p>
+		<h6>{m.simulation_influence_proofs()}</h6>
+		{#if info.proofs.length > 0}
+			<ProofList
+				proofs={info.allProofs}
+				roots={info.proofs}
+				{format}
+				year={info.year}
+				existence={info.existence}
+				accent={info.accent}
+			/>
+		{:else}
+			<p class="influence-empty">—</p>
+		{/if}
+		<button type="button" class="influence-add" onclick={info.addProof}>+ {m.proof_add()}</button>
 	{/if}
-	<button type="button" class="influence-add" onclick={info.addProof}>+ {m.proof_add()}</button>
-	{/if}
-</details>
+</div>
+</div>
 
 <style>
-	.value-parameters {
+	/* One block for the parameters and the proof system: a single, constant space between them. */
+	.value-block {
 		grid-column: 1 / -1;
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
 		margin-top: 8px;
+	}
+
+	.value-parameters {
+		font-size: 12px;
+		white-space: normal;
+	}
+
+	.proof-system {
 		font-size: 12px;
 		white-space: normal;
 	}
@@ -380,7 +397,7 @@
 		align-items: center;
 		gap: 8px;
 		width: 100%;
-		margin: 8px 0 4px;
+		margin: 0 0 4px;
 		padding: 6px 10px;
 		color: #cbd5e1;
 		background: rgb(148 163 184 / 8%);
