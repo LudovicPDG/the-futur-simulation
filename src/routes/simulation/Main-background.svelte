@@ -15,7 +15,7 @@
 		type RelationInfluenceEntry,
 		type ValueInfluence
 	} from './ValueParameters.svelte';
-	import type { ProofInfluences } from '$lib/simulation/Influence';
+	import { mergeInfluences, type ProofInfluences } from '$lib/simulation/Influence';
 	import {
 		parseEvolutionFunction,
 		parseEvolutionValue,
@@ -25,7 +25,13 @@
 		type EvolutionValue
 	} from '$lib/simulation/event/EvolutionFunction';
 	import { DEFAULT_PERCENTAGE, valueKind, type ProofData } from '$lib/simulation/Proof';
-	import { resolveAtDate, resolveValue, resolveValueFunctions } from '$lib/simulation/ProofResolution';
+	import {
+		proofVoteWeight,
+		resolveAtDate,
+		resolveProofs,
+		resolveValue,
+		resolveValueFunctions
+	} from '$lib/simulation/ProofResolution';
 	import {
 		applyRelations,
 		relationImpact,
@@ -692,11 +698,11 @@
 	// its originality (only for the values of an array, such as the other data) and the proofs and relations
 	// that influence it.
 	/**
-	 * The functions of the influences that are the interpolation points of a value. The value combines its proofs: its
-	 * points are the functions of its proof only when it has a single one.
+	 * The functions of the influences that are the interpolation points of a value: the weighted average of those of its
+	 * proofs, at the date of the time machine (see mergeInfluences).
 	 */
 	function functionalPointsOf(info: ValueInfluence | null) {
-		return info && info.proofs.length === 1 ? info.influences?.points : undefined;
+		return info?.influences?.points;
 	}
 
 	function valueInfluence(
@@ -770,6 +776,7 @@
 					return kept.length > 0 ? [{ relation, entries: kept }] : [];
 				});
 
+		const resolvedOwn = new Map(resolveProofs(own, year).map((proof) => [proof.id, proof]));
 		// Scores: the weighted average voted by the proofs of the value (the founding proof among them).
 		const voted = resolveValue(proofs, year);
 		const score = (key: 'veracity' | 'uncertainty' | 'impact' | 'people_impacted' | 'relevance' | 'originality' | 'percentage'): number => voted[key] ?? NaN;
@@ -857,9 +864,13 @@
 			allProofs,
 			proofs,
 			relations,
-			influences: proofs
-				.map((proof) => (proof.desired_value as { influences?: ProofInfluences }).influences)
-				.find(Boolean),
+			influences: mergeInfluences(
+				proofs.flatMap((proof) => {
+					const influences = (proof.desired_value as { influences?: ProofInfluences }).influences;
+					// The weight of a proof is the one of its vote, after its debate.
+					return influences ? [{ influences, weight: proofVoteWeight(resolvedOwn.get(proof.id) ?? proof, year) }] : [];
+				})
+			),
 			year,
 			elements: simulation_data,
 			existence: activeExistence?.evolution,

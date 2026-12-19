@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import {
 	findInfluenceError,
+	findSymbolConflict,
 	sameDate,
 	type FunctionalPoint,
 	type InfluenceVariable,
@@ -66,13 +67,16 @@ export const InfluencesSchema = z.object({
 export const INFLUENCES_TASK = `Declare the influences of the value of a proof, and how they act on this value.
 A proof may have no influence at all (the value only depends on the time): then give empty lists. Only declare influences that really determine the value.
 There are three types: linked values (existing values of the simulation, of the same element or of another one: when they change, the value changes), independent variables (declared inside the value, they make the functions more readable) and unknowns (factors not identified, but that move the value). Every part of a variable or of an unknown is a function of the time t, given as interpolation points: its value, its uncertainty above and below, its veracity, its relevance and its originality.
-The value is drawn through interpolation points: when it has influences, each point is not a number but a function of the influences, which gives the value at its date. Give one function for each date of the interpolation points of the value. Each function only takes the symbols (the time is the date of its point), and together the functions use every declared symbol. With the values of the influences at its date, a function must give about the value the proof proposes at this date. A function cannot have a constant term: use an independent variable or an unknown instead.`;
+The value is drawn through interpolation points: when it has influences, each point is not a number but a function of the influences, which gives the value at its date. Give one function for each date of the interpolation points of the value. Each function only takes the symbols (the time is the date of its point), and together the functions use every declared symbol. With the values of the influences at its date, a function must give about the value the proof proposes at this date. A function cannot have a constant term: use an independent variable or an unknown instead.
+The other proofs of the same value may already declare influences: the symbols they use are given. In one value, a symbol always stands for the same thing: reuse the symbol of an influence that already exists (the same value of the simulation, or the same variable or unknown), and never give an existing symbol to something else.`;
 
 /** The influences as stored, or the reason why the answer of the genie cannot be used. */
 export function toInfluences(
 	answer: z.infer<typeof InfluencesSchema>,
 	values: Map<string, LinkableValue>,
-	dates: number[]
+	dates: number[],
+	/** The influences of the other proofs of the same value: a symbol stands for the same thing in all of them. */
+	others: ProofInfluences[] = []
 ): { influences?: ProofInfluences; error?: string } {
 	const symbols = [...answer.linked, ...answer.variables, ...answer.unknowns].map((item) => item.symbol);
 	if (symbols.length === 0) return {};
@@ -99,12 +103,12 @@ export function toInfluences(
 		date,
 		expression: answer.points.find((point) => sameDate(point.date, date))!.expression
 	}));
-	return {
-		influences: {
-			linked: answer.linked.map(({ ref, symbol }) => ({ symbol, ...values.get(ref)! })),
-			variables: answer.variables.map(variable),
-			unknowns: answer.unknowns.map(variable),
-			points
-		}
+	const influences: ProofInfluences = {
+		linked: answer.linked.map(({ ref, symbol }) => ({ symbol, ...values.get(ref)! })),
+		variables: answer.variables.map(variable),
+		unknowns: answer.unknowns.map(variable),
+		points
 	};
+	const conflict = findSymbolConflict(influences, others);
+	return conflict ? { error: conflict } : { influences };
 }

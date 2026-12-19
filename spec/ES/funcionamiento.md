@@ -208,6 +208,10 @@ Un botón **Influencia** muestra la lista de las influencias del valor, ordenada
 > [!IMPORTANT]
 > Si un valor toma influencias, no puede tener un término constante. Si aun así quiere uno o varios términos constantes, debe utilizar una incógnita o una variable independiente.
 
+En un mismo valor, un símbolo designa siempre lo mismo: dos pruebas de un valor no pueden dar el mismo nombre a dos influencias distintas (dos variables distintas, o una variable y un valor vinculado), y una influencia que varias pruebas comparten (el mismo valor vinculado, o la misma variable) tiene el mismo símbolo en todas. Una prueba que infringe esta regla es rechazada, y el Genio recibe los símbolos ya utilizados para reutilizarlos.
+
+Las influencias de un valor son las de todas sus pruebas reunidas. Sus puntos de interpolación funcionales son el promedio ponderado de las funciones de sus pruebas, en la fecha de la máquina del tiempo: en la fecha de cada punto, cada prueba pesa tanto como su voto en el valor, y una prueba que no tiene función en esa fecha no participa en el promedio. Una variable compartida por varias pruebas toma, de la misma manera, el promedio ponderado de sus partes. La función de un punto está oculta por defecto: un botón permite mostrarla u ocultarla. Cuando proviene de varias pruebas, se muestra como el promedio ponderado con su división, $\dfrac{\sum_i w_i\,g_i}{\sum_i w_i}$, donde $g_i$ es la función de la prueba $i$ y $w_i$ su peso en el voto.
+
 Para saber qué impacto tienen las influencias sobre los valores, [ve aquí](./operacion.md#influencia).
 
 ## Impacto y puntuación global

@@ -208,6 +208,10 @@ Eine Schaltfläche **Einfluss** zeigt die Liste der Einflüsse des Werts, nach d
 > [!IMPORTANT]
 > Wenn ein Wert Einflüsse verwendet, darf er keinen konstanten Term haben. Will er dennoch einen oder mehrere konstante Terme, muss er eine Unbekannte oder eine unabhängige Variable verwenden.
 
+In ein und demselben Wert steht ein Symbol immer für dieselbe Sache: Zwei Beweise eines Werts dürfen nicht denselben Namen für zwei verschiedene Einflüsse vergeben (zwei verschiedene Variablen oder eine Variable und ein verknüpfter Wert), und ein Einfluss, den mehrere Beweise teilen (derselbe verknüpfte Wert oder dieselbe Variable), hat in allen dasselbe Symbol. Ein Beweis, der diese Regel verletzt, wird abgelehnt, und der Geist erhält die bereits verwendeten Symbole, um sie wiederzuverwenden.
+
+Die Einflüsse eines Werts sind die aller seiner Beweise zusammen. Seine funktionalen Stützpunkte sind der gewichtete Durchschnitt der Funktionen seiner Beweise zum Datum der Zeitmaschine: Zum Datum jedes Punkts wiegt jeder Beweis so viel wie seine Stimme im Wert, und ein Beweis ohne Funktion zu diesem Datum nimmt nicht am Durchschnitt teil. Eine von mehreren Beweisen geteilte Variable erhält auf die gleiche Weise den gewichteten Durchschnitt ihrer Teile. Die Funktion eines Punkts ist standardmäßig ausgeblendet: Eine Schaltfläche zeigt sie an oder blendet sie aus. Stammt sie von mehreren Beweisen, wird sie als gewichteter Durchschnitt mit ihrer Division angezeigt, $\dfrac{\sum_i w_i\,g_i}{\sum_i w_i}$, wobei $g_i$ die Funktion des Beweises $i$ und $w_i$ sein Gewicht in der Abstimmung ist.
+
 Um zu erfahren, welche Auswirkung die Einflüsse auf die Werte haben, [klicken Sie hier](./berechnung.md#einfluss).
 
 ## Auswirkung und Gesamtwert

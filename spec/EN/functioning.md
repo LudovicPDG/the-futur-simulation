@@ -208,6 +208,10 @@ An **Influence** button shows the list of the value's influences, sorted by thes
 > [!IMPORTANT]
 > If a value takes influences, it cannot have a constant term. If it nevertheless wants one or more constant terms, it must use an unknown or an independent variable.
 
+In a same value, a symbol always stands for the same thing: two proofs of a value cannot give the same name to two different influences (two different variables, or a variable and a linked value), and an influence that several proofs share (the same linked value, or the same variable) has the same symbol in all of them. A proof that breaks this rule is refused, and the Genie is given the symbols already used so that it reuses them.
+
+The influences of a value are those of all its proofs put together. Its function-valued interpolation points are the weighted average of the functions of its proofs, at the date of the time machine: at the date of each point, each proof weighs as much as its vote in the value, and a proof that has no function at this date does not take part in the average. A variable shared by several proofs takes, in the same way, the weighted average of their parts. The function of a point is hidden by default: a button shows or hides it. When it comes from several proofs, it is shown as the weighted average with its division, $\dfrac{\sum_i w_i\,g_i}{\sum_i w_i}$, where $g_i$ is the function of proof $i$ and $w_i$ its weight in the vote.
+
 To find out what impact influences have on values, [go here](./operation.md#influence).
 
 ## Impact and Global Score

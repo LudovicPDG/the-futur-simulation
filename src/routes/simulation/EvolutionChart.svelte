@@ -13,6 +13,7 @@
 		type TimeRange
 	} from '$lib/simulation/event/EvolutionFunction';
 	import * as m from '$lib/paraglide/messages';
+	import type { FunctionalPoint } from '$lib/simulation/Influence';
 	import { getLocale } from '$lib/paraglide/runtime';
 	import { simulationYear } from '$lib/stores/simulationYear';
 
@@ -38,7 +39,7 @@
 		/** Shown above the function: the influences of the value */
 		beforeFunction?: Snippet;
 		/** The functions of the influences that are the interpolation points of the curve, at their dates */
-		functionalPoints?: { date: number; expression: string }[];
+		functionalPoints?: FunctionalPoint[];
 		/** Other curves drawn over this one (each on its own vertical scale, fitted to its min and max) */
 		extras?: { label: string; expression: string; color: string; unit?: string }[];
 		/** Under this value, the function is not counted: its points and its portions are drawn in red */
@@ -363,6 +364,9 @@
 		return [...spans.values()];
 	});
 
+	/** The functions of the influences are hidden until asked for: they are long. */
+	let expressionsShown = $state(false);
+	const weightFormatter = new Intl.NumberFormat(undefined, { maximumSignificantDigits: 4 });
 	const formatter = $derived(
 		new Intl.NumberFormat(locale, { notation: 'compact', maximumSignificantDigits: 3 })
 	);
@@ -436,14 +440,40 @@
 <!-- The curves as they are listed: the (weighted) interpolation points and what happens outside of them. -->
 {#snippet curveSummary(item: (typeof summary)[number])}
 	{#if item.points.length > 0}
-		<ul class="spline-points" aria-label={m.simulation_evolution_points()}>
+		{#if item.part === 'function' && functionalPoints && functionalPoints.length > 0}
+			<button
+				type="button"
+				class="expression-toggle"
+				aria-expanded={expressionsShown}
+				onclick={() => (expressionsShown = !expressionsShown)}
+			>
+				{expressionsShown ? m.simulation_influence_function_hide() : m.simulation_influence_function_show()}
+			</button>
+		{/if}
+		<ul class="spline-points" class:with-functions={item.part === 'function' && expressionsShown && !!functionalPoints?.length} aria-label={m.simulation_evolution_points()}>
 			{#each item.points as point}
 				<li class="spline-point" class:below={threshold !== undefined && item.part === 'function' && point.value < threshold} title={preciseFormatter.format(point.value)}>
 					<span class="spline-date">{formatPointDate(point.t)}</span>
 					<span class="spline-value">{formatter.format(point.value)}</span>
 					{#if item.part === 'function'}
 						{@const fn = functionalPoints?.find((candidate) => Math.abs(candidate.date - point.t) < 1e-3)}
-						{#if fn}<code class="spline-expression">{fn.expression}</code>{/if}
+						{#if fn && expressionsShown}
+							{#if fn.parts}
+								<!-- The weighted average of the functions of the proofs: (Σ wᵢ·gᵢ) / (Σ wᵢ). -->
+								<span class="spline-fraction">
+									<code class="spline-expression numerator">
+										{#each fn.parts as part, i}
+											{#if i > 0} + {/if}{weightFormatter.format(part.weight)} · ({part.expression})
+										{/each}
+									</code>
+									<code class="spline-expression denominator">
+										{fn.parts.map((part) => weightFormatter.format(part.weight)).join(' + ')}
+									</code>
+								</span>
+							{:else}
+								<code class="spline-expression">{fn.expression}</code>
+							{/if}
+						{/if}
 					{/if}
 				</li>
 			{/each}
@@ -1191,6 +1221,49 @@
 		color: #cbd5e1;
 		font-size: 9px;
 		overflow-wrap: anywhere;
+	}
+
+	.spline-points.with-functions {
+		grid-template-columns: 1fr;
+	}
+
+	.expression-toggle {
+		align-self: flex-start;
+		margin: 2px 0 0;
+		padding: 1px 8px;
+		color: #cbd5e1;
+		background: transparent;
+		border: 1px solid rgb(148 163 184 / 35%);
+		border-radius: 999px;
+		font-size: 10px;
+		cursor: pointer;
+	}
+
+	.expression-toggle:hover {
+		background: rgb(148 163 184 / 12%);
+	}
+
+	/* A fraction: the sum of the weighted functions over the sum of the weights. */
+	.spline-fraction {
+		display: inline-flex;
+		flex-direction: column;
+		align-items: center;
+		max-width: 100%;
+	}
+
+	.spline-fraction .numerator {
+		padding-bottom: 2px;
+		border-bottom: 1px solid currentcolor;
+		text-align: center;
+	}
+
+	.spline-fraction .denominator {
+		padding-top: 2px;
+		text-align: center;
+	}
+
+	:global(body.light) .expression-toggle {
+		color: #334155;
 	}
 
 	:global(body.light) .spline-expression {

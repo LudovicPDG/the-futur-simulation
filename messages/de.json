@@ -120,6 +120,8 @@
 	"simulation_evolution_not_at_date": "Existiert zu diesem Datum nicht",
 	"simulation_evolution_see_function": "Funktion anzeigen",
 	"simulation_evolution_hide_function": "Funktion ausblenden",
+	"simulation_influence_function_show": "Einflussfunktion anzeigen",
+	"simulation_influence_function_hide": "Einflussfunktion ausblenden",
 	"simulation_evolution_function_label": "Funktion",
 	"simulation_evolution_invalid": "Entwicklungsfunktion nicht lesbar",
 	"simulation_evolution_uncertainty": "Unsicherheit",

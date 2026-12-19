@@ -734,7 +734,8 @@ Create the founding proof of ONE value of this element: the value ${JSON.stringi
 								level_of_reasoning,
 								{ ...proofSummary(texts), value_name: value.value_name, changes: { value: value.value } },
 								targetId,
-								value.value
+								value.value,
+								existing
 							);
 					const proof: ProofData = {
 						...texts,
@@ -883,7 +884,9 @@ Create the founding proof of ONE value of this element: the value ${JSON.stringi
 		level_of_reasoning: string,
 		proof: { value_name: ProofData['value_name'] } & Record<string, unknown>,
 		elementId: string,
-		value: unknown
+		value: unknown,
+		/** The proofs of the element: those of the same value share their symbols with this one. */
+		proofs: ProofData[]
 	): Promise<ProofInfluences | undefined> {
 		// The functions of the influences are interpolation points: only an evolution has some.
 		if (valueKind(value) !== 'evolution') return undefined;
@@ -900,7 +903,20 @@ Create the founding proof of ONE value of this element: the value ${JSON.stringi
 				element: item.element_name,
 				value: item.value_name
 			}));
-			const prompt = `The proof and its value:\n${JSON.stringify({ ...proof, element_id: elementId })}\n\nThe dates of the interpolation points of the value: ${JSON.stringify(dates)}\n\nThe existing values of the simulation that can influence it:\n${JSON.stringify(list)}`;
+			const others = proofs
+				.filter(
+					(other) =>
+						!other.parent_proof_id &&
+						(other.fact_id ?? other.relation_id) === elementId &&
+						valueNames(other.value_name).some((candidate) => own.includes(candidate))
+				)
+				.map((other) => (other.desired_value as { influences?: ProofInfluences }).influences)
+				.filter((influences): influences is ProofInfluences => !!influences);
+			const used = others.flatMap((influences) => [
+				...influences.linked.map(({ symbol, element_id, value_name }) => ({ symbol, linked_value: { element_id, value_name } })),
+				...[...influences.variables, ...influences.unknowns].map(({ symbol, name }) => ({ symbol, name }))
+			]);
+			const prompt = `The proof and its value:\n${JSON.stringify({ ...proof, element_id: elementId })}\n\nThe dates of the interpolation points of the value: ${JSON.stringify(dates)}\n\nThe existing values of the simulation that can influence it:\n${JSON.stringify(list)}\n\nThe symbols already used by the other proofs of this value (reuse them for the same thing, never for another one):\n${JSON.stringify(used)}`;
 			let extra = '';
 			for (let attempt = 0; attempt < 2; attempt++) {
 				const answer = await this.generateWithSchema(
@@ -910,7 +926,7 @@ Create the founding proof of ONE value of this element: the value ${JSON.stringi
 					InfluencesSchema,
 					INFLUENCES_TASK
 				);
-				const { influences, error } = toInfluences(answer, values, dates);
+				const { influences, error } = toInfluences(answer, values, dates, others);
 				if (!error) return influences;
 				extra = `\n\nYour previous answer was rejected: ${error}`;
 			}
@@ -1295,7 +1311,8 @@ ${
 					level_of_reasoning,
 					{ ...argument, value_name: generated.value_name, value: desired.value },
 					targetId,
-					desired.value
+					desired.value,
+					proofs
 				);
 				if (influences) desired.influences = influences;
 			}

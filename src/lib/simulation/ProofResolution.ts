@@ -188,6 +188,11 @@ function scoresOf(proof: ProofData, t: number): Scores {
 	};
 }
 
+/** The weight of a top-level proof in the vote of its value at the moment t (0 when it does not count). */
+export function proofVoteWeight(proof: ProofData, t: number): number {
+	return voteWeight(scoresOf(proof, t));
+}
+
 /** The weighted average of one score at the moment t. */
 function averageScore(field: string, voters: Voter[], t: number): number | undefined {
 	if (!SCORE_FUNCTION_FIELDS.has(field)) return weightedAverage(voters);

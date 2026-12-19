@@ -9,7 +9,7 @@ import {
 	valueAt
 } from './event/EvolutionFunction';
 import type { TranslationData as Translation } from './Translation';
-import { resolveValueFunctions } from './ProofResolution';
+import { resolveValueFunctions, valueNames } from './ProofResolution';
 import type { ProofData } from './Proof';
 
 /**
@@ -42,6 +42,8 @@ export interface InfluenceVariable {
 export interface FunctionalPoint {
 	date: number;
 	expression: string;
+	/** For the point of a value that several proofs give: their functions and their weights in the vote, to show the weighted average. */
+	parts?: { weight: number; expression: string }[];
 }
 
 export interface ProofInfluences {
@@ -220,4 +222,122 @@ export function findInfluenceError(points: FunctionalPoint[], symbols: string[],
 	const unused = symbols.find((symbol) => !points.some(({ expression }) => new RegExp(`\\b${symbol}\\b`).test(expression)));
 	if (unused !== undefined) return `the influence "${unused}" is not used in any function.`;
 	return undefined;
+}
+
+type Declared =
+	| { kind: 'linked'; symbol: string; item: LinkedValue }
+	| { kind: 'variable' | 'unknown'; symbol: string; item: InfluenceVariable };
+
+function declaredBy(influences: ProofInfluences): Declared[] {
+	return [
+		...influences.linked.map((item) => ({ kind: 'linked' as const, symbol: item.symbol, item })),
+		...influences.variables.map((item) => ({ kind: 'variable' as const, symbol: item.symbol, item })),
+		...influences.unknowns.map((item) => ({ kind: 'unknown' as const, symbol: item.symbol, item }))
+	];
+}
+
+function shareName(a: unknown, b: unknown): boolean {
+	const names = valueNames(a).map((name) => name.trim().toLowerCase());
+	return valueNames(b).some((name) => names.includes(name.trim().toLowerCase()));
+}
+
+/** Whether two declared influences are the same thing: the same value of the simulation, or the same named variable. */
+function sameThing(a: Declared, b: Declared): boolean {
+	if (a.kind === 'linked' && b.kind === 'linked') {
+		return a.item.element_id === b.item.element_id && shareName(a.item.value_name, b.item.value_name);
+	}
+	if (a.kind === 'linked' || b.kind === 'linked') return false;
+	return a.kind === b.kind && shareName(a.item.name, b.item.name);
+}
+
+/**
+ * Why the influences of a proof cannot live next to those of the other proofs of the same value, or undefined when they
+ * can: in one value, a symbol always stands for the same thing, and a thing always has the same symbol. The influences
+ * of all the proofs of a value are then put together (see mergeInfluences).
+ */
+export function findSymbolConflict(influences: ProofInfluences, others: ProofInfluences[]): string | undefined {
+	const known = others.flatMap(declaredBy);
+	for (const mine of declaredBy(influences)) {
+		for (const other of known) {
+			const same = sameThing(mine, other);
+			if (mine.symbol === other.symbol && !same) {
+				return `the symbol "${mine.symbol}" already stands for something else in another proof of this value: choose another symbol.`;
+			}
+			if (same && mine.symbol !== other.symbol) {
+				return `this influence already has the symbol "${other.symbol}" in another proof of this value: use it instead of "${mine.symbol}".`;
+			}
+		}
+	}
+	return undefined;
+}
+
+/** The weighted average of expressions: the expression itself when it is alone. */
+function weightedExpression(items: { expression: string; weight: number }[], wrap = (expression: string) => expression): string {
+	if (items.length === 1) return items[0].expression;
+	const total = items.reduce((sum, item) => sum + item.weight, 0);
+	return items
+		.map((item) => `${total > 0 ? item.weight / total : 1 / items.length} * (${wrap(item.expression)})`)
+		.join(' + ');
+}
+
+/**
+ * The influences of a value: those of all its proofs put together. Its functional points are the weighted average of the
+ * functions of the proofs that have a point at the date, with the weight of each proof in the vote of the value at the
+ * moment t. An influence that several proofs declare (the same symbol) takes the weighted average of their parts.
+ * Without any influence, undefined.
+ */
+export function mergeInfluences(parts: { influences: ProofInfluences; weight: number }[]): ProofInfluences | undefined {
+	if (parts.length === 0) return undefined;
+	if (parts.length === 1) return parts[0].influences;
+
+	const linked = new Map<string, LinkedValue>();
+	for (const { influences } of parts) for (const item of influences.linked) if (!linked.has(item.symbol)) linked.set(item.symbol, item);
+
+	const mergeVariables = (key: 'variables' | 'unknowns'): InfluenceVariable[] => {
+		const declarers = new Map<string, { item: InfluenceVariable; weight: number }[]>();
+		for (const { influences, weight } of parts) {
+			for (const item of influences[key]) declarers.set(item.symbol, [...(declarers.get(item.symbol) ?? []), { item, weight }]);
+		}
+		return [...declarers.values()].map((list) => {
+			const mix = (field: keyof InfluenceVariable, wrap?: (expression: string) => string) =>
+				weightedExpression(list.map(({ item, weight }) => ({ expression: item[field] as string, weight })), wrap);
+			const floor = (expression: string) => `max(0, ${expression})`;
+			return {
+				...list[0].item,
+				value: mix('value'),
+				uncertainty_up: mix('uncertainty_up', floor),
+				uncertainty_down: mix('uncertainty_down', floor),
+				veracity: mix('veracity'),
+				relevance: mix('relevance'),
+				originality: mix('originality')
+			};
+		});
+	};
+
+	const dates: number[] = [];
+	for (const { influences } of parts) {
+		for (const { date } of influences.points ?? []) if (!dates.some((known) => sameDate(known, date))) dates.push(date);
+	}
+	dates.sort((a, b) => a - b);
+	const points: FunctionalPoint[] = dates.map((date) => {
+		const given = parts.flatMap(({ influences, weight }) => {
+			const point = influences.points?.find((candidate) => sameDate(candidate.date, date));
+			return point ? [{ expression: point.expression, weight }] : [];
+		});
+		const total = given.reduce((sum, item) => sum + item.weight, 0);
+		return {
+			date,
+			expression: weightedExpression(given),
+			...(given.length > 1
+				? { parts: given.map((item) => ({ expression: item.expression, weight: total > 0 ? item.weight : 1 })) }
+				: {})
+		};
+	});
+
+	return {
+		linked: [...linked.values()],
+		variables: mergeVariables('variables'),
+		unknowns: mergeVariables('unknowns'),
+		...(points.length > 0 ? { points } : {})
+	};
 }

@@ -120,6 +120,8 @@
 	"simulation_evolution_not_at_date": "Does not exist at this date",
 	"simulation_evolution_see_function": "See the function",
 	"simulation_evolution_hide_function": "Hide the function",
+	"simulation_influence_function_show": "Show the influence function",
+	"simulation_influence_function_hide": "Hide the influence function",
 	"simulation_evolution_function_label": "Function",
 	"simulation_evolution_invalid": "Unreadable evolution function",
 	"simulation_evolution_uncertainty": "Uncertainty",

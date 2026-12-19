@@ -206,6 +206,10 @@ Un bouton **Influence** affiche la liste des influences de la valeur, classées 
 > [!IMPORTANT]
 > Si une valeur prend des influences, elle ne peut pas avoir de terme constant. Si elle veut tout de même un ou plusieurs termes constants, elle doit utiliser une inconnue ou une variable indépendante.
 
+Dans une même valeur, un symbole désigne toujours la même chose : deux preuves d'une valeur ne peuvent pas donner le même nom à deux influences différentes (deux variables différentes, ou une variable et une valeur liée), et une influence que plusieurs preuves partagent (la même valeur liée, ou la même variable) a le même symbole dans toutes. Une preuve qui enfreint cette règle est refusée, et le Génie reçoit les symboles déjà utilisés pour les réutiliser.
+
+Les influences d'une valeur sont celles de toutes ses preuves réunies. Ses points d'interpolation fonctionnels sont la moyenne pondérée des fonctions de ses preuves, à la date de la machine à remonter le temps : à la date de chaque point, chaque preuve pèse autant que son vote dans la valeur, et une preuve qui n'a pas de fonction à cette date ne participe pas à la moyenne. Une variable partagée par plusieurs preuves prend, de la même façon, la moyenne pondérée de leurs parties. La fonction d'un point est masquée par défaut : un bouton permet de l'afficher ou de la cacher. Quand elle provient de plusieurs preuves, elle est affichée comme la moyenne pondérée avec sa division, $\dfrac{\sum_i w_i\,g_i}{\sum_i w_i}$, où $g_i$ est la fonction de la preuve $i$ et $w_i$ son poids dans le vote.
+
 Pour savoir quel impact ont les influences sur les valeurs, [rendez-vous ici](./operation.md#influence).
 
 ## Impact et score global

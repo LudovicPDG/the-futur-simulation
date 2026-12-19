@@ -35,7 +35,7 @@
 		allProofs: (ProofData & { id: string })[];
 		proofs: (ProofData & { id: string })[];
 		relations: { relation: RelationData; entries: RelationInfluenceEntry[] }[];
-		/** The influences and their expression, as declared by the newest proof of the value that has some. */
+		/** The influences and their expression, those of all the proofs of the value, put together (see mergeInfluences). */
 		influences?: ProofInfluences;
 		/** The date of the time machine, as a decimal year. */
 		year: number;

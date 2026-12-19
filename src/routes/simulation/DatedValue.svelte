@@ -7,6 +7,7 @@
 		type TimeRange
 	} from '$lib/simulation/event/EvolutionFunction';
 	import * as m from '$lib/paraglide/messages';
+	import type { FunctionalPoint } from '$lib/simulation/Influence';
 	import EvolutionChart from './EvolutionChart.svelte';
 	import { SCORE_THRESHOLD } from '$lib/simulation/CountThreshold';
 	import { getLocale } from '$lib/paraglide/runtime';
@@ -26,7 +27,7 @@
 		/** Shown above the function: the influences of the value */
 		beforeFunction?: Snippet;
 		/** The functions of the influences that are the interpolation points of the value */
-		functionalPoints?: { date: number; expression: string }[];
+		functionalPoints?: FunctionalPoint[];
 		evolution?: unknown;
 		unit?: string;
 		/** The date of the time machine, as a decimal year */
